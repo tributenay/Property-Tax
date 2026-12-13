@@ -1,0 +1,50 @@
+"""MO. Applied: circuit breaker maximums $1,550 owners / $1,055 renters from tax year 2026 (HB 594 & 508, 2025) with
+income limits $38,200/$42,200 single and $41,000/$48,000 joint, indexed from 2027 (site had $1,100/$750 and credited
+SB 190); senior freeze age 62+ (as amended), not Social Security eligibility; §11(c): two-thirds default, school levies
+by majority up to $6 total, no general four-year term (some municipal statutes keep one); a body may restore a reduced
+rate within its ceiling without a vote (Town and Country); Kansas City 33 exception; §137.073 is a rollback-adjusted
+ceiling calculation (TnT wording fixed, status kept Partial); §67.110 excepts counties from the budget-officer provision;
+physical-inspection rule for residential increases over 15%; 471/518 Prop C waivers dated as an April 2026 district
+snapshot; SB 3 judgment for the state Oct. 28, 2026 (Kirchhofer), separate Moon case Nov. 10, appeal pending;
+Amendment 7 failed (~61% no); CID/TDD landowner electorates; St. Louis County police card note; resources.
+Not applied: national comparison (site-wide series); 'Failed' verdict (scoring rule)."""
+from lib import *
+A='MO'
+S(A)['f']['spending']['syn']="No cap on local spending. The Hancock Amendment limits state revenue and bars unfunded mandates; local revenue is restrained by the voter-approval and rollback rules."
+fr(A,'levy',"no county, city, school district or other political subdivision may levy a new tax or raise an existing levy without voter approval,","no county, city, school district or other political subdivision may levy a new tax or raise an existing levy above its authorized ceiling without voter approval,")
+fr(A,'levy',"Revenue from new construction and improvements is excluded. Voters may approve a higher ceiling.","Revenue from new construction and improvements is excluded. Voters may approve a higher ceiling, and a body that set its rate below the ceiling may restore it without a vote (Town and Country reinstated a 23-cent rate in 2024 this way). Debt service is outside the rollback, and the Kansas City 33 School District operates under a separate constitutional authority.")
+fr(A,'assessment',"Its legality is before the Cole County Circuit Court.","The Cole County Circuit Court entered judgment for the state on Oct. 28, 2026; appeals were being pursued. Residential valuation increases over 15% require a physical inspection when requested.")
+fr(A,'rate',"Cities and counties may exceed their limits for up to four years only with two-thirds voter approval. School districts raise operating levies above their limits through voter-approved levy elections. Debt service is outside the limits.",
+   "Increases above these limits need two-thirds of voters, but school districts may raise operating levies by majority vote up to a total of $6.00; some municipal statutes limit an increase to four years. Debt service and statutorily dedicated levies are outside the limits.")
+fr(A,'rate',"Cities and counties need two-thirds of voters to exceed them for up to four years.","Increases above them need two-thirds of voters, though school levies up to $6 total need a majority.")
+S(A)['f']['tnt'].update(more="Section 137.073 computes each body's rollback-adjusted rate ceiling, but Missouri mails no parcel-specific proposed-tax notices and requires no separate vote to exceed a revenue-neutral rate, so it is coded Partial. Notice may be by newspaper or public posting; counties are outside the statute's budget-officer provision.")
+fr(A,'supermajority',"Two-thirds of voters must approve any city or county levy above the constitutional rate limits (for up to four years).","Two-thirds of voters must approve a levy above the constitutional rate limits, except school levies up to $6 total, which need a majority.")
+fr(A,'supermajority',"Two-thirds of voters must approve any city or county levy above the constitutional caps, for up to four years.","Two-thirds of voters must approve a levy above the constitutional caps (school levies up to $6 total need a majority).")
+fr(A,'schools',"School districts are bound by the Hancock rollback, the constitutional rate limits and voter approval for levy increases.","School districts are bound by the Hancock rollback, the constitutional rate limits and voter approval for levy increases, except the Kansas City 33 district, whose rate rests on a separate court-order-based authority (art. X §11(g)).")
+fr(A,'homestead',"- Senior freeze (SB 190, 2023): counties may freeze the tax on homesteads of seniors eligible for Social Security; several counties have done so.","- Senior freeze (SB 190, 2023, as amended): counties may freeze the tax on homesteads of owners 62 and older who meet ownership and tax-liability conditions; several counties have done so.")
+fr(A,'homestead',"Judge Christopher Limbaugh heard the case on July 29, 2026 and then rejected the challenge, holding that the plaintiffs lacked standing and that the caps have a rational basis in chronic underassessment (Missouri Independent).","Judge Christopher Limbaugh heard the case on July 29, 2026 and entered judgment for the state on Oct. 28, holding that the plaintiffs lacked standing and that the caps have a rational basis in chronic underassessment (Missouri Independent); the districts are pursuing appeals, and a separate challenge (Moon, SC101534) was decided Nov. 10.")
+S(A)['f']['credits'].update(sum="Missouri Property Tax Credit (circuit breaker): a state-funded refund for low-income homeowners and renters who are 65+, disabled or certain surviving spouses: up to $1,100 for owners and $750 for renters through tax year 2025, and from tax year 2026 (HB 594 & 508, 2025) a base of up to $1,550 of property tax or $1,055 of rent.",
+ more="Tax year 2026 income limits: $38,200 single ($42,200 for full-year owner-occupiers) and $41,000 married ($48,000), indexed to inflation from 2027. County-option senior freezes and SB 3 homestead credits (above) are credits against the local bill.",
+ syn="A state-funded circuit breaker helps low-income homeowners and renters who are 65+ or disabled, with a base of up to $1,550 of tax or $1,055 of rent from tax year 2026.")
+fr(A,'subsidies',"By 2026, 471 of Missouri's 518 districts had approved a full waiver,","A Lee's Summit R-7 ballot document in April 2026 counted 471 of 518 districts with a full waiver,")
+r(A,'loop',"inside retail districts, frequently approved by a handful of property owners,","inside retail districts, sometimes approved by landowner electorates where no registered voters live,")
+r(A,'reforms',"2023: SB 190 created the county-option senior tax freeze and raised the circuit breaker credit.","2023: SB 190 created the county-option senior tax freeze. 2025: HB 594 & 508 raised the circuit breaker base to $1,550 (owners) and $1,055 (renters) from tax year 2026.")
+r(A,'reforms',"2024: House passed HJR 78 (freeze assessments on primary residences); it did not become law.","2024: House passed HJR 78 (limit assessment increases on primary residences, with inflation increases up to 2% in the House substitute); it did not become law.")
+r(A,'reforms',"The constitutional challenge, heard July 29, 2026, was rejected in Cole County Circuit Court.","The constitutional challenge, heard July 29, 2026, ended in judgment for the state on Oct. 28 in Cole County Circuit Court; appeals followed.")
+r(A,'reforms',"The regular session ended May 15 without a property tax bill;","The regular session ended May 15 without the major property tax relief proposals;")
+r(A,'reforms',"trailed 37% yes to 63% no in early unofficial returns; no statewide property tax measure was on the ballot.","failed (about 61% no); no statewide property tax measure was on the ballot.")
+tt(A,"Why County Tax Increases Can Be Tricky",rep_post=("to pay for police who mostly serve the 300,000 people of unincorporated St. Louis County,","to pay for police who mostly serve the roughly 300,000 people of unincorporated St. Louis County (county police also serve contracting municipalities and countywide functions),"))
+res(A,url="https://house.mo.gov/PressRelease.aspx?prid=89",t="Missouri House, HJR 78 (2024) bill page",u="https://house.mo.gov/Bill.aspx?bill=HJR78&year=2024&code=R")
+res(A,url="https://revisor.mo.gov/main/OneSection.aspx?section=137.073",t="RSMo 137.073, rate ceiling rollback")
+res(A,url="https://www.lincolninst.edu/app/uploads/2024/12/levy_limits_2022.xlsx",drop=True)
+res(A,url="https://apps.lincolninst.edu/uploads/summary-tables/rate-limits-summary-tables/rate-limits-2022-4.xlsx",t="Lincoln Institute, rate limits summary tables (2022)")
+res(A,url="https://www.lincolninst.edu/app/uploads/2024/10/truth_in_taxation_2024.xlsx",t="Lincoln Institute, truth in taxation summary tables (2024)")
+res(A,url="https://www2.census.gov/programs-surveys/gov-finances/tables/2022/22slsstab1.xlsx",t="Census Bureau, 2022 state and local government finances")
+res(A,url="https://revisor.mo.gov/main/OneSection.aspx?section=137.1055",t="RSMo 137.1055, SB 3 homestead credit")
+res(A,url="https://thebeaconnews.org/stories/2026/04/08/kansas-city-earnings-tax-renewed-results",t="Kansas City earnings tax renewed (The Beacon)")
+res(A,url="https://showmeinstitute.org/wp-content/uploads/2025/06/20250610-Property-Tax-SS.pdf",t="Show-Me Institute testimony on SB 3 (June 10, 2025)")
+addres(A,"Constitution & statutes","RSMo 135.025, property tax credit base","https://revisor.mo.gov/main/OneSection.aspx?section=135.025")
+addres(A,"Constitution & statutes","RSMo 135.030, credit income schedule","https://revisor.mo.gov/main/OneSection.aspx?section=135.030")
+addres(A,"Constitution & statutes","RSMo 137.1050, county senior freeze","https://revisor.mo.gov/main/OneSection.aspx?section=137.1050")
+addres(A,"State government","Missouri Secretary of State, election results","https://www.sos.mo.gov/elections/results")
+addres(A,"State government","Missouri State Auditor, 2025 property tax rates report","https://auditor.mo.gov/AuditReport/ViewReport?report=2026006")

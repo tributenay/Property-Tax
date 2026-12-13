@@ -1,0 +1,66 @@
+"""KS. Applied: state building levies (1 + 0.5 mills) repealed from tax year 2026 by SB 35, replaced by FY2027 general-fund
+transfers (rate and statewide fields); 20-mill remittance has a pre-1997 redevelopment-debt exception; HB 2745/HB 2043
+thresholds corrected (Midwest CPI capped at 3%; HB 2745 petition 10% of registered voters, not 5%; HB 2043 10% of votes for
+Secretary of State; property-tax-funded budgets, not all spending); 'veto-proof' removed for referrals; RNR results described
+as unweighted counts for budget year 2025 (2024 decisions); KCK held rates flat at Sept. 3 final adoption; Wichita flat rate
+still needs the RNR vote since 2021; school RNR deemed-compliance wording; refund eligibility details; local intangibles tax;
+charges 28.2%; resources.
+Not applied: KPI/AFP figures kept as attributed claims; FY2013 and other chart residuals (numeric)."""
+from lib import *
+A='KS'
+S(A)['f']['spending']['more']="Above that average, up to the 33% maximum, the increase is subject to a protest petition (signed by 10% of electors within 40 days) and, if one is filed, an election. Cities, counties and other local governments have no spending cap. In 2026 lawmakers passed two bills letting voters petition against property-tax-funded budgets growing faster than Midwest CPI (capped at 3%), but both were vetoed (see Reforms below)."
+S(A)['f']['assessment']['sum']="No cap on growth in a parcel's appraised value; property is reappraised annually at market value (agricultural land at use value)."
+S(A)['f']['rate'].update(sum="Fixed statewide rate: the school finance levy of 20 mills (renewed by the Legislature every two years; set for 2025-26 and 2026-27). The state building levies of 1 mill (higher education) and 0.5 mill (state institutions) ended after tax year 2025 (SB 35, 2025).",
+  syn="The state fixes a 20-mill school levy, and most local funds carry mill limits, such as 8 mills for school capital outlay. General city and county levies have no rate cap. State building levies ended after 2025.")
+S(A)['f']['rate']['a']="K.S.A. 72-5142; K.S.A. 76-6b01, 76-6b04 (repealed for tax year 2026 by SB 35, 2025)."
+fr(A,'tnt',"The county clerk mails every taxpayer a combined notice showing, for each taxing body, the tax at the RNR, the proposed tax and the hearing date.",
+   "The county clerk sends taxpayers a combined notice (electronically if they consent; exempt owners excluded) showing, for each taxing body, the tax at the RNR, the proposed tax and the hearing date.")
+fr(A,'tnt',"Measured results: in the first year (2021) 52.7% of about 3,700 taxing entities stayed at or below the RNR; in the 2025 cycle 62.4% did, while 37.6% exceeded it and 5.9% raised property tax revenue more than 20% (Kansas Policy Institute analysis of Department of Administration RNR reports).",
+   "Measured results: in the first year (2021) 52.7% of about 3,700 taxing entities stayed at or below the RNR; for 2025 budgets (set in 2024, with 102 of 105 counties reporting) 62.4% did, while 37.6% exceeded it and 5.9% raised property tax revenue more than 20%. These are unweighted counts of entities (Kansas Policy Institute analysis of Department of Administration RNR reports).")
+S(A)['f']['supermajority']['more']="Property tax increases need no voter approval, and no supermajority applies to local tax measures. The vetoed 2026 bills would have let voters block property-tax-funded budgets above the cap by petition (10% of registered voters under HB 2745; 10% of votes cast for Secretary of State in the last general election under HB 2043)."
+S(A)['f']['schools']['more']="A district whose revenue exceeds the prior year solely because of the mandated 20-mill levy is deemed to comply with the revenue neutral rate law. School bonds and the capital outlay levy are outside the operating limits."
+fr(A,'credits',"75% of property tax paid for owners 65+ with household income $25,380 or less.","75% of property tax paid for full-year resident owners 65+ with household income $25,380 or less and a home valued at $350,000 or less.")
+fr(A,'credits',"for owners 65+ or disabled veterans with household income up to $58,041 (2025); in effect a tax freeze.","for owners 65+, disabled veterans and eligible surviving spouses with household income up to $58,041 (2025) and a base-year home value up to $350,000; in effect a tax freeze while eligibility continues.")
+S(A)['f']['statewide'].update(sum="A 20-mill levy on all property for schools (residential property exempt on the first $75,000 of appraised value since 2024).",
+  more="School districts levy it, and the proceeds (apart from a narrow exception for pre-1997 redevelopment district debt) are remitted to the state treasurer and deposited in the State School District Finance Fund, so it works as a state tax that finances the school formula alongside state aid.\nThe 1.5-mill state building levies (1 mill for universities, 0.5 mill for state institutions) were repealed from tax year 2026 by SB 35 (2025) and replaced with general fund transfers from FY2027; on a $300,000 home that removes about $52 a year.\nCensus FY2022 state property tax revenue: about $842 million (including the building levies then in force).",
+  a="K.S.A. 72-5142(c); K.S.A. 79-201x; SB 35 (2025).",
+  syn="The state levies 20 mills on all property for schools, collected by districts and remitted to the state. Its 1.5-mill building levies ended after 2025.")
+r(A,'loop',"Big cities (2026): Johnson County approved its $1.9 billion 2027 budget 6-1 with a mill levy essentially flat at about 24.12 mills,",
+  "Big cities (2026): Johnson County approved its $1.9 billion 2027 budget (including reserves) 6-1 on Sept. 3 with a combined mill levy of 24.119, essentially flat,")
+r(A,'loop',"the 2027 budget is $624 million (KWCH, Aug. 26, 2026). The City of Wichita held its mill levy flat for 29 years through 2023, so rising values raised its collections without a rate vote (KSN, Aug. 22, 2023).",
+  "the 2027 county budget is $624 million at an estimated 26.842 mills, with the separate fire district levying 16.754 mills (KWCH, Aug. 26, 2026). The City of Wichita held its mill levy flat for 29 years through 2023, so rising values raised its collections; since 2021 a flat rate that raises more than the RNR still requires the hearing and vote (KSN, Aug. 22, 2023).")
+r(A,'loop',"allowing up to $11 million more in property tax for 2027, and voted Aug. 24 to exceed the revenue neutral rate; the Unified Government collects about $280 million a year in property tax (Hoodline, July 21, 2026; KCTV5, Aug. 25, 2026).",
+  "which could have raised up to $11 million more for 2027, and voted Aug. 24 to allow exceeding the revenue neutral rate; at final adoption on Sept. 3 it held both rates flat (Hoodline, July 21, 2026; KCTV5, Aug. 25, 2026; Wyandotte Daily News).")
+r(A,'loop',"Kansas has no local income tax.","Kansas has no general local income tax (a few localities levy an intangibles tax on gross earnings).")
+r(A,'loop',"charges and fees are 39% of local own-source revenue (about 34% nationally).","current charges are 28.2% of local own-source revenue (27% nationally).")
+r(A,'loop',"Kansas counties and the 25 largest cities began 2024","Kansas counties and the largest (Class A) cities began 2024")
+r(A,'worked',"In 2025, 37.6% of taxing bodies did.","For 2025 budgets, 37.6% of taxing bodies did.")
+r(A,'worked',"Kansas City, Kansas set 2027 maximum mill levies one mill above current rates, allowing up to $11 million more, then voted to exceed the revenue neutral rate.",
+  "Kansas City, Kansas set 2027 maximum mill levies one mill above current rates and voted to allow exceeding the revenue neutral rate before holding rates flat at final adoption.")
+S(A)['workedSyn']="Per person, property tax rose 24.3% after inflation from FY2002 to FY2024 (U.S. 25.9%). Kansas has no levy limit, and a simple majority of a governing body can exceed the revenue neutral rate after a hearing; 37.6% of taxing bodies did for 2025 budgets."
+r(A,'reforms',"2015: SB 270 created the property tax lid (effective 2017).","2015: SB 270 created the property tax lid (effective 2017), separate from the 1970s-1990s lid.")
+r(A,'reforms',"(HB 2396) was debated and did not pass.","(HB 2396) was debated and did not pass. SB 35 repealed the 1.5-mill state building levies from tax year 2026.")
+r(A,'reforms',"Two valuation-limit amendments, SCR 1616 and SCR 1603, passed the Senate with veto-proof majorities but failed in the House;","Two valuation-limit amendments, SCR 1616 and SCR 1603, passed the Senate but did not reach the two-thirds needed in the House (referrals also need voter approval, with no role for the governor);")
+r(A,'reforms',"Sen. Sub. for HB 2745 (3% cap on property tax revenue growth, with budgets above it blocked if 5% of voters petitioned by Sept. 15) passed 76-45 and 22-18 and was vetoed April 8.",
+  "Sen. Sub. for HB 2745 (property-tax-funded budget growth limited to Midwest CPI capped at 3%, with a budget above it held to the prior amount if 10% of registered voters petitioned by Sept. 15) passed 76-45 and 22-18 and was vetoed April 8.")
+r(A,'reforms',"A reworked bill, HB 2043, capping city and county spending growth at 3% or inflation (whichever is lower) with a 10%-of-voters petition to block budgets above it,",
+  "A reworked bill, HB 2043, limiting growth in city and county property-tax-funded budgets to Midwest CPI capped at 3%, with a petition of 10% of votes cast for Secretary of State to block budgets above it,")
+r(A,'reforms',"No Kansas property tax measure is on the Nov. 3, 2026 ballot.","No Kansas property tax measure was on the Nov. 3, 2026 ballot.")
+tt(A,"Kansas Property Tax Reform Should Prioritize",rep_post=("unless 5% of voters sign a protest petition within 30 days.","unless 5% of voters sign a protest petition within 30 days (provisions of the version then pending; the enrolled bill used 10% of registered voters and a Sept. 15 deadline)."))
+tt(A,"School Bond Property Tax Vote",rep_post=("which voters rejected;","which voters rejected 14,208 to 13,889 (official return);"))
+for p,t in [("079_029_0088","K.S.A. 79-2988, revenue neutral rate"),("072_051_0042","K.S.A. 72-5142, 20-mill school levy"),("079_002_0001x","K.S.A. 79-201x, residential exemption from the school levy"),("076_006b_0001","K.S.A. 76-6b01, university building levy (through tax year 2025)"),("076_006b_0004","K.S.A. 76-6b04, institutions building levy (through tax year 2025)")]:
+    res(A,url=next(x['u'] for x in S(A)['res'] if p in x['u']),t=t)
+res(A,url="https://www.ksrevenue.gov/perstaxtypeshs.html",t="Kansas Dept. of Revenue, homestead and senior property tax refunds")
+res(A,url="https://kslegislature.gov/li/b2025_26/committees/ctte_s_assess_tax_1/documents/testimony/20250317_28.pdf",t="Kansas Policy Institute testimony to Senate Assessment and Taxation (March 17, 2025)",ty="Free-market groups & GOP caucuses")
+res(A,url="https://kansasreflector.com/2026/04/28/kansas-governor-rejects-legislatures-property-tax-bill-as-a-false-promise/",t="Kansas governor rejects Legislature's property tax bill as a 'false promise' (Kansas Reflector)")
+res(A,url="https://kansasreflector.com/2025/03/26/kansas-senate-falls-one-vote-short-of-approving-constitutional-amendment-on-property-taxes/",t="Kansas Senate falls one vote short of approving constitutional amendment on property taxes (Kansas Reflector)")
+res(A,url="https://apps.lincolninst.edu/uploads/summary-tables/rate-limits-summary-tables/rate-limits-2022-4.xlsx",t="Lincoln Institute, rate limits summary tables (2022)")
+res(A,url="https://www2.census.gov/programs-surveys/gov-finances/tables/2022/22slsstab1.xlsx",t="Census Bureau, 2022 state and local government finances")
+res(A,url="https://taxfoundation.org/data/all/state/sales-tax-rates/",t="2026 State and Local Sales Tax Rates (January)")
+addres(A,"Bills & legislative documents","HB 2745 (2026), enrolled","https://www.kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26/year2/ready_for_publication/hb_2745/hb2745_enrolled.pdf")
+addres(A,"Bills & legislative documents","HB 2043 (2026), legislative summary","https://kslegislature.gov/b2025_26/documents/view-leg/?apn=b2025_26%2Fds_docs_li%2Fsummary_hb_2043_2026.pdf")
+addres(A,"State government","Kansas Dept. of Revenue, 2025 annual report (building levy repeal)","https://www.ksrevenue.gov/pdf/ar25complete.pdf")
+addres(A,"State government","Kansas Dept. of Administration, municipal budgets and RNR records","https://admin.ks.gov/offices/accounts-reports/local-government/municipal-services/municipal-budgets/categories/f0f3c6887d324e61a8b18748e9dc5249")
+addres(A,"Local government","Sedgwick County, 2027 budget adoption","https://www.sedgwickcounty.org/communications/news-releases/board-of-county-commissioners-approves-2027-budgets/")
+addres(A,"News","Commission holds tax rates flat for 2027 after a grueling budget fight (Wyandotte Daily News)","https://wyandottenewsdaily.com/commission-holds-tax-rates-flat-for-2027-after-a-grueling-budget-fight/")
+addres(A,"Local government","Sedgwick County, USD 259 bond official election summary (Feb. 25, 2025)","https://www.sedgwickcounty.org/media/68560/usd-259-official-election-summary-report.pdf")

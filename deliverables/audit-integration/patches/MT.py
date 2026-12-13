@@ -1,0 +1,56 @@
+"""MT. Applied: PTAP covers the first $418,000 of 2026 value (statutory $350,000 base indexed); polling-place school bond
+fails at turnout of 30% or less, 60% needed above 30% and below 40%, majority at 40%+; over-BASE levies need a vote only
+above the highest amount authorized or imposed in the prior five years (offsets allowed); 75% new-construction share
+covers all class four (incl. commercial), 50%/40% for other classes; nonschool voted levies may be put under the growth
+formula (HB 20); commercial 1.9% band starts at $2,274,000; elderly credit up to $1,150; rebate maximums (HB 222/HB 816);
+SB 542 contingency is a final-court invalidation of §4 plus DOR certification; 2023 equalization ruling (DOR computes,
+counties impose; ~$80m was the parties' estimate); current charges 26.0% (27% U.S.); Laurel removed (May 2026 ballot had
+no levy); truncated Levy Report Card caption replaced; Yellowstone jail bond and levy failed Nov. 3; second Gallatin suit
+(Oct. 13) and DOR missed-rate refund from Jan. 1, 2027; card notes (university levy 1.6% of all-funds budget; AFP TIF
+figures vs DOR $64.4m; Bozeman/Missoula 94.4%/62.7%; SB 204/205 not enacted); Mountain States paper replaces 'none found';
+resources.
+Not applied: national comparison; 'Failed' verdict; Frontier's $127m (attributed, period-specific; note added)."""
+from lib import *
+A='MT'
+S(A)['f']['spending'].update(more="A district's general fund budget must be at least its base budget (BASE) and no more than a state-set maximum. An over-BASE levy needs voter approval only when it would raise more than the highest amount authorized or imposed in the prior five years, and a board may offset increases with equal cuts to other nonvoted levies.",
+ syn="Counties and municipalities have no spending limit. School general fund budgets sit between a state floor and maximum, and over-BASE levies above the prior five-year high need voter approval.")
+fr(A,'levy',"the formula lets a government keep the taxes on 75% of newly taxable residential value and on 40% to 50% of other newly taxable value (100% for some abated property).","the formula subtracts 75% of newly taxable class four value (residential and commercial real property) and 40% to 50% of other newly taxable value (100% for some abated property) before computing mills.")
+fr(A,'levy',"Voters may approve new levies, increases or levies above the limit by simple majority.","Voters may approve new levies, increases or levies above the limit by simple majority; since HB 20 (2025) a nonschool voted levy may be placed under the growth formula.")
+fr(A,'rate',"- Commercial and industrial: 1.5% on value below 6 times the median commercial value, with a higher rate above that.","- Commercial and industrial: 1.5% on value below 6 times the median commercial value ($2,274,000 for 2026) and 1.9% above it.")
+S(A)['f']['supermajority'].update(sum="School bond elections held at polling places fail if turnout is 30% or less; with turnout above 30% and below 40% they need 60% approval, and at 40% or more a majority.",
+ syn="Polling-place school bond elections fail at 30% turnout or less and need 60% approval when turnout is above 30% and below 40%. Mail-ballot bond elections and mill levy increases pass by simple majority.")
+fr(A,'schools',"levies above the base budget need voter approval, and school bond elections held at polling places need at least 30% turnout, with 60% approval…","over-BASE levies above the prior five-year high need voter approval, and school bond elections held at polling places need turnout above 30%, with 60% approval…")
+fr(A,'homestead',"Low-income homeowners receive the Property Tax Assistance Program: the first $350,000 of value is taxed at 20%, 50% or 70% of the normal rate depending on income.","Low-income homeowners receive the Property Tax Assistance Program: the first $418,000 of 2026 value (a $350,000 statutory base, indexed) is taxed at 20%, 50% or 70% of the normal rate depending on income.")
+fr(A,'homestead',"Low-income owners get a further cut on the first $350,000.","Low-income owners get a further cut on the first $418,000 (2026).")
+fr(A,'credits',"a refundable state income tax credit for residents 62 and older with household income under $45,000, based on property tax or rent paid.","a refundable state income tax credit of up to $1,150 for residents 62 and older with household income under $45,000, based on property tax or rent paid.")
+fr(A,'credits',"up to $675 for 2022 taxes and up to $675 for 2023 taxes (HB 222, 2023), and $400 for 2024 taxes (2025).","up to $675 for 2022 taxes and up to $675 for 2023 taxes (created by HB 222 and increased by HB 816, 2023), and up to $400 for 2024 taxes (2025). Owners who missed the 2026 homestead rate may apply for a refund of the difference from Jan. 1, 2027.")
+fr(A,'subsidies',"takes effect only if a court strikes down the new levy rules.","takes effect only if a court of final disposition invalidates SB 542 §4 and the Department of Revenue certifies it.")
+fr(A,'statewide',"In 2023, when most counties levied 77.9 mills to blunt reappraisal increases, the Montana Supreme Court ordered the full 95, adding an estimated $80 million.","In 2023, when many counties set 77.89 mills to blunt reappraisal increases, the Montana Supreme Court held that the Department of Revenue calculates the equalization mills and counties must impose the full 95 (a difference the parties estimated at about $80 million statewide).")
+r(A,'loop',"Most counties cut them to 77.9 mills in 2023; the state sued and the Montana Supreme Court ordered the full 95 (November 2023), adding an estimated $80 million. The Frontier Institute puts school funding levies at over 50% of property taxes.","Many counties set them at 77.89 mills in 2023; the state sued and the Montana Supreme Court required the full 95 (November 2023), a difference estimated at about $80 million. The Frontier Institute puts school levies at over 50% of property taxes, a figure that holds when the statewide equalization mills are included.")
+r(A,'loop',"- Outside the limit: school district levies, voted levies and part of new construction value, and unused mills carry forward.","- Outside the limit: school district levies, most voted levies (since 2025 a nonschool voted levy may be placed under the formula) and part of new construction value, and unused mills carry forward.")
+r(A,'loop',"Yellowstone County (Billings) voters are weighing a $175 million jail expansion this fall.","Yellowstone County (Billings) voters rejected a $175 million jail bond (27,138 to 34,565) and its operating levy on Nov. 3, 2026.")
+r(A,'loop',"while voters rejected every levy in Helena and East Helena, Billings and Laurel and the Flathead Valley (Frontier Institute, May 8, 2026).","while voters rejected the levies in Helena and East Helena, Billings and several Flathead Valley districts (Frontier Institute, May 8, 2026; county returns).")
+r(A,'loop',"Fees and charges are 36% of local own-source revenue.","Current charges are 26.0% of local own-source revenue (27% nationally).")
+r(A,'reforms',"The case was still pending in district court with no ruling reported as of Nov. 4, 2026.","A second Gallatin County suit, filed Oct. 13, 2026, challenges disparate taxation within a class; both cases were awaiting district court rulings in late November 2026.")
+r(A,'reforms',"so no Montana property tax measure is on the Nov. 3, 2026 ballot.","so no Montana property tax measure was on the Nov. 3, 2026 ballot. Yellowstone County voters rejected a $175 million jail bond and levy that day.")
+tt(A,"Eliminate Montana's $35 Million",rep_post=("about 9-10% of state funding for the university system and about 1% of its operating budget.","about 9-10% of state funding for the university system and about 1% of its operating budget (university schedules put it at 1.6% of the $2.24 billion all-funds budget)."))
+tt(A,"2026 Real Government Budgets",rep_post=("Bozeman's own-source revenue grew 94.2%, Missoula's 62.8%","Bozeman's own-source revenue grew 94.4%, Missoula's 62.7%"))
+tt(A,"2026 Real Government Budgets",rep_post=("including $520.8 million for counties and $286.6 million for cities (FY2018-FY2024).","including $520.8 million for counties and $286.6 million for cities (FY2018-FY2024), summing yearly gaps over different periods."))
+tt(A,"More Property Tax Relief Needed",rep_post=("which still rose about 5%, or $127 million, in 2026.","which still rose about 5%, or $127 million, in 2026 (written in April, before fall 2026 bills)."))
+tt(A,"AFP–Montana Launches",rep_post=("and $15 million in Billings;","and $15 million in Billings (Department of Revenue tables estimate $64.4 million statewide for tax year 2024, with $19.0 million in Missoula County matching AFP);"))
+tt(A,"The One-Way Property Tax Ratchet",rep_post=("and HB 20 (voted levies in dollars, which keeps them from growing with taxable value);","and HB 20 (voted levies in dollars, which keeps them from growing with taxable value); HB 20 became law, while SB 204 and SB 205 are not current law;"))
+for x in S(A)['ttx']:
+    if x['ti']=='The Latest Levy Report Card':
+        x['post']="Reports May 5, 2026 school levy results: approvals in Bozeman, Butte and Missoula; defeats in Helena and East Helena, Billings (elementary 9,959 to 15,420; high school 11,428 to 17,992) and several Flathead Valley districts. Argues school levies make up more than half of property taxes."
+for x in S(A)['ttSilent']:
+    if x['t'].startswith('Mountain States Policy Center'):
+        x['t']="Mountain States Policy Center (State Policy Network affiliate): no standalone property tax report since 2021 was found; its March 20, 2025 Montana tax paper recommends truth in taxation for property taxes."
+        x['u']="https://www.mountainstatespolicy.org/post/improving-the-transparency-and-competitiveness-of-montana-s-taxes"
+res(A,url="https://dailymontanan.com/2023/11/28/montana-supreme-court-sides-with-state-orders-counties-levy-full-statewide-school-mills/",t="Montana Supreme Court opinion synopsis, 2023 MT 225",u="https://juddocumentservice.mt.gov/getDocByCTrackId?DocId=452814",ty="Courts")
+res(A,url="https://www.lincolninst.edu/app/uploads/2024/12/levy_limits_2022.xlsx",drop=True)
+res(A,url="https://www2.census.gov/programs-surveys/gov-finances/tables/2022/22slsstab1.xlsx",t="Census Bureau, 2022 state and local government finances")
+addres(A,"State government","Department of Revenue, property tax relief programs","https://www.revenue.mt.gov/property/property-tax-help/")
+addres(A,"State government","Department of Revenue, 2026 homestead rate refund","https://revenue.mt.gov/property/property-tax-changes/refund/")
+addres(A,"State government","Department of Revenue biennial report, property taxes (2022-2024)","https://revenue.mt.gov/files/DOR-Publications/Biennial-Reports/July-1-2022-June-30-2024-Biennial-Report/Biennial-Report-7-1-2022-6-30-2024-Property-Taxes.pdf")
+addres(A,"Local government","Yellowstone County, Nov. 3, 2026 canvass abstract","https://www.yellowstonecountymt.gov/elections/results/Canvas_Abstract.pdf")
+addres(A,"Local government","City of Missoula, FY2027 budget in brief","https://ci.missoula.mt.us/DocumentCenter/View/83140/FY27-Budget-in-Brief")

@@ -1,0 +1,32 @@
+"""UT. Applied (2026 TC-90CB renter form and enrolled HB 236 read): circuit breaker amounts updated to 2026 ($262 to
+$1,412, income limit $44,221); the $2,000 renter figure was a proposal, the 2026 renter maximum is $1,412; HB 236 gives
+fiscal-year entities a one-time warning instead of denial for missing the early-notice steps in FY2026-27, so the
+'voids increases that miss any step' wording is softened; SB 78 fiscal note figure relabeled as an FY2028 projection;
+Amendment B rejected (certified 38.55% yes per audit; preliminary returns 38% loaded via news); Ogden Valley figure
+attributed to the association list and Eagle Mountain's smaller adopted rate added (audit); current charges 30.4%;
+resources retitled, dead Lincoln rate workbook dropped.
+Not applied: national comparison; 'Failed' verdict; chart residuals (34.07% vs 34.05%); §59-2-901 .00048 state levy
+authority (not loaded); 'How localities get around it' heading (site-wide question)."""
+from lib import *
+A='UT'
+fr(A,'tnt',"the Tax Commission reviews compliance and must deny any increase that misses a required step;","the Tax Commission reviews compliance and must deny an increase that misses a required step (for FY2026-27 only, HB 236 substitutes a warning for fiscal-year entities that miss the new early-notice steps);")
+fr(A,'tnt',"and the Tax Commission denies increases that miss a step.","and the Tax Commission denies increases that miss a required step.")
+fr(A,'credits',"receive a credit on their property tax bill, from $197 to $1,259, with a 2025 household income limit of $42,623 indexed to inflation; renters receive a state refund of up to $2,000.","receive a credit on their property tax bill, from $262 to $1,412 in 2026, with a household income limit of $44,221 indexed to inflation; renters receive a state refund based on rent paid, up to the same $1,412.")
+fr(A,'credits',"get a circuit breaker credit of $197 to $1,259 on their bill, with a 2025 income limit of $42,623; renters get a state refund of up to $2,000.","get a circuit breaker credit of $262 to $1,412 on their bill (2026), with an income limit of $44,221; renters get a state refund of up to $1,412.")
+fr(A,'subsidies',"The Legislative Fiscal Analyst put the homeowner and renter credits combined at about $9.2 million a year in 2026; SB 78 (2026), which would have repealed them, failed in the House.","SB 78 (2026), which would have repealed the homeowner and renter credits, failed in the House 28-41; its fiscal note projected General Fund savings of $1.4 million in FY2027 and $9.2 million in FY2028.")
+fr(A,'supermajority',"Pending: Constitutional Amendment B on the Nov. 3, 2026 ballot (SJR 2, 2025) would require at least 60% voter approval for citizen initiatives that raise taxes, including a property tax rate change that cuts the rate less than current law would; it does not reach votes of local governing bodies.","Voters rejected Constitutional Amendment B (SJR 2, 2025) on Nov. 3, 2026, 38.6% yes; it would have required 60% voter approval for citizen initiatives that raise taxes.")
+fr(A,'supermajority',"A constitutional amendment on the Nov. 3, 2026 ballot would require 60% voter approval for tax-raising citizen initiatives.","Voters rejected a 60% threshold for tax-raising citizen initiatives on Nov. 3, 2026.")
+fr(A,'statewide',"the revenue stays with the district and counts","the revenue generally stays with the district (excess basic-program revenue can be remitted under statute) and counts")
+r(A,'notes',"and since 2025 the Tax Commission voids increases that miss any step (35 denied in 2025).","and since 2025 the Tax Commission denies increases that miss a required step (35 denied in 2025).")
+r(A,'notes',"Amendment B on the Nov. 3, 2026 ballot would require 60% voter approval for tax-raising citizen initiatives.","Voters rejected Amendment B, a 60% threshold for tax-raising citizen initiatives, on Nov. 3, 2026.")
+r(A,'loop',"and since 2025 the Tax Commission voids increases that miss any step.","and since 2025 the Tax Commission denies increases that miss a required step.")
+r(A,'loop',"KSL reported proposals of 512.6% in Ogden Valley and 220.9% in Eagle Mountain.","the association's list showed 512.6% in the new Ogden Valley City, and KSL reported 220.9% in Eagle Mountain, which adopted a smaller increase (a rate of 0.000900 against the proposed 0.001700).")
+r(A,'loop',"fees and charges are 40% of local own-source revenue.","current charges are 30.4% of local own-source revenue (27% nationally).")
+r(A,'reforms',"Nov. 3, 2026 ballot: Constitutional Amendment B (SJR 2, 2025; Senate 21-8) would require at least 60% voter approval for citizen initiatives that impose or raise taxes, including a property tax rate change that cuts the rate less than current law would.","Nov. 3, 2026: voters rejected Constitutional Amendment B (SJR 2, 2025; Senate 21-8), which would have required at least 60% voter approval for citizen initiatives that impose or raise taxes, 38.6% to 61.4% (certified Nov. 23).")
+ballot(A,'Amendment B',note="Rejected: 38.6% yes, 61.4% no (state canvass, Nov. 23, 2026). SJR 2 (2025).")
+res(A,old_t="rate-limits-2022-4.xlsx",drop=True)
+names={'Enrolled Copy Property Tax Adjustments':'SB 238 (2026), enrolled','voters-in-seven-states-to-decide-13-property-tax-measures-in-2026':'Ballotpedia: voters in seven states to decide 13 property tax measures (Aug. 2026)','truth in taxation 2024.xlsx':'Lincoln Institute: truth-in-taxation laws by state (2024)','22slsstab1.xlsx':'Census Bureau: state and local government finances, FY2022','2026 Truth-in-Taxation list':'Utah Taxpayers Association: 2026 truth-in-taxation list','OFFICE OF THE DAVIS COUNTY CLERK CERTIFICATION OF CANDIDATES AND BALLOT PROPOSITIONS':'Davis County: 2026 certification of ballot propositions','Enrolled Copy Truth in Taxation Amendments':'HB 236 (2026), enrolled','59-2-S908':'Utah Code §59-2-908 (county maximum levy)'}
+for o,n in names.items(): res(A,old_t=o,t=n)
+addres(A,"State government","Tax Commission: 2026 renter refund application (TC-90CB)","https://files.tax.utah.gov/tax/forms/current/tc-90cb.pdf")
+addres(A,"State government","Tax Commission: property tax increases (truth in taxation)","https://tax.utah.gov/propertytax/tax-increases/")
+addres(A,"News","Utah voters reject Amendment B's higher threshold for tax initiatives","https://kutv.com/news/local/utah-voters-reject-amendment-bs-higher-threshold-for-tax-initiatives")
