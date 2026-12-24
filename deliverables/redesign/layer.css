@@ -1,0 +1,47 @@
+
+/* Design pass, December 2026: shared controls, states and rhythm */
+h2{font-weight:600}
+h3{font-weight:600}
+section.block{padding:72px 0}
+.btn,.pill,.dx-btn,.qmark,.menu-btn,.mp-g,.hs-q,.scard,.statelinks a,.tray .tag button,.dlg .x{transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .12s var(--ease)}
+.btn:active,.pill:active,.dx-btn:active:not(:disabled),.menu-btn:active,.mp-g:active,.hs-q:active,.dlg .x:active{transform:scale(.97)}
+.scard:active{transform:scale(.99)}
+.btn{border-radius:var(--r-ctl)}
+.btn:hover{background:var(--surface-2)}
+.btn.primary:hover{background:color-mix(in srgb,var(--brand) 88%,#000);border-color:color-mix(in srgb,var(--brand) 88%,#000)}
+.btn.ghost:hover{background:var(--surface-2)}
+.hs-q:hover{border-color:var(--ink-3)}
+.dlg .x:hover{background:var(--surface-2)}
+.hs-q .ct b,.facts dd,.tx b,.govs b,.res-stats b,.tx-sum b,.sbar .v,.sim output,.tip .tip-big,.measure .who,.scard span{font-variant-numeric:tabular-nums}
+.tray,.toast{border-radius:var(--r-card)}
+.tx,.govs div,.scard,.ballot-mini,.ev{border-radius:var(--r-card)}
+.panel,.board,.how,.sim,.hs-q{border-radius:var(--r-panel)}
+@media (pointer:coarse){
+  .btn,.pill,.menu-btn,.tools select,.tools input[type=search]{min-height:44px}
+  .qmark{width:28px;height:28px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
+}
+
+/* Grouped surfaces: white cards sit on the page without outlines in the light appearance */
+:root:not([data-theme="dark"]) :is(.hs-q,.panel,.board,.how,.sim,.tx,.govs div,.scard,.ev,.ballot-mini,.qv-rec){border-color:transparent;box-shadow:0 1px 2px rgba(16,36,59,.05)}
+:root:not([data-theme="dark"]) :is(.hs-q,.scard):hover{border-color:var(--line-2)}
+:root:not([data-theme="dark"]) .mp-g{border-color:transparent;box-shadow:0 1px 2px rgba(16,36,59,.05)}
+:root:not([data-theme="dark"]) .mp-g:hover{border-color:var(--line-2)}
+:root:not([data-theme="dark"]) .mp-g[aria-selected="true"]{border-color:var(--brand)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.hs-q,.panel,.board,.how,.sim,.tx,.govs div,.scard,.ev,.ballot-mini,.qv-rec,.mp-g){border-color:var(--line);box-shadow:none}}
+:root:not([data-theme="dark"]) .tablewrap{border-color:transparent;box-shadow:0 1px 2px rgba(16,36,59,.05)}
+
+/* Header: a translucent navy bar over scrolled content */
+header.site{background:rgba(16,36,59,.94);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px)}
+@media (prefers-reduced-transparency: reduce){header.site{background:#10243b;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Section headings: a larger step from body text */
+section.block h2,.section-head h2,.ssec > h2{font-size:clamp(1.6rem,2.8vw,2.25rem);letter-spacing:-.02em;line-height:1.12}
+.ssec{padding:48px 0 8px}
+.ssec > p.lead{margin:4px 0 20px}
+
+/* Compare tray: reserve room at the page foot so it never covers content */
+body:has(.tray.on){padding-bottom:96px}
+@media print{body{padding-bottom:0!important}.tray,.toast,dialog{display:none!important}}
