@@ -12,7 +12,7 @@ p{text-wrap:pretty}
 header.site{background:color-mix(in srgb,var(--navy) 96%,transparent)}
 .bar{gap:24px}
 nav.main{gap:0;margin-left:auto}
-nav.main a{padding:8px 10px;font:500 .94rem/1 var(--ui);color:var(--on-navy-2)}
+nav.main a{padding:8px 12px;font:500 .94rem/1 var(--ui);color:var(--on-navy-2)}
 nav.main a + a{margin-left:0}
 nav.main a::after{left:10px;right:10px;bottom:0}
 @media (min-width:1101px){
@@ -68,7 +68,7 @@ nav.main a:hover,nav.main a:focus-visible{background:rgba(255,255,255,.06);color
 .trow{grid-template-columns:120px minmax(0,1fr)}
 /* Map modes: four tabs with a rule under the chosen one, then the variants as a quiet segmented row */
 .mp-groups{gap:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,minmax(0,1fr))}
-.mpick .mp-g{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:12px 16px 14px 0;position:relative}
+.mpick .mp-g{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:12px 16px 12px 0;position:relative}
 .mpick .mp-g svg{background:none!important;padding:0;width:22px;height:22px;color:var(--ink-3)}
 .mpick .mp-g::after{content:"";position:absolute;left:0;right:16px;bottom:-1px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
 .mpick .mp-g[aria-selected="true"]::after{transform:none}
@@ -112,7 +112,7 @@ nav.main a:hover,nav.main a:focus-visible{background:rgba(255,255,255,.06);color
 .qv-worked{border-left:0;border:1px solid var(--line)}
 /* Contents rail: names only */
 .toc button .n{display:none}
-.toc-h{font:500 .84rem var(--ui);color:var(--ink-3);margin-left:30px}
+.toc-h{font:500 .84rem var(--ui);color:var(--ink-3);margin-left:32px}
 
 /* Section rhythm across pages */
 .ssec{padding:56px 0 8px;border-top:1px solid var(--line);margin-top:8px}
@@ -151,3 +151,12 @@ footer.site{background:var(--surface);margin-top:64px}
 
 /* Page openers: one size for every page title, one top margin */
 .wrap > section.block:first-child,.wrap > .block:first-child{padding-top:48px}
+
+/* Red buttons keep light text in both appearances (navy on red was 3.69:1 in dark) */
+.btn.primary:is(header.site *,.atr-hero *),:root[data-theme="dark"] .btn.primary:is(header.site *,.atr-hero *){color:var(--on-dark)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary:is(header.site *,.atr-hero *){color:var(--on-dark)}}
+/* Map caption: hairline box with an accent square, no side stripe */
+.mapcap{border-left:0;border:1px solid var(--line);border-radius:var(--r-ctl);padding-left:28px;position:relative}
+.mapcap::before{content:"";position:absolute;left:12px;top:14px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.qv-worked{border-left-width:1px!important}
+.worked p{max-width:72ch}
