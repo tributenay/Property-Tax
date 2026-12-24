@@ -46,7 +46,6 @@ c = sub(r'inset 0 0 0 1\.5px var\(--line-2\)', 'inset 0 0 0 1px var(--line-2)', 
 # 5. Sentence case: drop uppercase transforms and their tracking
 c = sub(r'letter-spacing:\.\d+em;text-transform:uppercase;', '', c, name='upper+track A')
 c = sub(r'text-transform:uppercase;letter-spacing:\.\d+em;', '', c, name='upper+track B')
-c = lit('.mh-words small{font:600 ', '.mh-words small{font:500 ', c)
 c = sub(r'text-transform:uppercase', 'text-transform:none', c, name='upper rest')
 
 # 6. No positive tracking on small text
@@ -65,6 +64,13 @@ c = lit('transition:all .2s ease', 'transition:background-color .15s var(--ease)
 c = sub(r'\.sbar \.fill\{([^}]*)transition:width \.25s\}', r'.sbar .fill{\1transition:width .25s var(--ease)}', c, name='sbar fill', expect=1)
 
 # Hand edits
+# Metric-matched fallbacks so text does not reflow when the web fonts arrive
+c = lit("--ui:'Public Sans',system-ui", "--ui:'Public Sans','Public Sans Fallback',system-ui", c)
+c = lit("--read:'Literata',Georgia", "--read:'Literata','Literata Fallback',Georgia", c)
+# Dot centering after grid rounding
+c = c.replace('width:8px;height:8px;margin-top:-4px;','width:8px;height:8px;margin-top:-6px;')
+c = c.replace('width:14px;height:14px;margin-top:-8px;','width:14px;height:14px;margin-top:-9px;')
+c = lit('position:sticky;top:67px;z-index:30', 'position:sticky;top:66px;z-index:30', c)
 # Tokens: quieter shadow, slightly lighter page, motion curve
 c = lit('--grid:rgba(16,36,59,.07); --shadow:0 1px 2px rgba(16,36,59,.08),0 10px 30px rgba(16,36,59,.09);',
         '--grid:rgba(16,36,59,.07); --shadow:0 1px 2px rgba(16,36,59,.06),0 4px 12px rgba(16,36,59,.06);\n'

@@ -45,3 +45,36 @@ section.block h2,.section-head h2,.ssec > h2{font-size:clamp(1.6rem,2.8vw,2.25re
 /* Compare tray: reserve room at the page foot so it never covers content */
 body:has(.tray.on){padding-bottom:96px}
 @media print{body{padding-bottom:0!important}.tray,.toast,dialog{display:none!important}}
+
+/* The lockup's "STATE" is part of the wordmark: keep its tracked capitals */
+.mh-words small{font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+
+/* State rules that must win over the borderless light cards */
+:root:not([data-theme="dark"]) .mp-g[aria-selected="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mp-g[aria-selected="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+  :root:not([data-theme="light"]) .tablewrap{border-color:var(--line);box-shadow:none}}
+/* Forced light while the system is dark: the light rules above already apply. Forced dark: */
+:root[data-theme="dark"] :is(.hs-q,.panel,.board,.how,.sim,.tx,.govs div,.scard,.ev,.ballot-mini,.qv-rec,.mp-g,.tablewrap){border-color:var(--line);box-shadow:none}
+:root[data-theme="dark"] .mp-g[aria-selected="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+
+@media print{
+  :is(.hs-q,.panel,.board,.how,.sim,.tx,.govs div,.scard,.ev,.ballot-mini,.qv-rec,.mp-g,.tablewrap){border-color:var(--line)!important;box-shadow:none!important}
+}
+
+/* Fallback faces sized to the web fonts' widths (measured: Literata 1.161x Times, Public Sans 1.040x Arial) */
+@font-face{font-family:'Literata Fallback';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif');size-adjust:116.1%}
+@font-face{font-family:'Public Sans Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:104%}
+/* Hold the main column open until the app renders, so the footer never flashes into the first screen */
+#app:not(:has(> :not(noscript))){min-height:100vh}
+
+/* Header holds up at large text sizes: the name wraps, the bar grows, the menu hangs from its real edge */
+.bar{height:auto;min-height:64px}
+.brand{flex:0 1 auto;min-width:0}
+.brand b{white-space:normal;min-width:0}
+.find{flex:0 1 auto;min-width:0}
+.find input{width:190px;max-width:100%}
+@media (max-width:1440px){nav.main{top:100%}}
+h1,h2{overflow-wrap:break-word;hyphens:auto}
+select,input{max-width:100%}
+.mh-row{flex-wrap:wrap}
+.shead h1{overflow-wrap:anywhere}.shead > div{min-width:0}
