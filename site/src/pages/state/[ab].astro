@@ -34,6 +34,7 @@ const series = [
   { name: 'United States', short: 'U.S. ' + growth(us.ser.pc), ys: xs.map((y) => usBy[y] ?? null), tone: 'us' as const },
 ];
 
+const years = [...new Set(reforms.map((r) => (r.h.match(/\d{4}/) || [])[0]).filter(Boolean))].sort();
 const ttGroups = s.tt || [];
 const resByType: Record<string, any[]> = {};
 (s.res || []).forEach((r: any) => { (resByType[r.ty] ||= []).push(r); });
@@ -137,13 +138,13 @@ const desc = `${s.name}: ${countLine(s)} of the four property tax limits. ${s.wo
           <div class="chapters">
             {loop.length > 0 && (
               <details class="chapter">
-                <summary><span class="ch-t">Where the limits leak</span><span class="ch-s">{s.loopSum}</span></summary>
+                <summary><span class="ch-t">Where the limits leak</span><span class="ch-s">{loop.length} {loop.length === 1 ? 'part' : 'parts'}: exceptions, workarounds and legal risks</span></summary>
                 <div class="ch-body">{loop.map((p) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</div>
               </details>
             )}
             {reforms.length > 0 && (
               <details class="chapter">
-                <summary><span class="ch-t">Recent reforms and the 2026 ballot</span><span class="ch-s">{reforms.length} entries, {reforms[0].h || ''}{reforms.length > 1 && reforms[reforms.length - 1].h ? ` to ${reforms[reforms.length - 1].h}` : ''}</span></summary>
+                <summary><span class="ch-t">Recent reforms and the 2026 ballot</span><span class="ch-s">{years.length > 1 ? `${years[0]} to ${years[years.length - 1]}` : years[0] || `${reforms.length} entries`}</span></summary>
                 <div class="ch-body">{reforms.map((p) => <div class="reform">{p.h && <b class="num">{p.h}</b>}<p>{p.t}</p></div>)}</div>
               </details>
             )}
