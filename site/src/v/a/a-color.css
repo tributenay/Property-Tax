@@ -43,7 +43,7 @@ html[data-theme="atr"] {
   --mast-bg: oklch(24% 0.05 252); --mast-ink: oklch(97% 0.008 250); --mast-muted: oklch(80% 0.03 250); --mast-rule: oklch(62% 0.2 25); --nameplate: oklch(99% 0.004 85); --logo-filter: none;
   --head: oklch(24% 0.05 252); --btn: oklch(52% 0.2 25); --btn-ink: oklch(99% 0.005 85); --box-bg: oklch(95% 0.02 245); --box-rule: oklch(52% 0.2 25);
   --yes: oklch(45% 0.11 165); --stamp-on: oklch(98% 0.01 160); --part: oklch(76% 0.15 65); --harm: oklch(52% 0.2 25);
-  --c-spending: oklch(45% 0.11 165); --c-levy: oklch(52% 0.1 220); --c-assessment: oklch(66% 0.16 60); --c-rate: oklch(52% 0.2 25);
+  --c-spending: oklch(45% 0.11 165); --c-levy: oklch(50% 0.14 255); --c-assessment: oklch(66% 0.16 60); --c-rate: oklch(52% 0.2 25);
   --ok: oklch(45% 0.11 165); --ok-ink: oklch(98% 0.01 160); --partly: oklch(76% 0.15 65); --partly-ink: oklch(24% 0.05 252); --bad: oklch(52% 0.2 25); --bad-ink: oklch(99% 0.005 85);
   --t1: oklch(45% 0.11 165); --t2: oklch(83% 0.08 160); --t3: oklch(76% 0.15 65); --t4: oklch(88% 0.008 160); --t5: oklch(52% 0.2 25); --t2i: oklch(24% 0.05 252);
   --seq: oklch(45% 0.12 252); --tint-c: oklch(95% 0.02 245);
@@ -66,3 +66,17 @@ html[data-theme="atr"] { --torch: none; }
 @media (max-width: 760px) { .lead-fig video { height: 232px; } }
 .foot li a, .foot p a { display: inline-block; padding-block: 4px; }
 .leaks .abs a { display: inline-block; min-width: 24px; min-height: 24px; padding: 4px 2px; text-align: center; }
+/* Worst-case pass: narrow screens, 200% zoom */
+.sim input[type=range] { margin-inline: 0; }
+.tally ul { list-style: none; padding: 0; margin: 0; }
+.t-l b, .t-l > span { display: block; } .t-l b { color: var(--ink); } .t-p { grid-column: 2; }
+.cmp-pick { flex-wrap: wrap; } .cmp-pick > * { flex: 1 1 12rem; min-width: 0; } .cmp-pick select { width: 100%; min-width: 0; }
+.dt-chips { flex-wrap: wrap; }
+@media (max-width: 480px) { .tile-stamp, .tile .tv { display: none; } }
+@media (max-width: 760px) { .ex-controls { mask-image: linear-gradient(to right, var(--ink) calc(100% - 32px), transparent); padding-right: 32px; } }
+.t5 .ab { background: var(--sheet); color: var(--ink); padding: 0 2px; left: 3px; }
+.lc .dl.state, .lc .dl.us, .lc .dl.cpi { fill: var(--ink); }
+/* Chart tooltip: light card, keys drawn as the same line styles as the chart */
+.tip { background: var(--sheet); color: var(--ink); border: 1px solid var(--rule-2); box-shadow: 0 8px 24px -12px color-mix(in oklch, var(--ink) 50%, transparent); }
+.tip i, .tip i.state, .tip i.us, .tip i.cpi { width: 16px; height: 0; background: none; border-top: 2px solid; vertical-align: middle; }
+.tip i.state { border-top: 3px solid var(--accent); } .tip i.us { border-top-style: dashed; color: var(--ink-2); } .tip i.cpi { border-top-style: dotted; color: var(--muted); }

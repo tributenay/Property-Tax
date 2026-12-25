@@ -168,7 +168,7 @@ button, input, select { font: inherit; color: inherit; }
 .lc { width: 100%; height: auto; font-family: var(--font-agate); }
 .lc .gl { stroke: var(--rule); stroke-width: 1; } .lc .gl.z { stroke: var(--rule-2); }
 .lc .ax { fill: var(--muted); font-size: 11px; }
-.lc path.sr { fill: none; stroke-width: 2; } .lc path.state { stroke: var(--accent); stroke-width: 2.5; } .lc path.us { stroke: var(--ink-2); stroke-dasharray: 6 4; } .lc path.cpi { stroke: var(--muted); stroke-dasharray: 2 4; }
+.lc path.ln { fill: none; stroke-width: 2; } .lc path.state { stroke: var(--accent); stroke-width: 2.5; } .lc path.us { stroke: var(--ink-2); stroke-dasharray: 6 4; } .lc path.cpi { stroke: var(--muted); stroke-dasharray: 2 4; }
 .lc circle.state, .lc .dl.state { fill: var(--accent); } .lc circle.us, .lc .dl.us { fill: var(--ink-2); } .lc circle.cpi, .lc .dl.cpi { fill: var(--muted); }
 .lc .dl { font-size: 12px; font-weight: 600; } .lc .end, .lc .hd { stroke: var(--sheet); stroke-width: 2; }
 .lc .xh { stroke: var(--ink); stroke-width: 1; opacity: 0; } .lc.on .xh { opacity: 0.4; } .lc .hd { display: none; } .lc.on .hd { display: inline; }
