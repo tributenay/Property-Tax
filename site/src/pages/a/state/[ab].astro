@@ -1,0 +1,64 @@
+---
+import Layout from '../../../v/a/Layout.astro';
+import Stamp from '../../../components/Stamp';
+import RuleRow from '../../../components/RuleRow.astro';
+import LineChart from '../../../components/LineChart.astro';
+import Chapters from '../../../components/Chapters.astro';
+import ChartTip from '../../../components/ChartTip.astro';
+import { STATES, LIMITS, PROTECTIONS, RELIEF, stateModel, slug } from '../../../lib/model';
+import { usd, signed, ordinal, LETTER, ASOF } from '../../../lib/guide';
+export function getStaticPaths() { return STATES.map((s: any) => ({ params: { ab: slug(s.ab) }, props: { s } })); }
+const { s } = Astro.props as { s: any };
+const m = stateModel(s);
+const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base + '/a';
+---
+<Layout title={`${s.name}: property tax limits | The 50-State Property Tax Guide`} current="research">
+  <div class="wrap">
+    <p class="dateline">{s.name} state file. Research current as of {ASOF}.</p>
+    <article class="story">
+      <header class="story-h">
+        <h1>{s.name}</h1>
+        <p class="standfirst">{s.notes}</p>
+      </header>
+      <aside class="factbox" aria-label="At a glance">
+        <h2>{s.yes} of 4 limits in force{s.part ? `, ${s.part} partial` : ''}</h2>
+        <Stamp s={s} size={160} six labels className="seal" />
+        <dl>
+          {m.rec && <div><dt>Property tax per person, FY2024</dt><dd>{usd(m.rec.pc2024)}<small>{ordinal(m.rec.pcRank)} highest of 50</small></dd></div>}
+          {m.rec && <div><dt>Change after inflation, FY2002–24</dt><dd>{signed(m.rec.real_pc_2002_2024)}<small>U.S. {signed(m.us.real_pc_2002_2024)}</small></dd></div>}
+          {s.tf && <div><dt>Effective rate on homes</dt><dd>{s.tf.rate.toFixed(2)}%<small>{ordinal(s.tf.property)} lowest, Tax Foundation 2026</small></dd></div>}
+          {m.verdict && <div><dt>Has it worked?</dt><dd><a href="#worked">{m.verdict}</a></dd></div>}
+        </dl>
+        <a class="btn" href={`${P}/compare/?s=${s.ab},AZ`}>Compare with another state</a>
+      </aside>
+      <div class="story-b">
+        <h2 class="part-h" id="limits">The four limits</h2>
+        <p class="part-d">One line each. Open a limit for the full rule and its exceptions.</p>
+        {LIMITS.map((k) => <RuleRow k={k} rule={s.f[k]} letter={LETTER[k]} />)}
+
+        <h2 class="part-h" id="worked">Has it worked? {m.verdict && <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span>}</h2>
+        <p class="worked-syn dropcap">{s.workedSyn}</p>
+        {m.xs.length > 0 && (
+          <figure class="chart">
+            <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation.</figcaption>
+            <LineChart id={`pc-${s.ab}`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY2024`} />
+          </figure>
+        )}
+        {m.workedRest.length > 0 && <details class="more"><summary>Why it leaks</summary>{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</details>}
+
+        <h2 class="part-h" id="protections">Protections when taxes go up</h2>
+        <p class="part-d">{m.inForce(PROTECTIONS)} of {PROTECTIONS.length} in force. Notice, votes and rollbacks before a government can collect more.</p>
+        {PROTECTIONS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+
+        <h2 class="part-h" id="relief">Relief and the state's role</h2>
+        <p class="part-d">Who the limits cover, breaks for homeowners, and state money that pays local bills.</p>
+        {RELIEF.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+
+        <h2 class="part-h" id="more">The full file</h2>
+        <p class="part-d">Every topic in the research, closed until you open it.</p>
+        <Chapters m={m} />
+      </div>
+    </article>
+  </div>
+  <ChartTip />
+</Layout>

@@ -1,0 +1,46 @@
+---
+// Two states side by side, rule by rule. Choose with the menus; the URL keeps the choice (?s=WY,AZ).
+import { COMPACT, FIELDS, LIMITS, PROTECTIONS, RELIEF } from '../../lib/model';
+interface Props { prefix: string; a?: string; b?: string }
+const { prefix, a = 'WY', b = 'AZ' } = Astro.props;
+const groups: [string, string[]][] = [['The four limits', [...LIMITS]], ['Protections when taxes go up', PROTECTIONS], ['Relief and the state', RELIEF]];
+const by = Object.fromEntries(COMPACT.map((s: any) => [s.ab, s]));
+const word = (st: string) => (st === 'Yes' ? 'In force' : st === 'Partial' ? 'Partial' : 'None');
+const fields = Object.fromEntries(Object.entries(FIELDS).map(([k, f]: any) => [k, f.short]));
+---
+<div class="cmp" data-cmp={prefix}>
+  <div class="cmp-pick">
+    {[['a', a], ['b', b]].map(([side, ab]) => (
+      <div><label for={`cmp-${side}`}>{side === 'a' ? 'First state' : 'Second state'}</label>
+        <select id={`cmp-${side}`} data-side={side}>{COMPACT.map((s: any) => <option value={s.ab} selected={s.ab === ab}>{s.name}</option>)}</select></div>
+    ))}
+  </div>
+  <div class="cmp-grid">
+    <div class="cmp-row cmp-top"><span></span>{[a, b].map((ab, i) => <span data-head={i}><a href={`${prefix}/state/${ab.toLowerCase()}/`}><b>{by[ab].name}</b></a><small>{by[ab].yes} of 4 in force{by[ab].part ? `, ${by[ab].part} partial` : ''}{by[ab].v ? `. ${by[ab].v}` : ''}</small></span>)}</div>
+    {groups.map(([g, ks]) => (<>
+      <h3 class="cmp-g">{g}</h3>
+      {ks.map((k) => (
+        <div class="cmp-row" data-k={k}><span class="cmp-k">{FIELDS[k].short}</span>
+          {[a, b].map((ab, i) => <span data-cell={i}><em class={`st st-${by[ab].f[k][0].toLowerCase()}`}>{word(by[ab].f[k][0])}</em><span>{by[ab].f[k][1]}</span></span>)}
+        </div>
+      ))}
+    </>))}
+  </div>
+</div>
+<script is:inline define:vars={{ data: COMPACT, fields }}>
+  document.querySelectorAll('[data-cmp]').forEach(function (el) {
+    var prefix = el.dataset.cmp, by = {}; data.forEach(function (s) { by[s.ab] = s; });
+    var word = function (st) { return st === 'Yes' ? 'In force' : st === 'Partial' ? 'Partial' : 'None'; };
+    var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+    var sa = el.querySelector('[data-side=a]'), sb = el.querySelector('[data-side=b]');
+    var p = new URLSearchParams(location.search).get('s'); if (p) { var v = p.toUpperCase().split(','); if (by[v[0]]) sa.value = v[0]; if (by[v[1]]) sb.value = v[1]; }
+    var draw = function () {
+      [sa.value, sb.value].forEach(function (ab, i) {
+        var s = by[ab]; el.querySelector('[data-head="' + i + '"]').innerHTML = '<a href="' + prefix + '/state/' + ab.toLowerCase() + '/"><b>' + esc(s.name) + '</b></a><small>' + s.yes + ' of 4 in force' + (s.part ? ', ' + s.part + ' partial' : '') + (s.v ? '. ' + s.v : '') + '</small>';
+        el.querySelectorAll('[data-k]').forEach(function (row) { var f = s.f[row.dataset.k]; row.querySelector('[data-cell="' + i + '"]').innerHTML = '<em class="st st-' + f[0].toLowerCase() + '">' + word(f[0]) + '</em><span>' + esc(f[1]) + '</span>'; });
+      });
+      history.replaceState(null, '', '?s=' + sa.value + ',' + sb.value);
+    };
+    sa.addEventListener('change', draw); sb.addEventListener('change', draw); if (p) draw();
+  });
+</script>

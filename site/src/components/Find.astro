@@ -1,0 +1,22 @@
+---
+// A state finder: type a name or abbreviation, go to that state's page in this direction.
+import { STATE_INDEX } from '../lib/state-index';
+interface Props { prefix: string; id: string; label?: string; button?: string; cls?: string }
+const { prefix, id, label = 'Find your state', button = 'Show my state', cls = '' } = Astro.props;
+---
+<form class={`find ${cls}`} role="search" data-find={prefix}>
+  <label class="sr" for={id}>{label}</label>
+  <input id={id} type="search" placeholder={label} autocomplete="off" list={`${id}-list`} />
+  <datalist id={`${id}-list`}>{STATE_INDEX.map(([, n]) => <option value={n} />)}</datalist>
+  {button && <button type="submit">{button}</button>}
+</form>
+<script is:inline define:vars={{ idx: STATE_INDEX }}>
+  document.querySelectorAll('form[data-find]').forEach(function (f) {
+    if (f.dataset.bound) return; f.dataset.bound = '1';
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var q = f.querySelector('input').value.trim().toLowerCase(); if (!q) return;
+      var hit = idx.find(function (x) { return x[0].toLowerCase() === q || x[1].toLowerCase() === q; }) || idx.find(function (x) { return x[1].toLowerCase().indexOf(q) === 0; });
+      if (hit) location.href = f.dataset.find + '/state/' + hit[0].toLowerCase() + '/';
+    });
+  });
+</script>

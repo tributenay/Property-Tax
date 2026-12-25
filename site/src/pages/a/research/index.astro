@@ -1,0 +1,16 @@
+---
+import Layout from '../../../v/a/Layout.astro';
+import DataTable from '../../../components/deep/DataTable.astro';
+import { DATA } from '../../../lib/model';
+const P = import.meta.env.BASE_URL.replace(/\/$/, '') + '/a';
+---
+<Layout title="All 50 states | The 50-State Property Tax Guide" current="research">
+  <div class="wrap">
+    <header class="page-h"><h1>All 50 states</h1><p>Every state's four limits, its verdict and its record in one table. Sort any column, or show only states with a limit in force.</p></header>
+    <section class="sec"><DataTable prefix={P} /></section>
+    <section class="sec" id="methods" aria-labelledby="m-h"><div class="sec-h"><h2 id="m-h">How we coded each state</h2><p>Definitions behind every label in the guide.</p></div>
+      <dl class="gloss">{DATA.defs.map((g: any) => <div><dt>{g.t}</dt><dd>{g.d}</dd></div>)}</dl></section>
+    <section class="sec" aria-labelledby="r-h"><div class="sec-h"><h2 id="r-h">Further reading</h2><p>Sources for every state sit in its own file, under The full file.</p></div>
+      <ul>{DATA.refs.map((r: any) => <li><a href={r.u}>{r.t}</a></li>)}</ul></section>
+  </div>
+</Layout>

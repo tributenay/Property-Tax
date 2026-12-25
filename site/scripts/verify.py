@@ -1,21 +1,22 @@
 """Checks the built site: the owner's own wording appears verbatim, and every piece of state research is reachable."""
 import json,html,re,collections,sys
+PRE=(sys.argv[1].strip('/')+'/') if len(sys.argv)>1 else ''
 D=json.load(open('src/data/guide.json'))
 def txt(p):
     h=open(p).read(); h=re.sub(r'<script.*?</script>','',h,flags=re.S); h=re.sub(r'<style.*?</style>','',h,flags=re.S)
     return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',h)))
 norm=lambda s:re.sub(r'\s+',' ',s).strip()
 P=json.load(open('scripts/protected.json'))
-home=txt('dist/index.html'); miss=0
+home=txt(f'dist/{PRE}index.html'); miss=0
 for where,sv in P:
-    T=home if where=='home' else txt(f'dist/state/{where.lower()}/index.html')
+    T=home if where=='home' else txt(f'dist/{PRE}state/{where.lower()}/index.html')
     for para in sv.split('\n'):
         if norm(para) and norm(para) not in T: miss+=1; print('PROTECTED MISSING',where,para[:80])
 print('protected strings',len(P),'missing',miss)
 tot=0;lost=[]
 lab=re.compile(r'^([A-Z][^:]{2,40}|\d{4}(?:[–-]\d{2,4})?):\s*')
 for s in D['states']:
-    T=txt(f"dist/state/{s['ab'].lower()}/index.html")
+    T=txt(f"dist/{PRE}state/{s['ab'].lower()}/index.html")
     items=[]
     for k,r in s['f'].items():
         for fl in ['syn','t']:

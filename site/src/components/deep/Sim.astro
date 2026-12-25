@@ -1,0 +1,49 @@
+---
+// What happens to a $3,000 bill under each kind of limit. Same arithmetic as the live site; styled by each direction.
+import { simulate } from '../../lib/model';
+const start = simulate(12, 4);
+const NOTE: Record<string, string> = {
+  'No limit': 'The bill rises with values, or by more if the rate goes up.',
+  'Rate cap': 'At its maximum rate, the bill still rises with values.',
+  'Assessment cap': 'Taxable value rises 3% at most, but the rate can still go up.',
+  'Levy limit': 'Total collections grow 3% at most, unless voters or the board override.',
+  'Truth in taxation': 'The rate rolls back, then a vote after a hearing can restore the increase.',
+};
+const max = Math.max(1, ...start.map((x) => x[1]));
+---
+<div class="sim" data-sim>
+  <div class="sim-in">
+    <label for="sim-v">Home values rise by <output data-o="v">12%</output></label>
+    <input type="range" id="sim-v" min="0" max="30" step="1" value="12" data-k="v" />
+    <label for="sim-r">The government wants <output data-o="r">4%</output> more</label>
+    <input type="range" id="sim-r" min="0" max="15" step="1" value="4" data-k="r" />
+    <p class="sim-note">Simplified: every value moves by the same percentage, no new construction, no override. Caps set at 3%.</p>
+  </div>
+  <ol class="sim-out" aria-live="polite">
+    {start.map(([n, v]) => (
+      <li data-row={n}>
+        <span class="sim-n">{n}</span>
+        <span class="sim-track"><span class="sim-fill" style={`transform: scaleX(${v / max})`}></span></span>
+        <span class="sim-v num"><b>+{v}%</b> <span>${Math.round(30 * v).toLocaleString('en-US')}</span></span>
+        <span class="sim-x">{NOTE[n]}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sim]').forEach((el) => {
+    const v = el.querySelector<HTMLInputElement>('[data-k=v]')!, r = el.querySelector<HTMLInputElement>('[data-k=r]')!;
+    const calc = () => {
+      const V = +v.value, R = +r.value;
+      el.querySelector('[data-o=v]')!.textContent = V + '%'; el.querySelector('[data-o=r]')!.textContent = R + '%';
+      const rows: [string, number][] = [['No limit', Math.max(V, R)], ['Rate cap', V], ['Assessment cap', Math.max(Math.min(V, 3), R)], ['Levy limit', Math.min(Math.max(V, R), 3)], ['Truth in taxation', R]];
+      const max = Math.max(1, ...rows.map((x) => x[1]));
+      rows.forEach(([n, x]) => {
+        const li = el.querySelector<HTMLElement>(`[data-row="${n}"]`)!;
+        li.querySelector<HTMLElement>('.sim-fill')!.style.transform = `scaleX(${x / max})`;
+        li.querySelector('.sim-v')!.innerHTML = `<b>+${x}%</b> <span>$${Math.round(30 * x).toLocaleString('en-US')}</span>`;
+      });
+    };
+    v.addEventListener('input', calc); r.addEventListener('input', calc);
+  });
+</script>

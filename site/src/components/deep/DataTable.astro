@@ -1,0 +1,59 @@
+---
+// All 50 states in one sortable, filterable table: the four limits, the verdict and the record.
+import { STATES, LIMITS, FIELDS, verdictOf, slug } from '../../lib/model';
+interface Props { prefix: string }
+const { prefix } = Astro.props;
+const mark = (st: string) => (st === 'Yes' ? 'In force' : st === 'Partial' ? 'Partial' : 'None');
+---
+<div class="dt" data-dt>
+  <div class="dt-tools">
+    <label for="dt-q" class="sr">Filter states</label>
+    <input id="dt-q" type="search" placeholder="Filter states" data-q />
+    <div class="dt-chips" role="group" aria-label="Show states with">
+      {LIMITS.map((k) => <button type="button" aria-pressed="false" data-lim={k}>{FIELDS[k].short}</button>)}
+    </div>
+    <p class="dt-count" aria-live="polite"><span data-n>50</span> states</p>
+  </div>
+  <div class="dt-scroll">
+    <table>
+      <thead><tr>
+        <th scope="col"><button type="button" data-sort="name">State</button></th>
+        {LIMITS.map((k) => <th scope="col"><button type="button" data-sort={k}>{FIELDS[k].short}</button></th>)}
+        <th scope="col"><button type="button" data-sort="v">Has it worked?</button></th>
+        <th scope="col" class="r"><button type="button" data-sort="pc">Per person, 2024</button></th>
+        <th scope="col" class="r"><button type="button" data-sort="g">After inflation since 2002</button></th>
+      </tr></thead>
+      <tbody>
+        {STATES.map((s: any) => (
+          <tr data-name={s.name} data-v={verdictOf(s) || ''} data-pc={s.rec?.pc2024 ?? ''} data-g={s.rec?.real_pc_2002_2024 ?? ''} {...Object.fromEntries(LIMITS.map((k) => [`data-${k}`, s.f[k].s]))}>
+            <th scope="row"><a href={`${prefix}/state/${slug(s.ab)}/`}>{s.name}</a></th>
+            {LIMITS.map((k) => <td><span class={`st st-${s.f[k].s.toLowerCase()}`}>{mark(s.f[k].s)}</span></td>)}
+            <td><span class={`vd vd-${(verdictOf(s) || '').toLowerCase()}`}>{verdictOf(s)}</span></td>
+            <td class="r num">{s.rec ? '$' + Math.round(s.rec.pc2024).toLocaleString('en-US') : ''}</td>
+            <td class="r num">{s.rec ? (s.rec.real_pc_2002_2024 >= 0 ? '+' : '−') + Math.abs(s.rec.real_pc_2002_2024).toFixed(1) + '%' : ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dt]').forEach((el) => {
+    const body = el.querySelector('tbody')!, rows = [...body.querySelectorAll<HTMLTableRowElement>('tr')];
+    const q = el.querySelector<HTMLInputElement>('[data-q]')!, n = el.querySelector('[data-n]')!;
+    const on = new Set<string>(); let key = 'name', dir = 1;
+    const vr: Record<string, number> = { Worked: 0, Partly: 1, Failed: 2, '': 3 }, sr: Record<string, number> = { Yes: 0, Partial: 1, No: 2 };
+    const apply = () => {
+      const t = q.value.trim().toLowerCase(); let c = 0;
+      rows.forEach((r) => { const ok = (!t || r.dataset.name!.toLowerCase().includes(t)) && [...on].every((k) => r.dataset[k] === 'Yes'); r.hidden = !ok; if (ok) c++; });
+      n.textContent = String(c);
+      const val = (r: HTMLTableRowElement) => key === 'name' ? r.dataset.name! : key === 'v' ? vr[r.dataset.v!] : key === 'pc' || key === 'g' ? +(r.dataset[key] || 0) : sr[r.dataset[key]!];
+      rows.sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * dir; }).forEach((r) => body.appendChild(r));
+      el.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) => b.closest('th')!.setAttribute('aria-sort', b.dataset.sort === key ? (dir > 0 ? 'ascending' : 'descending') : 'none'));
+    };
+    q.addEventListener('input', apply);
+    el.querySelectorAll<HTMLButtonElement>('[data-lim]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.lim!; on.has(k) ? on.delete(k) : on.add(k); b.setAttribute('aria-pressed', String(on.has(k))); apply(); }));
+    el.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort!; dir = key === k ? -dir : (k === 'pc' || k === 'g' ? -1 : 1); key = k; apply(); }));
+    apply();
+  });
+</script>

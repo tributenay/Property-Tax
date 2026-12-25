@@ -1,0 +1,40 @@
+---
+// The full research file for one state, one closed topic at a time. Same content in every direction.
+import { slug } from '../lib/model';
+interface Props { m: any; cls?: string }
+const { m, cls = 'chapter' } = Astro.props;
+const s = m.s;
+---
+{m.loop.length > 0 && (
+  <details class={cls}>
+    <summary><span class="ch-t">Where the limits leak</span><span class="ch-s">{m.loop.length} {m.loop.length === 1 ? 'part' : 'parts'}: exceptions, workarounds and legal risks</span></summary>
+    <div class="ch-body">{m.loop.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</div>
+  </details>
+)}
+{m.reforms.length > 0 && (
+  <details class={cls}>
+    <summary><span class="ch-t">Recent reforms and the 2026 ballot</span><span class="ch-s">{m.years.length > 1 ? `${m.years[0]} to ${m.years[m.years.length - 1]}` : m.years[0] || `${m.reforms.length} entries`}</span></summary>
+    <div class="ch-body">{m.reforms.map((p: any) => <div class="reform">{p.h && <h4 class="num">{p.h}</h4>}<p>{p.t}</p></div>)}</div>
+  </details>
+)}
+{s.juris && (
+  <details class={cls}>
+    <summary><span class="ch-t">Local governments that tax</span><span class="ch-s"><span class="num">{m.gov.total?.toLocaleString('en-US')}</span> local governments in the 2022 Census</span></summary>
+    <div class="ch-body">
+      <dl class="govs">{m.govRows.map(([l, v]: any) => <div><dt>{l}</dt><dd class="num">{v.toLocaleString('en-US')}</dd></div>)}</dl>
+      <p>{s.juris}</p>{s.jnote && <p class="note">{s.jnote}</p>}
+    </div>
+  </details>
+)}
+{m.tt.length > 0 && (
+  <details class={cls}>
+    <summary><span class="ch-t">What taxpayer groups say</span><span class="ch-s">{m.tt.length} statements from {new Set(m.tt.map((t: any) => t.o)).size} groups</span></summary>
+    <div class="ch-body"><ul class="tt">{m.tt.map((t: any) => <li><h4>{t.o}</h4><p>{t.u ? <a href={t.u}>{t.ti}</a> : t.ti}{t.d && <span>{t.d}</span>}</p>{t.post && <p class="tt-p">{t.post}</p>}</li>)}</ul></div>
+  </details>
+)}
+{(s.res || []).length > 0 && (
+  <details class={cls}>
+    <summary><span class="ch-t">Sources</span><span class="ch-s"><span class="num">{s.res.length}</span> documents, from bill texts to news</span></summary>
+    <div class="ch-body">{Object.entries(m.resByType).map(([ty, rs]: any) => <div class="src-g"><h4>{ty}</h4><ul>{rs.map((r: any) => <li><a href={r.u}>{r.t}</a><span>{r.h}</span></li>)}</ul></div>)}</div>
+  </details>
+)}

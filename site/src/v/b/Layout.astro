@@ -1,0 +1,35 @@
+---
+import './b.css';
+import { ASOF } from '../../lib/guide';
+interface Props { title: string; current?: string }
+const { title, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const P = base + '/b';
+const nav = [['home', '/', 'Board'], ['compare', '/compare/', 'Compare'], ['learn', '/learn/', 'How limits work'], ['ballot', '/ballot/', '2026 ballot'], ['research', '/research/', 'Data']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <link rel="icon" href={`${base}/mark.svg`} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="logo" href={`${P}/`}><img src={`${base}/mark-white.svg`} alt="" width="26" height="26" /><span>50-State Property Tax Guide</span></a>
+      <nav class="lines" aria-label="Sections">{nav.map(([k, h, l]) => <a href={P + h} aria-current={current === k ? 'page' : undefined}>{l}</a>)}</nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>Americans for Tax Reform is a taxpayer advocacy group founded by Grover Norquist in 1985, at the request of President Ronald Reagan. Research current as of {ASOF}.</p>
+      <ul><li><a href={`${P}/research/#methods`}>How we coded each state</a></li><li><a href={`${P}/learn/#glossary`}>Glossary</a></li><li><a href={`${P}/ballot/`}>2026 ballot</a></li></ul>
+      <img src={`${base}/atr-logo-white.svg`} alt="Americans for Tax Reform" width="132" height="32" />
+    </div>
+  </footer>
+</body>
+</html>
