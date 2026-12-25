@@ -6,7 +6,7 @@
   --rule: oklch(70% 0.016 75); --rule-2: oklch(30% 0.012 60);
   --accent: oklch(47% 0.17 27); --accent-ink: oklch(97% 0.01 90); --focus: oklch(50% 0.19 27);
   --yes: var(--ink); --stamp-on: var(--paper); --rule-strong: var(--ink-2); --stamp-part-ink: var(--paper);
-  --font-display: "Zilla Slab", ui-serif, Georgia, serif; --font-body: "Spectral", ui-serif, Georgia, serif; --font-agate: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Zilla Slab", "Zilla Slab Fallback", ui-serif, Georgia, serif; --font-body: "Spectral", "Spectral Fallback", ui-serif, Georgia, serif; --font-agate: "Libre Franklin", "Libre Franklin Fallback", ui-sans-serif, system-ui, sans-serif;
   --t1: var(--ink); --t2: oklch(42% 0.012 60); --t3: oklch(66% 0.014 70); --t4: oklch(84% 0.016 84); --t5: var(--accent);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --x1: oklch(52% 0.012 60);
@@ -159,7 +159,7 @@ button, input, select { font: inherit; color: inherit; }
 .rule .chev { color: var(--muted); transition: transform 160ms var(--ease); }
 .rule[open] .chev { transform: rotate(180deg); }
 .rule.empty summary { pointer-events: none; } .rule.empty .chev { visibility: hidden; }
-.rule-body { padding: 0 0 16px 44px; columns: 2 22ch; column-gap: 28px; column-rule: 1px solid var(--rule); text-align: justify; hyphens: auto; font-size: 0.96875rem; }
+.rule-body { padding: 0 0 16px 44px; columns: 2 11em; column-gap: 28px; column-rule: 1px solid var(--rule); text-align: justify; hyphens: auto; font-size: 0.96875rem; }
 .rule-what { font-style: italic; color: var(--muted); column-span: all; text-align: left; }
 .dropcap::first-letter { float: left; font: 700 4.1em/0.82 var(--font-display); margin: 8px 8px 0 0; color: var(--accent); }
 .worked-syn { font-size: 1.1875rem; line-height: 1.5; }
@@ -176,14 +176,14 @@ button, input, select { font: inherit; color: inherit; }
 .tip .tr { display: flex; justify-content: space-between; gap: 12px; } .tip i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; } .tip i.state { background: var(--accent); } .tip i.us { background: var(--paper-3); } .tip i.cpi { background: var(--rule); }
 .more { margin-top: 8px; }
 .more summary, .chapter summary { cursor: pointer; font: 600 0.9375rem var(--font-agate); color: var(--accent); padding: 8px 0; }
-.more p { columns: 2 22ch; column-gap: 28px; }
+.more p { columns: 2 11em; column-gap: 28px; }
 .chapter { border-bottom: 1px solid var(--rule); }
 .chapter summary { list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; color: var(--ink); padding: 16px 0; }
 .chapter summary::-webkit-details-marker { display: none; }
 .chapter .ch-t { font: 700 1.25rem var(--font-display); } .chapter .ch-s { font: 400 0.875rem var(--font-agate); color: var(--muted); text-align: right; }
 .chapter summary::after { content: "Read"; font: 600 0.8125rem var(--font-agate); color: var(--accent); }
 .chapter[open] summary::after { content: "Close"; }
-.ch-body { columns: 2 24ch; column-gap: 32px; column-rule: 1px solid var(--rule); padding-bottom: 20px; text-align: justify; hyphens: auto; font-size: 0.96875rem; }
+.ch-body { columns: 2 12em; column-gap: 32px; column-rule: 1px solid var(--rule); padding-bottom: 20px; text-align: justify; hyphens: auto; font-size: 0.96875rem; }
 .ch-body > * { break-inside: avoid; }
 .ch-body h4 { font: 700 1rem var(--font-display); margin: 0 0 4px; }
 .ch-body ul { list-style: none; padding: 0; margin: 0 0 12px; }
@@ -192,8 +192,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Deep pages */
 .page-h { padding: 24px 0 16px; border-bottom: 1px solid var(--rule); }
-.page-h h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); max-width: 18ch; }
-.page-h p { font-size: 1.1875rem; max-width: 60ch; margin-top: 12px; }
+.page-h h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); max-width: 10.6em; }
+.page-h p { font-size: 1.1875rem; max-width: 30em; margin-top: 12px; }
 .sim { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; background: var(--sheet); padding: 24px; border-top: 3px solid var(--ink); }
 .sim label { display: block; font: 600 0.9375rem var(--font-agate); margin-top: 12px; } .sim output { color: var(--accent); }
 .sim input[type=range] { width: 100%; accent-color: var(--ink); }

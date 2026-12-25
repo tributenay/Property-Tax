@@ -64,3 +64,5 @@ html[data-theme="atr"] { --torch: none; }
 .lead-fig video { aspect-ratio: 600 / 1020; }
 .lead-fig video { mix-blend-mode: darken; }
 @media (max-width: 760px) { .lead-fig video { height: 232px; } }
+.foot li a, .foot p a { display: inline-block; padding-block: 4px; }
+.leaks .abs a { display: inline-block; min-width: 24px; min-height: 24px; padding: 4px 2px; text-align: center; }

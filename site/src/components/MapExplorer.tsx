@@ -93,7 +93,7 @@ export default function MapExplorer({ states, grid, counts, tiers }: Props) {
               return (
                 <button key={s.ab} type="button" className={`tile ${fillFor(s, mode)}`} aria-pressed={sel === s.ab}
                   style={{ gridColumn: x + 1, gridRow: y + 1, transitionDelay: `${(x + y) * 14}ms` }}
-                  aria-label={`${s.name}. ${s.yes} of 4 limits in force${s.part ? `, ${s.part} partial` : ''}`}
+                  aria-label={`${s.ab}, ${s.name}. ${s.yes} of 4 limits in force${s.part ? `, ${s.part} partial` : ''}`}
                   onClick={(e) => { lastTile.current = e.currentTarget; setSel(sel === s.ab ? null : s.ab); }}>
                   <span className="ab">{s.ab}</span>
                   {mode === 'tier' && <Stamp s={s} size="38%" className="tile-stamp" />}

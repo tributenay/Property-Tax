@@ -1,5 +1,6 @@
 ---
 import './a.css';
+import './fonts.css';
 import './a-color.css';
 import { ASOF } from '../../lib/guide';
 import Editor from '../../components/Editor.astro';
@@ -22,8 +23,9 @@ const nav = [['home', '/', 'Front page'], ['research', '/research/', 'All states
 <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <link rel="icon" href={`${base}/mark.svg`} type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Spectral:ital,wght@0,400;0,500;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" href={`${base}/fonts/zilla-slab-700-latin.woff2`} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={`${base}/fonts/spectral-400-latin.woff2`} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={`${base}/fonts/libre-franklin-latin.woff2`} as="font" type="font/woff2" crossorigin />
 </head>
 <body>
   <header class="mast">
