@@ -30,7 +30,7 @@ const groups = ['Worked', 'Partly', 'Failed'].map((v) => [v, STATES.filter((s: a
       <div class="sec-h"><h2 id="four-h">Four ways to hold a tax down</h2><p>Your bill is the tax rate times the taxable value of your home. Each limit grabs a different part of that sum.</p></div>
       <div class="cols4">
         {LIMITS.map((k) => (
-          <article>
+          <article class={`lim lim-${k}`}>
             <p class="big">{NATIONAL.yes(k)}<small>states, {NATIONAL.part(k)} partial</small></p>
             <h3>{FIELDS[k].short}</h3>
             <p>{HOW[k]}</p>
@@ -43,7 +43,7 @@ const groups = ['Worked', 'Partly', 'Failed'].map((v) => [v, STATES.filter((s: a
       <div class="sec-h"><h2 id="v-h">Have the limits worked?</h2><p>Did property tax per person stay under inflation from FY2002 to FY2024? Each state's file explains the call.</p></div>
       <div class="results">
         {groups.map(([v, ss]) => (
-          <div><p class="vcount num">{ss.length}</p><h3>{v}</h3>
+          <div class={`vcol vcol-${v.toLowerCase()}`}><p class="vcount num">{ss.length}</p><h3>{v}</h3>
             <ul>{ss.map((s) => <li><a href={`${P}/state/${slug(s.ab)}/`}>{s.name}</a></li>)}</ul></div>
         ))}
       </div>
