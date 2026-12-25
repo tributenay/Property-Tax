@@ -1,0 +1,23 @@
+---
+// One rule for one state, in two layers: the one-line synopsis, then the full research text on request.
+import { FIELDS, statusWord, statusTone, paras } from '../lib/guide';
+interface Props { k: string; rule: any; letter?: string }
+const { k, rule, letter } = Astro.props;
+const field = FIELDS[k];
+const syn = rule.syn || rule.sum || '';
+const full = paras(rule.t || [rule.sum, rule.more].filter(Boolean).join('\n'));
+const tone = statusTone(k, rule.s);
+const empty = !syn && full.length === 0;
+---
+<details class={`rule r-${tone}${empty ? ' empty' : ''}`} id={`rule-${k}`}>
+  <summary>
+    {letter ? <span class={`rl ${tone}`} aria-hidden="true">{letter}</span> : <span class={`rd ${tone}`} aria-hidden="true" />}
+    <span class="rn"><b>{field.short}</b><span class={`tag ${tone}`}>{statusWord(k, rule.s)}</span></span>
+    <span class="rs">{syn}</span>
+    <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M5 6.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </summary>
+  <div class="rule-body">
+    <p class="rule-what">{field.help}</p>
+    {full.map((p) => <p>{p}</p>)}
+  </div>
+</details>

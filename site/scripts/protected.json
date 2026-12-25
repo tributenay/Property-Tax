@@ -1,0 +1,102 @@
+[
+ [
+  "home",
+  "Interactive 50-State Map"
+ ],
+ [
+  "home",
+  "Select one of the 4 limits to color the map according to that limitation."
+ ],
+ [
+  "KS",
+  "Every school district must adopt a local option budget (LOB) of at least 15% of its state Foundation Formula funding, and a board may go up to the statewide average with no election. Above that average, up to the 33% maximum, the increase is subject to a protest petition (signed by 10% of electors within 40 days) and, if one is filed, an election. Cities, counties and other local governments have no spending cap. In 2026 lawmakers passed two bills letting voters petition against property-tax-funded budgets growing faster than Midwest CPI (capped at 3%), but both were vetoed (see Reforms below)."
+ ],
+ [
+  "KS",
+  "No limit on property tax revenue growth. Kansas had a \"tax lid\" from 2017 to 2021 (2015 SB 270), which required an election before a city or county could raise property tax revenue faster than inflation, with about two dozen exemptions. SB 13 (2021) repealed it and replaced it with Truth in Taxation, requiring a revenue-neutral rate-setting process."
+ ],
+ [
+  "KS",
+  "No cap on growth in a parcel's appraised value; property is reappraised annually at market value (agricultural land at use value). The Constitution fixes assessment ratios by class (residential 11.5% of appraised value; commercial and industrial 25%; agricultural land 30% of use value; vacant lots and nonprofit property 12%; public utilities 33%). This keeps homes taxed at a lower SHARE than businesses, but does nothing to limit overall increases. Proposed constitutional amendments to cap valuation growth failed in 2025 and 2026."
+ ],
+ [
+  "MO",
+  "No cap on local spending. The Hancock Amendment limits state revenue and bars unfunded mandates; local revenue is restrained by the voter-approval and rollback rules."
+ ],
+ [
+  "MO",
+  "New or higher local levies need voter approval. In reassessment years each government must roll back its rate ceiling so revenue from existing property grows no more than the lesser of inflation or 5%."
+ ],
+ [
+  "MO",
+  "No statewide cap. Property is reassessed every odd-numbered year at fixed ratios \u2013 19% of market value for homes and 32% for commercial property."
+ ],
+ [
+  "NH",
+  "No statewide limit. Several cities have charter tax or spending caps that councils can override by supermajority. Towns and school districts that adopt budgets at an annual meeting may adopt a tax cap by a three-fifths vote."
+ ],
+ [
+  "NH",
+  "Levy caps exist only where a city charter or local tax cap applies. On Nov. 3, 2026, voters in every town and city ward decided on a two-year school levy cap (prior year plus inflation plus new construction), which takes three-fifths of a district's voters; Concord's failed with 52.5%, and a Nov. 5 compilation found 94 district caps at or above the threshold."
+ ],
+ [
+  "NH",
+  "No cap on assessed value growth. Municipalities assess at market value and must revalue at least every five years."
+ ],
+ [
+  "NH",
+  "No limit on local tax rates. The state sets the statewide education property tax rate each year."
+ ],
+ [
+  "NH",
+  "No program buys down local property taxes. State adequacy aid and the statewide education tax fund part of school costs, and the state pays the low-income refund."
+ ],
+ [
+  "OR",
+  "No limit on local spending growth."
+ ],
+ [
+  "OR",
+  "No levy limit \u2013 in fact, voters can add additional local option levies by simple majority for up to five years for \"operations\"."
+ ],
+ [
+  "OR",
+  "Maximum assessed value may grow no more than 3% a year, and a property is taxed on the lesser of that or market value. There is NO reset on sale; new property enters at the area's average ratio."
+ ],
+ [
+  "OR",
+  "Taxes on each property are capped at $5 per $1,000 of market value for schools and $10 for other governments, and each district has a fixed permanent rate. But voter-approved bonds sit outside both limits."
+ ],
+ [
+  "WY",
+  "Local budgets must balance, but that does not cap their size."
+ ],
+ [
+  "WY",
+  "No levy cap."
+ ],
+ [
+  "WY",
+  "A single family home's assessed value may rise at most 4% a year, but it resets after a sale or new construction. Plus, 25% of value is exempt on the first $1 million."
+ ],
+ [
+  "WY",
+  "Constitutional and statutory caps on mill rates. Debt service and some voted levies sit outside the cap."
+ ],
+ [
+  "WY",
+  "The state funds a property tax refund program and the school foundation program, but lawmakers show restraint \u2013 the 2025 exemption expansion came with no general state reimbursement of local revenue losses."
+ ],
+ [
+  "MO",
+  "Per person, property tax rose 31.5% after inflation from FY2002 to FY2024, above the U.S. 25.9%. Voters can raise the ceiling or school levies by simple majority, and often do."
+ ],
+ [
+  "NH",
+  "Per person, property tax rose 36.4% after inflation from FY2002 to FY2024 (U.S. 25.9%). New Hampshire has no statewide limit on local levies or rates, and school districts, which levy about 60% of local property taxes (DRA 2025 rate book), had no restraint before 2026. On Nov. 3, 2026 every town voted on a two-year school levy cap, which binds only where three-fifths of a district's voters approve."
+ ],
+ [
+  "WY",
+  "Per person, property tax rose 9.1% after inflation from FY2002 to FY2024, below the U.S. rise of 25.9%. Mill caps hold rates down, but Wyoming has no levy cap or spending limit. Moreover, the assessment cap resets at time of sale, locking people into their homes and doing little to limit growth in the tax burden."
+ ]
+]

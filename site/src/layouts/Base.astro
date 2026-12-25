@@ -1,0 +1,86 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import { ASOF } from '../lib/guide';
+import { STATE_INDEX } from '../lib/state-index';
+interface Props { title: string; description: string; current?: string }
+const { title, description, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => base + p;
+const nav = [
+  ['states', '/states/', 'States'],
+  ['compare', '/compare/', 'Compare'],
+  ['learn', '/learn/', 'How limits work'],
+  ['ballot', '/ballot/', '2026 ballot'],
+  ['research', '/research/', 'Data and sources'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta name="theme-color" content="#10243b" />
+  <link rel="icon" href={u('/mark.svg')} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script is:inline data-base={base}>
+    /* Old hash links (#/state/WY, #/compare/AZ,WY) still land on the right page */
+    (function(){var h=location.hash;if(!h||h.indexOf('#/')!==0)return;var m=h.slice(2).split('/'),b=document.currentScript.dataset.base||'';
+      var map={state:function(a){return '/state/'+String(a).toLowerCase()+'/'},compare:function(a){return '/compare/'+(a?'?s='+a:'')},states:function(){return '/states/'},data:function(){return '/research/data/'},library:function(){return '/research/sources/'},methods:function(){return '/research/methods/'},learn:function(){return '/learn/'},ballot:function(){return '/ballot/'}};
+      var f=map[m[0]];if(f)location.replace(b+f(m[1]));})();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href={u('/')}><img src={u('/mark.svg')} alt="" width="36" height="36" /><b>50-State Property Tax Guide</b></a>
+      <nav class="nav" aria-label="Main">
+        {nav.map(([k, href, label]) => <a href={u(href)} aria-current={current === k ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <form class="find" role="search" action={u('/states/')} data-find>
+        <label class="sr" for="find-q">Find a state</label>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="find-q" name="q" type="search" placeholder="Find a state" autocomplete="off" list="state-list" />
+      </form>
+    </div>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>
+        <h2>50-State Property Tax Guide</h2>
+        <p>Americans for Tax Reform is a taxpayer advocacy group founded by Grover Norquist in 1985, at the request of President Ronald Reagan.</p>
+      </div>
+      <ul>
+        <li><a href={u('/research/methods/')}>How we coded each state</a></li>
+        <li><a href={u('/research/data/')}>Download the data</a></li>
+        <li><a href={u('/learn/#glossary')}>Glossary</a></li>
+        <li><a href={u('/ballot/')}>2026 ballot measures</a></li>
+      </ul>
+      <img class="atr" src={u('/atr-logo-white.svg')} alt="Americans for Tax Reform" width="168" height="40" />
+      <small>Research current as of {ASOF}.</small>
+    </div>
+  </footer>
+  <datalist id="state-list"></datalist>
+  <script is:inline define:vars={{ base, idx: STATE_INDEX }}>
+    var dl = document.getElementById('state-list');
+    if (dl) dl.innerHTML = idx.map(function (r) { return '<option value="' + r[1] + '"></option>'; }).join('');
+    document.querySelectorAll('form[data-find]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        var q = String(new FormData(f).get('q') || '').trim().toLowerCase();
+        var hit = idx.find(function (r) { return r[1].toLowerCase() === q || r[0].toLowerCase() === q; }) || idx.find(function (r) { return q && r[1].toLowerCase().indexOf(q) === 0; });
+        if (hit) { e.preventDefault(); location.href = base + '/state/' + hit[0].toLowerCase() + '/'; }
+      });
+    });
+  </script>
+</body>
+</html>

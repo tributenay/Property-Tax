@@ -1,0 +1,111 @@
+/* Hallmark · v2.0.0 · redesign: full, rebuilt in Astro and React · theme: Almanac, dealt 1/3 (seed atr-50-state-guide-property-1ce3·d2851599·2026-12-24·r0), recoloured and retyped to ATR's own brand (atr.org stylesheet: navy #10243b, red #f9333d, slate #8497ad, sky #8ec0ec; apotek-extracond and Montserrat) · copy: owner's own wording kept, interface text rewritten · shape: Index-First reference (map-led home, layered state pages) · signature: the four-box stamp */
+/* critique: one question, the map that answers it, and a state's whole story readable in its first screen; every further layer is one click and says what it holds */
+
+:root {
+  color-scheme: light dark;
+  /* ATR palette */
+  --atr-navy: #10243b;
+  --atr-navy-2: #0b1a2c;
+  --atr-red: #f9333d;
+  --atr-red-ink: #c8202a;
+  --atr-slate: #8497ad;
+  --atr-sky: #8ec0ec;
+  --atr-mist: #d3dde8;
+
+  /* Paper and ink (light) */
+  --paper: #eef2f7;
+  --paper-2: #e3e9f1;
+  --sheet: #fbfcfe;
+  --ink: #10243b;
+  --ink-2: #33445a;
+  --muted: #56677d;
+  --rule: #cfd8e3;
+  --rule-2: #10243b;
+  --accent: #c8202a;
+  --accent-2: #a8151f;
+  --on-accent: #fbfcfe;
+  --focus: #c8202a;
+  --link: #10243b;
+  --on-navy: #f3f6fa;
+  --on-navy-2: #c2cfdd;
+  --on-navy-3: #93a6bc;
+
+  /* Status: the owner's tuned map colours */
+  --yes: #0b6b4f;
+  --yes-soft: #dcefe5;
+  --yes-ink-on: #f3faf6;
+  --levy: #9fd6b8;
+  --part: #e8952f;
+  --part-soft: #fbeed7;
+  --part-text: #7a4a07;
+  --none: #d5dad7;
+  --none-ink: #5d6672;
+  --harm: #bf3a2c;
+  --harm-soft: #f7e1de;
+  --bad: #bf3a2c;
+  --t1: #0b6b4f; --t2: #9fd6b8; --t3: #f5a24f; --t4: #d5dad7; --t5: #bf3a2c;
+
+  /* Type */
+  --font-display: apotek-extracond, "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: Montserrat, "Montserrat Fallback", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, monospace;
+  --display-weight: 700;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  --text-2xl: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+  --text-hero: clamp(3rem, 1.6rem + 5.2vw, 6.25rem);
+
+  /* Space, 4px grid */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px; --s20: 80px; --s24: 96px;
+
+  --radius: 0;
+  --radius-ctl: 2px;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+  --container: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --gap: 32px;
+
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --ease-move: cubic-bezier(.77, 0, .175, 1);
+  --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --shadow-sheet: 0 24px 64px -24px color-mix(in srgb, var(--atr-navy) 40%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0b1726;
+    --paper-2: #10203a;
+    --sheet: #12233a;
+    --ink: #eef3f8;
+    --ink-2: #c5d1de;
+    --muted: #93a6bc;
+    --rule: #26384f;
+    --rule-2: #c5d1de;
+    --accent: #ff5b63;
+    --accent-2: #ff7a80;
+    --on-accent: #1a0507;
+    --focus: #ff5b63;
+    --link: #eef3f8;
+    --yes: #3fbf8f;
+    --yes-soft: #12352a;
+    --yes-ink-on: #04170f;
+    --levy: #2f7d5c;
+    --part: #f0a94a;
+    --part-soft: #3a2a10;
+    --part-text: #f3c27e;
+    --none: #33445a;
+    --none-ink: #a9b7c7;
+    --harm: #ef6b5b;
+    --harm-soft: #3d1a16;
+    --t1: #3fbf8f; --t2: #2f7d5c; --t3: #f0a94a; --t4: #3a4a5e; --t5: #ef6b5b;
+    --shadow-sheet: 0 24px 64px -16px rgb(0 0 0 / .6);
+  }
+}
+
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 112%; ascent-override: 86%; descent-override: 22%; }

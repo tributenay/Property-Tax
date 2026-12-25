@@ -1,0 +1,45 @@
+---
+// A line chart drawn at build time. Hover or tap shows each year's values (script at the bottom of the state page).
+interface Series { name: string; short: string; ys: (number | null)[]; tone: 'state' | 'us' | 'cpi' }
+interface Props { id: string; xs: number[]; series: Series[]; fmt: 'usd' | 'pct2'; label: string; zero?: boolean }
+const { id, xs, series, fmt, label, zero } = Astro.props;
+const W = 720, H = 300, L = 56, T = 16, B = 32;
+const R = Math.max(60, 16 + 7.2 * Math.max(...series.map((s) => s.short.length)));
+const vals = series.flatMap((s) => s.ys).filter((v): v is number => v != null);
+let lo = Math.min(...vals), hi = Math.max(...vals);
+if (zero) lo = Math.min(0, lo);
+function nice(a: number, b: number, n = 4) {
+  const span = b - a || 1, raw = span / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw)!;
+  const t: number[] = []; for (let v = Math.floor(a / step) * step; v <= b + step * 0.001; v += step) t.push(+v.toFixed(6));
+  if (t[t.length - 1] < b) t.push(t[t.length - 1] + step);
+  return t;
+}
+const ticks = nice(lo, hi * 1.04);
+const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+const x0 = xs[0], x1 = xs[xs.length - 1];
+const X = (x: number) => L + ((x - x0) / (x1 - x0 || 1)) * (W - L - R);
+const Y = (v: number) => T + (1 - (v - y0) / (y1 - y0 || 1)) * (H - T - B);
+const f = (v: number) => (fmt === 'usd' ? (v >= 1000 ? '$' + (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'k' : '$' + Math.round(v)) : v.toFixed(2) + '%');
+const xt = xs.filter((x) => (x - x0) % 4 === 0 || x === x1).filter((x, i, a) => !(x !== x1 && x1 - x < 2));
+const paths = series.map((s) => {
+  const pts = xs.map((x, j) => (s.ys[j] == null ? null : [X(x), Y(s.ys[j]!)])).filter(Boolean) as number[][];
+  return { s, d: 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'), end: pts[pts.length - 1] };
+});
+const labs = paths.map((p) => ({ y: p.end[1], x: p.end[0], t: p.s.short, tone: p.s.tone })).sort((a, b) => a.y - b.y);
+for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 16) labs[i].y = labs[i - 1].y + 16;
+const payload = JSON.stringify({ xs, fmt, series: series.map((s) => ({ name: s.name, ys: s.ys, tone: s.tone })), L, R, W, T, H, B, y0, y1, x0, x1 });
+---
+<svg class="lc" id={id} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} data-chart={payload}>
+  {ticks.map((v) => (<>
+    <line class={`gl${v === 0 ? ' z' : ''}`} x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} />
+    <text class="ax" x={L - 10} y={Y(v) + 4} text-anchor="end">{f(v)}</text>
+  </>))}
+  {xt.map((x) => <text class="ax" x={X(x)} y={H - 8} text-anchor="middle">{x}</text>)}
+  {paths.map((p) => <path class={`sr ${p.s.tone}`} d={p.d} />)}
+  {paths.map((p) => <circle class={`end ${p.s.tone}`} cx={p.end[0]} cy={p.end[1]} r="4" />)}
+  {labs.map((l) => <text class={`dl ${l.tone}`} x={l.x + 10} y={l.y + 4}>{l.t}</text>)}
+  <line class="xh" y1={T} y2={H - B} x1="-10" x2="-10" />
+  {series.map((s, i) => <circle class={`hd ${s.tone}`} r="5" cx="-10" cy="-10" data-i={i} />)}
+  <rect class="hov" x={L} y={T} width={W - L - R} height={H - T - B} fill="transparent" />
+</svg>

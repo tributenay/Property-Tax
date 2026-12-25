@@ -1,0 +1,17 @@
+{
+  "name": "atr-property-tax-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/extract-data.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/extract-data.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

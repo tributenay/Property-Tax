@@ -1,0 +1,368 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stamp from '../../components/Stamp';
+import RuleRow from '../../components/RuleRow.astro';
+import LineChart from '../../components/LineChart.astro';
+import { STATES, DATA, LIMITS, LETTER, PROTECTIONS, RELIEF, FIELDS, slug, usd, signed, ordinal, paras, verdictOf, VERDICT_TONE, countLine } from '../../lib/guide';
+
+export function getStaticPaths() {
+  return STATES.map((s: any) => ({ params: { ab: slug(s.ab) }, props: { s } }));
+}
+const { s } = Astro.props as { s: any };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const us = DATA.usRec, rec = s.rec, cpi = DATA.cpi;
+const verdict = verdictOf(s);
+const vt = verdict ? VERDICT_TONE[verdict] : 'part';
+const inForce = (ks: string[]) => ks.filter((k) => s.f[k].s === 'Yes').length;
+const partOf = (ks: string[]) => ks.filter((k) => s.f[k].s === 'Partial').length;
+
+// "Has it worked?" text: first paragraph is the verdict, the rest are labelled parts
+const worked = paras(s.worked).map((p) => { const m = p.match(/^([A-Z][^:]{2,40}):\s*(.*)$/); return m ? { h: m[1], t: m[2] } : { h: '', t: p }; });
+const workedRest = worked.slice(1);
+const loop = paras(s.loop).map((p) => { const m = p.match(/^([A-Z][^:]{2,40}):\s*(.*)$/); return m ? { h: m[1], t: m[2] } : { h: '', t: p }; });
+const reforms = paras(s.reforms).map((p) => { const m = p.match(/^(\d{4}(?:[–-]\d{2,4})?):\s*(.*)$/); return m ? { h: m[1], t: m[2] } : { h: '', t: p }; });
+
+// The record chart: dollars per person, with the state's FY2002 level grown with inflation
+const xs: number[] = rec?.ser?.y || [];
+const st = rec?.ser?.pc || [];
+const usBy = Object.fromEntries((us.ser.y as number[]).map((y, i) => [y, us.ser.pc[i]]));
+const infl = xs.map((y) => (st[0] != null && cpi[y] ? +(st[0] * cpi[y] / cpi[xs[0]]).toFixed(1) : null));
+const growth = (a: (number | null)[]) => { const v = a.filter((x): x is number => x != null); return v.length > 1 ? signed((v[v.length - 1] / v[0] - 1) * 100, 0) : ''; };
+const series = [
+  { name: s.name, short: s.ab + ' ' + growth(st), ys: st, tone: 'state' as const },
+  { name: `${s.name} FY2002 level grown with inflation`, short: 'Inflation ' + growth(infl), ys: infl, tone: 'cpi' as const },
+  { name: 'United States', short: 'U.S. ' + growth(us.ser.pc), ys: xs.map((y) => usBy[y] ?? null), tone: 'us' as const },
+];
+
+const ttGroups = s.tt || [];
+const resByType: Record<string, any[]> = {};
+(s.res || []).forEach((r: any) => { (resByType[r.ty] ||= []).push(r); });
+const gov = s.gov || {};
+const others = STATES.filter((o: any) => o.ab !== s.ab);
+const desc = `${s.name}: ${countLine(s)} of the four property tax limits. ${s.workedSyn || ''}`.slice(0, 300);
+---
+<Base title={`${s.name} property tax limits | 50-State Property Tax Guide`} description={desc} current="states">
+  <article class="sp">
+    <header class="sp-head">
+      <div class="wrap sp-head-in">
+        <div class="sp-title">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}/states/`}>All states</a></nav>
+          <h1>{s.name}</h1>
+          <p class="sp-count"><b class="num">{s.yes}</b> of 4 limits in force{s.part ? <>, <b class="num">{s.part}</b> partial</> : ''}</p>
+          <p class="sp-dek">{s.notes}</p>
+        </div>
+        <div class="sp-seal">
+          <Stamp s={s} size={232} six labels className="seal" />
+        </div>
+      </div>
+      <div class="wrap">
+        <dl class="figs">
+          {rec && <div><dt>Property tax per person, FY2024</dt><dd><span class="num">{usd(rec.pc2024)}</span><small>{ordinal(rec.pcRank)} highest of 50</small></dd></div>}
+          {rec && <div><dt>Change after inflation, FY2002–24</dt><dd><span class="num">{signed(rec.real_pc_2002_2024)}</span><small>U.S. {signed(us.real_pc_2002_2024)}</small></dd></div>}
+          {s.tf && <div><dt>Effective rate on homes</dt><dd><span class="num">{s.tf.rate.toFixed(2)}%</span><small>{ordinal(s.tf.property)} lowest, Tax Foundation 2026</small></dd></div>}
+          {verdict && <div class="fig-v"><dt>Has it worked?</dt><dd><span class={`verdict ${vt}`}>{verdict}</span><small><a href="#worked">Why</a></small></dd></div>}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap sp-body">
+      <nav class="rail" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#limits">The four limits</a></li>
+          <li><a href="#worked">Has it worked?</a></li>
+          <li><a href="#protections">Protections</a></li>
+          <li><a href="#relief">Relief and the state</a></li>
+          <li><a href="#more">Go deeper</a></li>
+        </ol>
+        <a class="btn" href={`${base}/compare/?s=${s.ab}`}>Compare with another state</a>
+      </nav>
+
+      <div class="sp-main">
+        <section id="limits" class="block" aria-labelledby="limits-h">
+          <div class="block-head">
+            <h2 id="limits-h">The four limits</h2>
+            <p>One line each. Open a limit for the full rule, its exceptions and the law behind it.</p>
+          </div>
+          <div class="rules">
+            {LIMITS.map((k) => <RuleRow k={k} rule={s.f[k]} letter={LETTER[k]} />)}
+          </div>
+        </section>
+
+        <section id="worked" class={`block worked w-${vt}`} aria-labelledby="worked-h">
+          <div class="block-head">
+            <h2 id="worked-h">Has it worked?</h2>
+            {verdict && <span class={`verdict ${vt}`}>{verdict}</span>}
+          </div>
+          <p class="worked-syn">{s.workedSyn}</p>
+          {xs.length > 0 && (
+            <figure class="chart">
+              <figcaption><b>Property tax per person</b> All state and local property tax divided by residents, in dollars of each year, with the change from FY2002 at the end of each line. The dotted line grows {s.name}'s FY2002 level with inflation.</figcaption>
+              <LineChart id={`pc-${s.ab}`} xs={xs} series={series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY2024`} />
+            </figure>
+          )}
+          {workedRest.length > 0 && (
+            <details class="deeper">
+              <summary>Why it leaks and how localities get around it</summary>
+              {workedRest.map((p) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}
+            </details>
+          )}
+        </section>
+
+        <section id="protections" class="block" aria-labelledby="prot-h">
+          <div class="block-head">
+            <h2 id="prot-h">Protections when taxes go up</h2>
+            <p><b class="num">{inForce(PROTECTIONS)}</b> of {PROTECTIONS.length} in force{partOf(PROTECTIONS) ? `, ${partOf(PROTECTIONS)} partial` : ''}. Notice, votes and rollbacks that apply before a government can collect more.</p>
+          </div>
+          <div class="rules compact">
+            {PROTECTIONS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+          </div>
+        </section>
+
+        <section id="relief" class="block" aria-labelledby="relief-h">
+          <div class="block-head">
+            <h2 id="relief-h">Relief and the state's role</h2>
+            <p>Who the limits cover, breaks for homeowners, and state money that pays local bills.</p>
+          </div>
+          <div class="rules compact">
+            {RELIEF.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+          </div>
+        </section>
+
+        <section id="more" class="block" aria-labelledby="more-h">
+          <div class="block-head">
+            <h2 id="more-h">Go deeper</h2>
+            <p>The full research file, one topic at a time.</p>
+          </div>
+          <div class="chapters">
+            {loop.length > 0 && (
+              <details class="chapter">
+                <summary><span class="ch-t">Where the limits leak</span><span class="ch-s">{s.loopSum}</span></summary>
+                <div class="ch-body">{loop.map((p) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</div>
+              </details>
+            )}
+            {reforms.length > 0 && (
+              <details class="chapter">
+                <summary><span class="ch-t">Recent reforms and the 2026 ballot</span><span class="ch-s">{reforms.length} entries, {reforms[0].h || ''}{reforms.length > 1 && reforms[reforms.length - 1].h ? ` to ${reforms[reforms.length - 1].h}` : ''}</span></summary>
+                <div class="ch-body">{reforms.map((p) => <div class="reform">{p.h && <b class="num">{p.h}</b>}<p>{p.t}</p></div>)}</div>
+              </details>
+            )}
+            {s.juris && (
+              <details class="chapter">
+                <summary><span class="ch-t">Local governments that tax</span><span class="ch-s"><span class="num">{gov.total?.toLocaleString('en-US')}</span> local governments in the 2022 Census</span></summary>
+                <div class="ch-body">
+                  <dl class="govs">
+                    {[['Counties', gov.county], ['Cities and towns', (gov.muni || 0) + (gov.town || 0)], ['School districts', gov.school], ['Special districts', gov.special]].filter(([, v]) => v).map(([l, v]) => <div><dt>{l}</dt><dd class="num">{(v as number).toLocaleString('en-US')}</dd></div>)}
+                  </dl>
+                  <p>{s.juris}</p>
+                  {s.jnote && <p class="note">{s.jnote}</p>}
+                </div>
+              </details>
+            )}
+            {ttGroups.length > 0 && (
+              <details class="chapter">
+                <summary><span class="ch-t">What taxpayer groups say</span><span class="ch-s">{ttGroups.length} statements from {new Set(ttGroups.map((t: any) => t.o)).size} groups</span></summary>
+                <div class="ch-body">
+                  <ul class="tt">
+                    {ttGroups.map((t: any) => (
+                      <li><p class="tt-o">{t.o}{t.d && <span>{t.d}</span>}</p><p class="tt-t">{t.u ? <a href={t.u}>{t.ti}</a> : t.ti}</p>{t.post && <p class="tt-p">{t.post}</p>}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            )}
+            {(s.res || []).length > 0 && (
+              <details class="chapter">
+                <summary><span class="ch-t">Sources</span><span class="ch-s"><span class="num">{s.res.length}</span> documents, from bill texts to news</span></summary>
+                <div class="ch-body">
+                  {Object.entries(resByType).map(([ty, rs]) => (
+                    <div class="src-g"><h3>{ty}</h3><ul>{rs.map((r) => <li><a href={r.u}>{r.t}</a><span>{r.h}</span></li>)}</ul></div>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        </section>
+
+        <nav class="next-states" aria-label="Other states">
+          <label for="jump">Go to another state</label>
+          <select id="jump" data-jump>
+            <option value="">Choose a state</option>
+            {others.map((o: any) => <option value={`${base}/state/${slug(o.ab)}/`}>{o.name}</option>)}
+          </select>
+        </nav>
+      </div>
+    </div>
+  </article>
+  <div class="tip" role="tooltip" hidden></div>
+</Base>
+
+<script>
+  // Jump menu
+  document.querySelector<HTMLSelectElement>('[data-jump]')?.addEventListener('change', (e) => { const v = (e.target as HTMLSelectElement).value; if (v) location.href = v; });
+  // Open a rule when its link is followed
+  const openHash = () => { const el = location.hash && document.querySelector<HTMLDetailsElement>(location.hash); if (el?.tagName === 'DETAILS') el.open = true; };
+  addEventListener('hashchange', openHash); openHash();
+  // Chart crosshair and tooltip
+  const tip = document.querySelector<HTMLDivElement>('.tip')!;
+  const fmtv = (f: string, v: number) => f === 'usd' ? '$' + Math.round(v).toLocaleString('en-US') : v.toFixed(2) + '%';
+  document.querySelectorAll<SVGSVGElement>('svg[data-chart]').forEach((svg) => {
+    const c = JSON.parse(svg.dataset.chart!);
+    const X = (x: number) => c.L + (x - c.x0) / (c.x1 - c.x0 || 1) * (c.W - c.L - c.R);
+    const Y = (v: number) => c.T + (1 - (v - c.y0) / (c.y1 - c.y0 || 1)) * (c.H - c.T - c.B);
+    const hov = svg.querySelector('.hov')!, xh = svg.querySelector('.xh')!, dots = svg.querySelectorAll<SVGCircleElement>('.hd');
+    const move = (e: PointerEvent) => {
+      const m = svg.getScreenCTM(); if (!m) return;
+      const px = (e.clientX - m.e) / m.a;
+      let j = 0, best = 1e9; c.xs.forEach((x: number, i: number) => { const d = Math.abs(X(x) - px); if (d < best) { best = d; j = i; } });
+      const x = X(c.xs[j]); svg.classList.add('on'); xh.setAttribute('x1', String(x)); xh.setAttribute('x2', String(x));
+      dots.forEach((d) => { const v = c.series[+d.dataset.i!].ys[j]; d.style.display = v == null ? 'none' : ''; if (v != null) { d.setAttribute('cx', String(x)); d.setAttribute('cy', String(Y(v))); } });
+      tip.innerHTML = `<b>FY${c.xs[j]}</b>` + c.series.map((s: any) => s.ys[j] == null ? '' : `<div class="tr"><span><i class="${s.tone}"></i>${s.name}</span><b>${fmtv(c.fmt, s.ys[j])}</b></div>`).join('');
+      tip.hidden = false;
+      const sx = m.a * x + m.e, w = tip.offsetWidth, vw = document.documentElement.clientWidth;
+      tip.style.left = (sx + 16 + w > vw - 8 ? sx - w - 16 : sx + 16) + 'px';
+      tip.style.top = (e.clientY + scrollY - tip.offsetHeight / 2) + 'px';
+    };
+    hov.addEventListener('pointermove', move as any); hov.addEventListener('pointerdown', move as any);
+    hov.addEventListener('pointerleave', () => { svg.classList.remove('on'); tip.hidden = true; });
+  });
+</script>
+
+<style is:global>
+  .sp-head { background: var(--atr-navy); color: var(--on-navy-2); padding: var(--s10) 0 0; }
+  .sp-head-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s10); align-items: end; }
+  .crumbs a { color: var(--on-navy-3); font-size: var(--text-sm); text-decoration-color: color-mix(in srgb, var(--atr-red) 70%, transparent); }
+  .sp-head h1 { color: var(--on-navy); font-size: var(--text-hero); line-height: .9; margin-top: var(--s4); }
+  .sp-count { margin-top: var(--s4); font-size: var(--text-lg); color: var(--on-navy); }
+  .sp-count b { font-weight: 500; }
+  .sp-dek { margin-top: var(--s4); max-width: 64ch; font-size: var(--text-base); line-height: 1.65; }
+  .seal { --ink: var(--on-navy); --muted: var(--on-navy-3); --rule-strong: var(--on-navy-3); --yes: var(--t1); --stamp-on: var(--on-navy); filter: drop-shadow(0 0 0 transparent); }
+  @media (prefers-color-scheme: light) { .seal { --yes: #1e9a70; } }
+  .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--s10) 0 0; border-top: 1px solid color-mix(in srgb, var(--on-navy) 18%, transparent); }
+  .figs > div { padding: var(--s5) var(--s5) var(--s6) 0; }
+  .figs > div + div { padding-left: var(--s5); border-left: 1px solid color-mix(in srgb, var(--on-navy) 18%, transparent); }
+  .figs dt { font-size: var(--text-xs); color: var(--on-navy-3); }
+  .figs dd { margin: var(--s2) 0 0; display: grid; gap: 4px; }
+  .figs dd .num { font-size: var(--text-xl); color: var(--on-navy); font-weight: 500; line-height: 1.1; }
+  .figs small { font-size: var(--text-xs); color: var(--on-navy-3); }
+  .figs small a { color: var(--on-navy-2); }
+  .fig-v .verdict { justify-self: start; height: 34px; font-size: var(--text-base); }
+  @media (max-width: 900px) {
+    .sp-head-in { grid-template-columns: minmax(0, 1fr) 96px; gap: var(--s4); align-items: start; }
+    .sp-seal { padding-top: var(--s8); } .seal { width: 96px; height: auto; }
+    .seal text { display: none; }
+    .worked-syn { font-size: var(--text-md); }
+    .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .figs > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .figs > div:nth-child(n+3) { border-top: 1px solid color-mix(in srgb, var(--on-navy) 18%, transparent); }
+  }
+
+  .sp-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s12); padding-top: var(--s12); }
+  .rail { position: sticky; top: 96px; align-self: start; font-size: var(--text-sm); }
+  .rail p { color: var(--muted); font-size: var(--text-xs); margin-bottom: var(--s2); }
+  .rail ol { list-style: none; margin: 0 0 var(--s6); padding: 0; border-left: 2px solid var(--rule); }
+  .rail a:not(.btn) { display: block; padding: 6px 0 6px var(--s3); margin-left: -2px; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none; transition: color .15s var(--ease), border-color .15s var(--ease); }
+  .rail a:not(.btn):hover { color: var(--ink); border-left-color: var(--muted); }
+  .rail a[aria-current="true"] { color: var(--ink); font-weight: 600; border-left-color: var(--atr-red); }
+  .rail .btn { width: 100%; font-size: var(--text-xs); padding: 0 12px; }
+  @media (max-width: 1000px) { .sp-body { grid-template-columns: minmax(0, 1fr); } .rail { display: none; } }
+
+  .block { padding-bottom: var(--s16); }
+  .block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s5); padding-bottom: var(--s4); border-bottom: 2px solid var(--ink); }
+  .block-head h2 { font-size: var(--text-xl); }
+  .block-head p { flex: 1 1 320px; color: var(--muted); font-size: var(--text-sm); }
+  .block-head p b { color: var(--ink); }
+
+  .rule { border-bottom: 1px solid var(--rule); }
+  .rule summary { list-style: none; display: grid; grid-template-columns: 48px minmax(0, 220px) minmax(0, 1fr) 24px; gap: var(--s4); align-items: start; padding: var(--s5) 0; cursor: pointer; transition: background-color .15s var(--ease); }
+  .rule summary::-webkit-details-marker { display: none; }
+  .rule summary:hover { background: color-mix(in srgb, var(--sheet) 70%, transparent); }
+  .rule summary:hover .rs { color: var(--ink); }
+  .rl { display: grid; place-items: center; width: 48px; height: 48px; font: 700 1.75rem/1 var(--font-display); }
+  .rl.yes { background: var(--yes); color: var(--yes-ink-on); }
+  .rl.part { background: linear-gradient(to top, var(--part) 50%, transparent 50%); box-shadow: inset 0 0 0 2px var(--part); color: var(--ink); }
+  .rl.none { box-shadow: inset 0 0 0 2px var(--rule); color: var(--muted); }
+  .rd { width: 12px; height: 12px; margin: 6px 0 0 18px; }
+  .rd.yes { background: var(--yes); } .rd.part { background: linear-gradient(to top, var(--part) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--part); } .rd.none { box-shadow: inset 0 0 0 1.5px var(--muted); } .rd.harm { background: var(--harm); } .rd.neutral { background: var(--ink-2); }
+  .rn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .rn b { color: var(--ink); font-size: var(--text-md); line-height: 1.3; }
+  .rs { color: var(--ink-2); line-height: 1.6; transition: color .15s var(--ease); }
+  .chev { color: var(--muted); padding-top: 4px; transition: transform .2s var(--ease); }
+  .rule[open] .chev { transform: rotate(180deg); }
+  .rule.empty summary { pointer-events: none; } .rule.empty .chev { visibility: hidden; }
+  .rule-body { margin: 0 0 var(--s6) calc(48px + var(--s4) + 220px + var(--s4)); padding: var(--s5) var(--s6); background: var(--sheet); border-top: 2px solid var(--ink); max-width: 72ch; }
+  .rule-body p { line-height: 1.7; }
+  .rule-body p + p { margin-top: var(--s3); }
+  .rule-what { color: var(--muted); font-size: var(--text-sm); padding-bottom: var(--s3); border-bottom: 1px solid var(--rule); margin-bottom: var(--s3); }
+  .rules.compact .rule summary { grid-template-columns: 48px minmax(0, 220px) minmax(0, 1fr) 24px; padding: var(--s4) 0; }
+  @media (max-width: 720px) {
+    .rule summary, .rules.compact .rule summary { grid-template-columns: 40px minmax(0, 1fr) 24px; gap: var(--s2) var(--s3); }
+    .rl { width: 40px; height: 40px; font-size: 1.4rem; }
+    .rn { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .rs { grid-column: 2; grid-row: 2; }
+    .chev { grid-column: 3; grid-row: 1; }
+    .rd { margin-left: 14px; }
+    .rule-body { margin-left: 0; padding: var(--s4); }
+  }
+
+  .worked .block-head { border-bottom-color: var(--ink); }
+  .worked .verdict { height: 32px; font-size: var(--text-base); }
+  .worked-syn { margin: var(--s6) 0; font-size: var(--text-lg); line-height: 1.5; color: var(--ink); max-width: 60ch; }
+  .chart { margin: 0; padding: var(--s6); background: var(--sheet); }
+  .chart figcaption { font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--s4); max-width: 72ch; }
+  .chart figcaption b { color: var(--ink); display: block; font-size: var(--text-md); margin-bottom: 4px; }
+  .lc { width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+  .lc .gl { stroke: var(--rule); stroke-width: 1; } .lc .gl.z { stroke: var(--muted); }
+  .lc .ax { fill: var(--muted); font: 400 12px var(--font-num); }
+  .lc path.sr { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .lc .sr.state { stroke: var(--atr-red-ink); stroke-width: 2.5; } .lc .sr.us { stroke: var(--muted); stroke-dasharray: 6 4; } .lc .sr.cpi { stroke: var(--ink); stroke-dasharray: 1.5 4; }
+  .lc .end, .lc .hd { stroke: var(--sheet); stroke-width: 2; } .lc circle.state { fill: var(--atr-red-ink); } .lc circle.us { fill: var(--muted); } .lc circle.cpi { fill: var(--ink); }
+  .lc .dl { font: 600 12px var(--font-body); } .lc .dl.state { fill: var(--atr-red-ink); } .lc .dl.us, .lc .dl.cpi { fill: var(--ink-2); }
+  .lc .xh { stroke: var(--ink); stroke-width: 1; opacity: 0; } .lc .hd { opacity: 0; } .lc.on .xh, .lc.on .hd { opacity: 1; }
+  @media (prefers-color-scheme: dark) { .lc path.sr.state { stroke: var(--accent); } .lc circle.state, .lc .dl.state { fill: var(--accent); } }
+  .tip { position: absolute; z-index: 60; min-width: 220px; padding: var(--s3); background: var(--atr-navy); color: var(--on-navy-2); font-size: var(--text-xs); pointer-events: none; box-shadow: var(--shadow-sheet); }
+  .tip b { color: var(--on-navy); }
+  .tip .tr { display: flex; justify-content: space-between; gap: var(--s4); margin-top: 4px; }
+  .tip i { display: inline-block; width: 10px; height: 2px; margin-right: 6px; vertical-align: middle; background: var(--on-navy-3); }
+  .tip i.state { background: var(--atr-red); } .tip i.cpi { background: var(--on-navy); }
+
+  details.deeper { margin-top: var(--s5); }
+  details.deeper summary, .chapter summary { cursor: pointer; }
+  details.deeper summary { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+  details.deeper p { margin-top: var(--s3); max-width: 72ch; line-height: 1.7; }
+  details.deeper b, .ch-body b { color: var(--ink); }
+
+  .chapter { border-bottom: 1px solid var(--rule); }
+  .chapter summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s6); padding: var(--s5) 0; position: relative; padding-right: 32px; transition: background-color .15s var(--ease); }
+  .chapter summary::-webkit-details-marker { display: none; }
+  .chapter summary::after { content: ""; position: absolute; right: 4px; top: 28px; width: 8px; height: 8px; border-right: 1.6px solid var(--muted); border-bottom: 1.6px solid var(--muted); transform: rotate(45deg); transition: transform .2s var(--ease); }
+  .chapter[open] summary::after { transform: rotate(-135deg); top: 32px; }
+  .chapter summary:hover .ch-t { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+  .ch-t { font: 600 var(--text-md)/1.3 var(--font-body); color: var(--ink); }
+  .ch-s { color: var(--muted); font-size: var(--text-sm); text-align: right; }
+  @media (max-width: 720px) { .chapter summary { grid-template-columns: minmax(0, 1fr); } .ch-s { text-align: left; } }
+  .ch-body { padding: 0 0 var(--s8); max-width: 76ch; }
+  .ch-body p { line-height: 1.7; } .ch-body p + p { margin-top: var(--s3); }
+  .ch-body .note { color: var(--muted); font-size: var(--text-sm); }
+  .reform { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+  .reform b { color: var(--ink); }
+  .govs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 var(--s5); border-top: 2px solid var(--ink); }
+  .govs > div { padding: var(--s3) var(--s3) var(--s3) 0; }
+  .govs dt { font-size: var(--text-xs); color: var(--muted); } .govs dd { margin: 4px 0 0; font-size: var(--text-xl); color: var(--ink); }
+  @media (max-width: 560px) { .govs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tt { list-style: none; margin: 0; padding: 0; }
+  .tt li { padding: var(--s4) 0; border-top: 1px solid var(--rule); }
+  .tt-o { font-size: var(--text-xs); color: var(--muted); display: flex; gap: var(--s3); flex-wrap: wrap; } .tt-o span::before { content: ""; }
+  .tt-t { font-weight: 600; color: var(--ink); margin-top: 4px !important; }
+  .tt-p { font-size: var(--text-sm); margin-top: 4px !important; }
+  .src-g + .src-g { margin-top: var(--s6); }
+  .src-g h3 { font-size: var(--text-sm); color: var(--muted); font-weight: 600; margin-bottom: var(--s2); }
+  .src-g ul { list-style: none; margin: 0; padding: 0; }
+  .src-g li { padding: var(--s2) 0; border-top: 1px solid var(--rule); display: grid; gap: 2px; font-size: var(--text-sm); }
+  .src-g li span { color: var(--muted); font-size: var(--text-xs); }
+  .src-g a { overflow-wrap: anywhere; }
+
+  .next-states { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); padding: var(--s8) 0; border-top: 2px solid var(--ink); }
+  .next-states label { font-weight: 600; color: var(--ink); }
+  .next-states select { height: 44px; min-width: 240px; max-width: 100%; border: 1px solid var(--muted); border-radius: var(--radius-ctl); background: var(--sheet); color: var(--ink); font: 500 var(--text-base)/1 var(--font-body); padding: 0 var(--s3); }
+</style>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title: string; current: string; live: string }
+const { title, current, live } = Astro.props;
+---
+<Base title={`${title} | 50-State Property Tax Guide`} description={title} current={current}>
+  <section class="section"><div class="wrap">
+    <h1 style="font-size:var(--text-2xl)">{title}</h1>
+    <p style="margin-top:16px;max-width:60ch">This page is next in the rebuild. Until then it lives on the current site: <a href={`https://propertytaxes.netlify.app/${live}`}>{title}</a>.</p>
+  </div></section>
+</Base>
