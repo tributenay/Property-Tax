@@ -108,3 +108,13 @@ html[data-theme] { --torch: none; }
 html[data-theme="3"] { --torch: grayscale(1) contrast(1.2) sepia(1) hue-rotate(290deg) saturate(2.4); }
 .lead-fig video { filter: var(--torch); }
 .card-verdict.v-ok, .card-verdict.v-part, .card-verdict.v-bad { background: none; color: inherit; }
+/* Hero: the torch stands alone, no box behind it; the dek and finder sit under it */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lead { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 24px 0 32px; }
+.lead-fig { grid-column: 1; grid-row: auto; border-left: 0; padding-left: 0; margin: 0; }
+.lead-fig video { width: auto; max-width: 100%; height: 380px; object-fit: contain; background: transparent; }
+.lead-body { grid-column: 1; width: 100%; max-width: 960px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; margin-top: 16px; }
+@media (max-width: 760px) { .lead-fig video { height: 280px; } .lead-body { grid-template-columns: minmax(0, 1fr); } }
+.lead-fig video { aspect-ratio: 600 / 1020; }
+.lead-fig video { mix-blend-mode: darken; }
+@media (max-width: 760px) { .lead-fig video { height: 232px; } }

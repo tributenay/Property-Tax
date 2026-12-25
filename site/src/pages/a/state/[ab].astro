@@ -12,7 +12,7 @@ const { s } = Astro.props as { s: any };
 const m = stateModel(s);
 const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base + '/a';
 ---
-<Layout title={`${s.name}: property tax limits | The 50-State Property Tax Guide`} current="research">
+<Layout title={`${s.name}: property tax limits | ATR Property Tax Guide`} current="research">
   <div class="wrap">
     <p class="dateline">{s.name} state file. Research current as of {ASOF}.</p>
     <article class="story">

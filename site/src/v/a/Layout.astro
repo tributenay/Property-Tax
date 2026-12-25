@@ -9,7 +9,7 @@ const P = base + '/a';
 const nav = [['home', '/', 'Front page'], ['research', '/research/', 'All states'], ['compare', '/compare/', 'Compare'], ['learn', '/learn/', 'How limits work'], ['ballot', '/ballot/', '2026 ballot']];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="1">
 <head>
   <meta charset="utf-8" />
   <script is:inline>(function(){var p=new URLSearchParams(location.search).get("p");if(p&&/^[1-5]$/.test(p)){document.documentElement.dataset.theme=p;addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='/']");if(a&&!/[?&]p=/.test(a.href)){var u=new URL(a.href);u.searchParams.set("p",p);a.href=u.href;}},true);}})();</script><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,7 +22,7 @@ const nav = [['home', '/', 'Front page'], ['research', '/research/', 'All states
   <header class="mast">
     <div class="wrap">
       <div class="mast-top"><img src={`${base}/atr-logo-white.svg`} alt="Americans for Tax Reform" width="125" height="30" /><span>Research current as of {ASOF}</span></div>
-      <a class="nameplate" href={`${P}/`}>The 50-State Property Tax Guide</a>
+      <a class="nameplate" href={`${P}/`}>ATR Property Tax Guide</a>
       <hr class="double" />
       <nav class="sections" aria-label="Sections">{nav.map(([k, h, l]) => <a href={P + h} aria-current={current === k ? 'page' : undefined}>{l}</a>)}</nav>
     </div>

@@ -2,23 +2,23 @@
 import Layout from '../../v/a/Layout.astro';
 import Find from '../../components/Find.astro';
 import MapExplorer from '../../components/MapExplorer';
-import { mapProps, HERO_H1, HERO_DEK, MAP_H, MAP_CAP, LIMITS, FIELDS, NATIONAL, STATES, verdictOf, BALLOT, HOW, slug } from '../../lib/model';
+import { mapProps, HERO_DEK, MAP_H, MAP_CAP, LIMITS, FIELDS, NATIONAL, STATES, verdictOf, BALLOT, HOW, slug } from '../../lib/model';
 const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base + '/a';
 const groups = ['Worked', 'Partly', 'Failed'].map((v) => [v, STATES.filter((s: any) => verdictOf(s) === v)] as [string, any[]]);
 ---
-<Layout title="The 50-State Property Tax Guide | Americans for Tax Reform" current="home">
+<Layout title="ATR Property Tax Guide | Americans for Tax Reform" current="home">
   <div class="wrap">
     <section class="lead">
-      <h1>{HERO_H1}</h1>
+      <h1 class="sr-only">ATR Property Tax Guide</h1>
+      <figure class="lead-fig">
+        <video autoplay muted loop playsinline poster={`${base}/hero-flame-paper.jpg`} width="600" height="1020" aria-hidden="true">
+          <source src={`${base}/hero-flame-paper.mp4`} type="video/mp4" />
+        </video>
+      </figure>
       <div class="lead-body">
         <p class="dek">{HERO_DEK}</p>
         <Find prefix={P} id="lead-q" />
       </div>
-      <figure class="lead-fig">
-        <video autoplay muted loop playsinline poster={`${base}/hero-flame.jpg`} width="360" height="460" aria-hidden="true">
-          <source src={`${base}/hero-flame.webm`} type="video/webm" /><source src={`${base}/hero-flame.mp4`} type="video/mp4" />
-        </video>
-      </figure>
     </section>
 
     <section class="sec" aria-labelledby="map-h">

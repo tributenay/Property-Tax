@@ -4,7 +4,7 @@ import Sim from '../../../components/deep/Sim.astro';
 import { LIMITS, FIELDS, NATIONAL, HOW, LEAKS, DATA, slug, BY } from '../../../lib/model';
 const P = import.meta.env.BASE_URL.replace(/\/$/, '') + '/a';
 ---
-<Layout title="How property tax limits work | The 50-State Property Tax Guide" current="learn">
+<Layout title="How property tax limits work | ATR Property Tax Guide" current="learn">
   <div class="wrap">
     <header class="page-h"><h1>How property tax limits work, and how they leak</h1><p>Your bill is the tax rate times the taxable value of your property. Each kind of limit grabs a different part of that equation.</p></header>
     <section class="sec"><div class="cols4">{LIMITS.map((k) => <article class={`lim lim-${k}`}><p class="big">{NATIONAL.yes(k)}<small>states, {NATIONAL.part(k)} partial</small></p><h3>{FIELDS[k].short}</h3><p>{HOW[k]}</p></article>)}</div></section>

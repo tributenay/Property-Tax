@@ -4,7 +4,7 @@ import DataTable from '../../../components/deep/DataTable.astro';
 import { DATA } from '../../../lib/model';
 const P = import.meta.env.BASE_URL.replace(/\/$/, '') + '/a';
 ---
-<Layout title="All 50 states | The 50-State Property Tax Guide" current="research">
+<Layout title="All 50 states | ATR Property Tax Guide" current="research">
   <div class="wrap">
     <header class="page-h"><h1>All 50 states</h1><p>Every state's four limits, its verdict and its record in one table. Sort any column, or show only states with a limit in force.</p></header>
     <section class="sec"><DataTable prefix={P} /></section>
