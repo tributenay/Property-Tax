@@ -1,0 +1,235 @@
+---
+/* In-page text editor. Add ?edit to any address (for example /?edit or /state/wy/?edit) to turn it on; it stays on
+   as you move between pages until you press Exit. Edits are kept in this browser and shown on every page where the
+   original text appears. "Download edits" or "Copy edits" produces a JSON file to hand to Claude, who folds the
+   changes into src/data/guide.json or the page files and rebuilds. Ported from the original single-page guide. */
+---
+<style is:global>
+/* In-page text editor (?edit). Every colour is a site token. */
+#pte-bar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 1000; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: max-content; max-width: calc(100vw - 24px); padding: 8px 12px; background: var(--sheet); color: var(--ink); border: 1px solid var(--rule-2); box-shadow: 0 12px 32px -12px color-mix(in oklch, var(--ink) 45%, transparent); font: 500 0.875rem var(--font-agate); }
+#pte-bar button, #pte-panel .pte-btn { height: 36px; padding: 0 12px; border: 1px solid var(--rule-2); background: var(--sheet); color: var(--ink); font: 600 0.875rem var(--font-agate); cursor: pointer; transition: background-color 160ms ease, transform 160ms ease; }
+#pte-bar button:active, #pte-panel .pte-btn:active { transform: scale(0.97); }
+#pte-bar .pte-seg { display: inline-flex; }
+#pte-bar .pte-seg button + button { border-left: 0; }
+#pte-bar button[aria-pressed="true"], #pte-bar .pte-primary, #pte-panel .pte-primary { background: var(--btn); border-color: var(--btn); color: var(--btn-ink); }
+#pte-panel .pte-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#pte-bar .pte-hint { color: var(--muted); }
+#pte-count { font-weight: 700; font-variant-numeric: tabular-nums; }
+html.pte-editing body { padding-bottom: 96px; }
+html.pte-editing [data-pte-old] { outline: 2px dashed var(--part); outline-offset: 2px; }
+html.pte-pick :is(h1, h2, h3, h4, p, li, dt, dd, td, th, figcaption, blockquote, caption, .nameplate, .card-title):not(nav *):not(.pte-ui *):hover { outline: 2px solid var(--rule); outline-offset: 2px; cursor: text; }
+[contenteditable="true"].pte-on { outline: 2px solid var(--accent) !important; outline-offset: 2px; background: var(--sheet); color: var(--ink); cursor: text; }
+#pte-panel { max-width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 24px; border: 1px solid var(--rule-2); background: var(--sheet); color: var(--ink); font: 400 1rem/1.5 var(--font-body); }
+#pte-panel::backdrop { background: color-mix(in oklch, var(--ink) 50%, transparent); }
+#pte-panel h2 { font-size: 1.5rem; margin: 0 0 8px; }
+#pte-panel .pte-note { font: 400 0.875rem/1.5 var(--font-agate); color: var(--muted); margin: 8px 0; }
+#pte-panel .pte-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+#pte-panel .pte-list li { border-top: 1px solid var(--rule); padding: 12px 0 0; display: grid; gap: 4px; font: 400 0.9375rem/1.5 var(--font-agate); }
+#pte-panel .pte-where { font: 600 0.8125rem var(--font-agate); color: var(--muted); }
+#pte-panel del { color: var(--muted); }
+#pte-panel ins { text-decoration: none; background: var(--box-bg); padding: 2px 4px; }
+#pte-panel .pte-list .pte-btn { justify-self: start; height: 32px; }
+#pte-panel .pte-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+@media (max-width: 600px) { #pte-bar .pte-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { #pte-bar button, #pte-panel .pte-btn { transition: none; } }
+</style>
+<script is:inline>
+(() => {
+  const EDITABLE = 'h1,h2,h3,h4,p,li,dt,dd,td,th,figcaption,blockquote,caption,.nameplate,.card-title';
+  const SKIP = 'svg,script,style,nav,.pte-ui,input,textarea,select,option,.sr-only';
+  const SHORT = 40;
+  const norm = s => (s || '').replace(/\s+/g, ' ').trim();
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  const keyOf = e => e.scope ? e.scope + '|' + e.nth + '|' + e.old : e.old;
+  const escH = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  let edits = lsGet('pte-edits', []), editing = (() => { const q = new URLSearchParams(location.search).has('edit'); try { if(q) sessionStorage.setItem('pte-on', '1'); return q || sessionStorage.getItem('pte-on') === '1'; } catch(e){ return q; } })(), pick = true, observer = null, timer = 0;
+  const save = () => lsSet('pte-edits', edits);
+
+  /* Only plain formatting and links survive an edit: any other markup is unwrapped to its text */
+  const ALLOW = {A: ['href'], B: [], STRONG: [], I: [], EM: [], BR: [], SUP: [], SUB: [], SPAN: ['class']};
+  function clean(html){
+    const t = document.createElement('template'); t.innerHTML = html;
+    (function walk(n){
+      Array.from(n.childNodes).forEach(c => {
+        if(c.nodeType === 3) return;
+        if(c.nodeType !== 1){ c.remove(); return; }
+        walk(c);
+        if(!ALLOW[c.tagName]){ c.replaceWith(...c.childNodes); return; }
+        Array.from(c.attributes).forEach(a => { if(!ALLOW[c.tagName].includes(a.name)) c.removeAttribute(a.name); });
+        if(c.tagName === 'A' && !/^(https?:|#|mailto:)/i.test(c.getAttribute('href') || '')) c.removeAttribute('href');
+      });
+    })(t.content);
+    return t.innerHTML;
+  }
+  const byKey = () => new Map(edits.map(e => [keyOf(e), e]));
+  const route = () => location.pathname.replace(/\/index\.html$/, '/') || '/';
+  const textOf = el => el.dataset.pteOld || norm(el.textContent);
+  const candidates = () => Array.from(document.querySelectorAll(EDITABLE)).filter(el => !el.closest(SKIP) && !el.isContentEditable);
+
+  /* Show edited text wherever the original appears. Strings under 40 characters ("No.", a year) are matched
+     only on the page where they were edited, by their position among identical strings on that page. */
+  function apply(){
+    timer = 0;
+    const A = byKey(), r = route(), seen = new Map();
+    candidates().forEach(el => {
+      const t = textOf(el); if(!t) return;
+      const n = seen.get(t) || 0; seen.set(t, n + 1);
+      if(el.dataset.pteOld){
+        const e = A.get(t) || A.get(r + '|' + el.dataset.pteNth + '|' + t);
+        if(!e) restore(el); else if(e.html !== el.dataset.pteNow){ el.innerHTML = clean(e.html); el.dataset.pteNow = e.html; }
+        return;
+      }
+      const e = t.length >= SHORT ? A.get(t) : A.get(r + '|' + n + '|' + t);
+      if(!e) return;
+      const inner = el.querySelector(EDITABLE); if(inner && norm(inner.textContent) === t) return;
+      el.dataset.pteOld = t; el.dataset.pteNth = n; el.dataset.pteHtml = el.innerHTML; el.dataset.pteNow = e.html;
+      el.innerHTML = clean(e.html);
+    });
+    dock(); updateBar();
+  }
+  /* A modal window (the quick view) makes the rest of the page inert, so the toolbar moves into it while it is open */
+  function dock(){
+    if(!bar) return;
+    const d = Array.from(document.querySelectorAll('dialog[open]')).filter(x => x.id !== 'pte-panel').pop(), home = d || document.body;
+    if(bar.parentNode !== home) home.appendChild(bar);
+  }
+  function restore(el){
+    el.innerHTML = el.dataset.pteHtml;
+    ['pteOld', 'pteNth', 'pteHtml', 'pteNow'].forEach(k => delete el.dataset[k]);
+  }
+  const schedule = () => { if(!timer) timer = setTimeout(apply, 120); };
+  function watch(){
+    if(observer) return;
+    observer = new MutationObserver(muts => { if(muts.some(m => !(m.target.closest && m.target.closest('.pte-ui')))) schedule(); });
+    observer.observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['open']});
+    schedule();
+  }
+
+  /* Editing one element */
+  function nthOf(el, t){
+    let n = 0;
+    for(const c of candidates()){ if(c === el) return n; if(textOf(c) === t) n++; }
+    return n;
+  }
+  function startEdit(el, ev){
+    if(el.isContentEditable) return;
+    const old = textOf(el), nth = el.dataset.pteOld ? +el.dataset.pteNth : nthOf(el, old);
+    el.dataset.pteEditOld = old; el.dataset.pteEditNth = nth; el.dataset.pteBefore = el.innerHTML;
+    /* Keys typed inside a <summary> would open or close its <details>; remember the state and put it back */
+    const det = el.closest('details'); el._pteDet = det ? [det, det.open] : null;
+    el.setAttribute('contenteditable', 'true'); el.classList.add('pte-on'); el.focus();
+    if(ev && document.caretRangeFromPoint){ const rg = document.caretRangeFromPoint(ev.clientX, ev.clientY); if(rg && el.contains(rg.startContainer)){ const s = getSelection(); s.removeAllRanges(); s.addRange(rg); } }
+    el.addEventListener('blur', onBlur); el.addEventListener('keydown', onKey); el.addEventListener('paste', onPaste);
+  }
+  function onKey(e){
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); finish(this, false); }
+    else if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); this.blur(); }
+  }
+  function onPaste(e){
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\s*\n\s*/g, ' '));
+  }
+  function onBlur(){ finish(this, true); }
+  function finish(el, keep){
+    el.removeEventListener('blur', onBlur); el.removeEventListener('keydown', onKey); el.removeEventListener('paste', onPaste);
+    el.removeAttribute('contenteditable'); el.classList.remove('pte-on');
+    if(el._pteDet){ const [d, o] = el._pteDet; el._pteDet = null; setTimeout(() => { d.open = o; }, 0); }
+    const old = el.dataset.pteEditOld, nth = +el.dataset.pteEditNth, before = el.dataset.pteBefore;
+    ['pteEditOld', 'pteEditNth', 'pteBefore'].forEach(k => delete el.dataset[k]);
+    if(!keep){ el.innerHTML = before; return; }
+    const html = clean(el.innerHTML), text = norm(el.textContent), scope = old.length < SHORT ? route() : '';
+    const rec = {old, text, html, scope, nth: scope ? nth : 0, page: route(), where: where(el), at: new Date().toISOString()};
+    edits = edits.filter(d => keyOf(d) !== keyOf(rec));
+    if(text === old){ if(el.dataset.pteOld) restore(el); save(); schedule(); return; }
+    edits.push(rec);
+    if(!el.dataset.pteOld){ el.dataset.pteOld = old; el.dataset.pteNth = rec.nth; el.dataset.pteHtml = before; }
+    el.dataset.pteNow = html; el.innerHTML = html;
+    save(); schedule();
+  }
+  function where(el){
+    const sec = el.closest('section[id], section[aria-labelledby], details, aside, dialog, header'), h = sec && sec.querySelector('h1:not(.sr-only), h2, h3, summary');
+    return [sec ? (sec.id || sec.tagName.toLowerCase()) : '', h ? norm(h.textContent) : '', el.tagName.toLowerCase()].filter(Boolean).join(' / ');
+  }
+  function target(e){
+    const el = e.target.closest && e.target.closest(EDITABLE);
+    return el && !el.closest(SKIP) && norm(el.textContent) ? el : null;
+  }
+  document.addEventListener('click', e => {
+    if(!editing || (e.target.closest && e.target.closest('.pte-ui'))) return;
+    if(e.target.closest('[contenteditable="true"]')){ e.preventDefault(); return; }
+    if(!pick) return;
+    const el = target(e); if(!el) return;
+    e.preventDefault(); e.stopPropagation(); startEdit(el, e);
+  }, true);
+  document.addEventListener('dblclick', e => {
+    if(!editing || pick || (e.target.closest && e.target.closest('.pte-ui'))) return;
+    const el = target(e); if(!el) return;
+    e.preventDefault(); startEdit(el, e);
+  }, true);
+
+  /* Toolbar and review panel */
+  let bar = null, panel = null;
+  function updateBar(){
+    if(!bar) return;
+    const n = edits.length;
+    bar.querySelector('#pte-count').textContent = n ? `${n} change${n === 1 ? '' : 's'}` : 'No changes yet';
+  }
+  function setPick(on){
+    pick = on; document.documentElement.classList.toggle('pte-pick', pick);
+    bar.querySelectorAll('.pte-seg button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.pte === 'pick') === pick)));
+    bar.querySelector('.pte-hint').textContent = pick ? 'Click text to edit. Enter saves, Esc cancels.' : 'Links and buttons work. Double-click text to edit.';
+  }
+  function buildBar(){
+    document.documentElement.classList.add('pte-editing');
+    bar = document.createElement('div'); bar.id = 'pte-bar'; bar.className = 'pte-ui'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Text editor');
+    bar.innerHTML = `<div class="pte-seg" role="group" aria-label="Click mode"><button type="button" data-pte="pick">Edit text</button><button type="button" data-pte="browse">Browse</button></div>
+      <span id="pte-count" aria-live="polite"></span><span class="pte-hint"></span>
+      <button type="button" data-pte="review" class="pte-primary">Review and export</button><button type="button" data-pte="exit" aria-label="Turn off the editor">Exit</button>`;
+    document.body.appendChild(bar);
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('[data-pte]'); if(!b) return;
+      const a = b.dataset.pte;
+      if(a === 'pick' || a === 'browse') setPick(a === 'pick');
+      if(a === 'review') openPanel();
+      if(a === 'exit'){
+        editing = false; bar.remove(); bar = null; document.documentElement.classList.remove('pte-editing', 'pte-pick');
+        try { sessionStorage.removeItem('pte-on'); } catch(err){} const u = new URL(location.href); u.searchParams.delete('edit'); history.replaceState(null, '', u);
+      }
+    });
+    setPick(true); updateBar();
+  }
+  const exportJSON = () => JSON.stringify({site: 'ATR Property Tax Guide (' + location.host + ')', exported: new Date().toISOString(), edits}, null, 1);
+  function openPanel(){
+    if(!panel){
+      panel = document.createElement('dialog'); panel.id = 'pte-panel'; panel.className = 'pte-ui'; panel.setAttribute('aria-labelledby', 'pte-title');
+      document.body.appendChild(panel); panel.addEventListener('click', onPanel); panel.addEventListener('close', updateBar);
+    }
+    const n = edits.length;
+    panel.innerHTML = `<div class="pte-dlg"><h2 id="pte-title">Text edits</h2>
+      <p class="pte-note">Your edits are saved in this browser and show on every page of the site, only for you. Download or copy them and send them to Claude, who will write them into the source files and republish the site. Clear them here once the new version is live.</p>
+      ${n ? `<ol class="pte-list">${edits.map((e, i) => `<li><div class="pte-where">${escH(e.page)}${e.where ? ' · ' + escH(e.where) : ''}</div><del>${escH(e.old)}</del><ins>${escH(e.text)}</ins><button type="button" class="pte-btn" data-undo="${i}">Discard</button></li>`).join('')}</ol>` : '<p class="pte-note">No edits yet. Close this panel and click any text on the page.</p>'}
+      <div class="pte-actions"><button type="button" class="pte-btn pte-primary" data-act="download" ${n ? '' : 'disabled'}>Download edits</button><button type="button" class="pte-btn" data-act="copy" ${n ? '' : 'disabled'}>Copy edits</button><button type="button" class="pte-btn" data-act="clear" ${n ? '' : 'disabled'}>Clear all</button><button type="button" class="pte-btn" data-act="close">Close</button></div>
+      <p id="pte-status" class="pte-note" role="status"></p></div>`;
+    if(!panel.open) panel.showModal();
+  }
+  async function onPanel(e){
+    if(e.target === panel){ panel.close(); return; }
+    const u = e.target.closest('[data-undo]');
+    if(u){ edits.splice(+u.dataset.undo, 1); save(); apply(); openPanel(); return; }
+    const b = e.target.closest('[data-act]'); if(!b) return;
+    const act = b.dataset.act, st = panel.querySelector('#pte-status');
+    if(act === 'close') panel.close();
+    if(act === 'download'){
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportJSON()], {type: 'application/json'}));
+      a.download = `site-edits-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`; document.body.appendChild(a); a.click(); a.remove();
+      st.textContent = 'Downloaded. Attach the file in your message to Claude.';
+    }
+    if(act === 'copy'){ try { await navigator.clipboard.writeText(exportJSON()); st.textContent = 'Copied. Paste it into your message to Claude.'; } catch(err){ st.textContent = 'Copy failed here; use Download instead.'; } }
+    if(act === 'clear' && confirm(`Discard all ${edits.length} edits in this browser?`)){ edits = []; save(); apply(); openPanel(); }
+  }
+
+  if(editing) buildBar();
+  if(editing || edits.length) watch();
+})();
+</script>

@@ -1,4 +1,23 @@
 ---
-import P from "../../components/Pending.astro";
+import Layout from '../../v/a/Layout.astro';
+import { BALLOT, DATA, BY, slug } from '../../lib/model';
+const P = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<P title="2026 ballot" current="ballot" live="#/ballot" />
+<Layout title="Property tax measures on the Nov. 3, 2026 ballot | ATR Property Tax Guide" current="ballot">
+  <div class="wrap">
+    <header class="page-h"><h1>The Nov. 3, 2026 ballot</h1><p>Eleven property tax measures went to voters in ten states. Legislatures referred all but Wyoming's, a citizen initiative.</p></header>
+    <section class="sec">
+      {BALLOT.map((b: any) => (
+        <article class="ballot-item">
+          <div><h3><a href={`${P}/state/${slug(b.ab)}/`}>{b.name}</a></h3><span class="meta">{b.title}</span><span class="meta">{b.kind}</span></div>
+          <div><p>{b.what}</p><p class="meta">{b.note}</p></div>
+          <span class={`res res-${b.result.toLowerCase()}`}>{b.result}</span>
+        </article>
+      ))}
+    </section>
+    <section class="sec" aria-labelledby="rel-h"><div class="sec-h"><h2 id="rel-h">Related measures</h2><p>Votes that touched property taxes indirectly.</p></div>
+      <table class="agate"><tbody>{DATA.related.map((r: any) => <tr><td class="st-name">{BY[r.ab]?.name || r.ab}</td><td>{r.text}</td></tr>)}</tbody></table></section>
+    <section class="sec" aria-labelledby="miss-h"><div class="sec-h"><h2 id="miss-h">Did not make the ballot</h2><p>Petitions that fell short.</p></div>
+      <table class="agate"><tbody>{DATA.missed.map((r: any) => <tr><td class="st-name">{BY[r.ab]?.name || r.ab}</td><td>{r.text}</td></tr>)}</tbody></table></section>
+  </div>
+</Layout>

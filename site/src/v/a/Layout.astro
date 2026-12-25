@@ -2,17 +2,24 @@
 import './a.css';
 import './a-color.css';
 import { ASOF } from '../../lib/guide';
+import Editor from '../../components/Editor.astro';
 interface Props { title: string; current?: string }
 const { title, current } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const P = base + '/a';
+const P = base;
 const nav = [['home', '/', 'Front page'], ['research', '/research/', 'All states'], ['compare', '/compare/', 'Compare'], ['learn', '/learn/', 'How limits work'], ['ballot', '/ballot/', '2026 ballot']];
 ---
 <!doctype html>
-<html lang="en" data-theme="1">
+<html lang="en" data-theme="atr">
 <head>
   <meta charset="utf-8" />
-  <script is:inline>(function(){var p=new URLSearchParams(location.search).get("p");if(p&&/^[1-5]$/.test(p)){document.documentElement.dataset.theme=p;addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='/']");if(a&&!/[?&]p=/.test(a.href)){var u=new URL(a.href);u.searchParams.set("p",p);a.href=u.href;}},true);}})();</script><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline define:vars={{ P }}>/* Old single-page links (/#/state/WY, /#/compare/WY,AZ, /#/data) land on their new pages */
+  (function(){var h=location.hash;if(!/^#\//.test(h))return;var m,p=h.slice(2).split('?')[0].replace(/\/$/,''),to=null;
+  if((m=p.match(/^state\/([A-Za-z]{2})$/)))to='/state/'+m[1].toLowerCase()+'/';
+  else if((m=p.match(/^compare(?:\/(.+))?$/)))to='/compare/'+(m[1]?'?s='+encodeURIComponent(decodeURIComponent(m[1])).replace(/%2C/gi,','):'');
+  else if(/^(data|states|library)$/.test(p))to='/research/';else if(/^(learn|methods|tnt)$/.test(p))to='/learn/';else if(p==='ballot')to='/ballot/';else if(p==='')to='/';
+  if(to)location.replace(P+to);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <link rel="icon" href={`${base}/mark.svg`} type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,5 +42,6 @@ const nav = [['home', '/', 'Front page'], ['research', '/research/', 'All states
       <img src={`${base}/atr-logo-white.svg`} alt="" width="140" height="34" />
     </div>
   </footer>
+  <Editor />
 </body>
 </html>

@@ -1,242 +1,61 @@
 ---
-import Base from '../layouts/Base.astro';
+import Layout from '../v/a/Layout.astro';
+import Find from '../components/Find.astro';
 import MapExplorer from '../components/MapExplorer';
-import Stamp from '../components/Stamp';
-import { STATES, GRID, TIERS, LIMITS, FIELDS, DATA, tierOf, verdictOf, NATIONAL, slug, ballotResult } from '../lib/guide';
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const mapStates = STATES.map((s: any) => ({
-  ab: s.ab, name: s.name, href: `${base}/state/${slug(s.ab)}/`, yes: s.yes, part: s.part, tier: tierOf(s),
-  f: Object.fromEntries(['spending', 'levy', 'assessment', 'rate', 'tnt', 'subsidies'].map((k) => [k, { s: s.f[k].s }])),
-  syn: Object.fromEntries(LIMITS.map((k) => [k, s.f[k].syn || s.f[k].sum])),
-  verdict: verdictOf(s), workedSyn: s.workedSyn, pc: s.rec?.pc2024, grow: s.rec?.real_pc_2002_2024, pcRank: s.rec?.pcRank,
-}));
-const counts = Object.fromEntries(LIMITS.map((k) => [k, { yes: NATIONAL.yes(k), part: NATIONAL.part(k) }]));
-const verdicts = { Worked: [] as any[], Partly: [] as any[], Failed: [] as any[] };
-STATES.forEach((s: any) => { const v = verdictOf(s); if (v) (verdicts as any)[v].push(s); });
-const LIMIT_STORY: Record<string, { name: string; line: string }> = {
-  spending: { name: 'Spending limit', line: 'Caps how fast a local budget can grow. The broadest limit, and the rarest.' },
-  levy: { name: 'Levy limit', line: 'Caps growth in the total tax a government collects. Rates fall on their own when values rise.' },
-  assessment: { name: 'Assessment cap', line: "Caps how fast a home's taxable value can rise. Governments can still raise rates." },
-  rate: { name: 'Rate cap', line: 'Sets a maximum tax rate. Bills still climb with values unless the rate is rolled back.' },
-};
-const ballot = DATA.ballot as any[];
-const RES_TONE: Record<string, string> = { Passed: 'yes', Failed: 'harm', Mixed: 'part', Pending: 'none' };
+import { mapProps, HERO_DEK, MAP_H, MAP_CAP, LIMITS, FIELDS, NATIONAL, STATES, verdictOf, BALLOT, HOW, slug } from '../lib/model';
+const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base;
+const groups = ['Worked', 'Partly', 'Failed'].map((v) => [v, STATES.filter((s: any) => verdictOf(s) === v)] as [string, any[]]);
 ---
-<Base title="50-State Property Tax Guide | Americans for Tax Reform" description="Which states limit property taxes, how each limit works, and whether it has held taxes down: all 50 states, from ATR.">
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <img class="hero-lockup" src={`${base}/atr-logo-white.svg`} alt="Americans for Tax Reform" width="200" height="48" />
-        <h1>Is anything stopping your property taxes from rising?</h1>
-        <p class="dek">States can hold property taxes down four ways: cap local spending, cap the total levy, cap assessed values or cap tax rates. Arizona is the only state with all four in force. 13 states have none fully in force, and nearly every limit has a way around it.</p>
-        <form class="hero-find" role="search" action={`${base}/states/`} data-find>
-          <label class="sr" for="hero-q">Find your state</label>
-          <input id="hero-q" name="q" type="search" placeholder="Find your state" autocomplete="off" list="state-list" />
-          <button class="btn btn--primary" type="submit">Show my state</button>
-        </form>
-      </div>
-      <div class="torch" aria-hidden="true">
-        <video autoplay muted loop playsinline poster={`${base}/hero-flame.jpg`} width="360" height="640">
-          <source src={`${base}/hero-flame.webm`} type="video/webm" />
-          <source src={`${base}/hero-flame.mp4`} type="video/mp4" />
+<Layout title="ATR Property Tax Guide | Americans for Tax Reform" current="home">
+  <div class="wrap">
+    <section class="lead" id="lead">
+      <h1 class="sr-only">ATR Property Tax Guide</h1>
+      <figure class="lead-fig">
+        <video autoplay muted loop playsinline poster={`${base}/hero-flame-paper.jpg`} width="600" height="1020" aria-hidden="true">
+          <source src={`${base}/hero-flame-paper.mp4`} type="video/mp4" />
         </video>
+      </figure>
+      <div class="lead-body">
+        <p class="dek">{HERO_DEK}</p>
+        <Find prefix={P} id="lead-q" />
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="atlas" id="map" aria-labelledby="map-h">
-    <div class="wrap">
-      <div class="sheet">
-        <div class="sheet-head">
-          <h2 id="map-h">Interactive 50-State Map</h2>
-          <p>Select one of the 4 limits to color the map according to that limitation.</p>
-        </div>
-        <MapExplorer client:load states={mapStates} grid={GRID} counts={counts} tiers={TIERS} />
-      </div>
-    </div>
-  </section>
+    <section class="sec" aria-labelledby="map-h">
+      <div class="sec-h"><h2 id="map-h">{MAP_H}</h2><p>{MAP_CAP}</p></div>
+      <MapExplorer client:load {...mapProps(P)} />
+    </section>
 
-  <section class="section" aria-labelledby="four-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="four-h">Four ways to hold a tax down</h2>
-        <p>Your bill is the tax rate times the taxable value of your home. Each limit grabs a different part of that sum.</p>
-      </div>
-      <ol class="four">
-        {LIMITS.map((k, i) => (
-          <li>
-            <span class="four-l" aria-hidden="true">{['S', 'L', 'A', 'R'][i]}</span>
-            <h3>{LIMIT_STORY[k].name}</h3>
-            <p>{LIMIT_STORY[k].line}</p>
-            <p class="four-n"><b class="num">{NATIONAL.yes(k)}</b> states in force, <span class="num">{NATIONAL.part(k)}</span> partial</p>
-          </li>
-        ))}
-      </ol>
-      <p class="more-link"><a href={`${base}/learn/`}>How each limit works, and how it leaks</a></p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="worked-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="worked-h">Have the limits worked?</h2>
-        <p>The test: did property tax per person grow faster than inflation from FY2002 to FY2024? Each square is a state.</p>
-      </div>
-      <div class="verdict-bar">
-        {(['Worked', 'Partly', 'Failed'] as const).map((v) => (
-          <div class={`vb vb-${v === 'Worked' ? 'ok' : v === 'Partly' ? 'part' : 'bad'}`} style={`flex-grow:${verdicts[v].length}`}>
-            <p class="vb-h"><b class="num">{verdicts[v].length}</b> {v.toLowerCase()}</p>
-            <ul>
-              {verdicts[v].map((s: any) => <li><a href={`${base}/state/${slug(s.ab)}/`} title={s.name}>{s.ab}</a></li>)}
-            </ul>
-          </div>
+    <section class="sec" aria-labelledby="four-h">
+      <div class="sec-h"><h2 id="four-h">Four ways to hold a tax down</h2><p>Your bill is the tax rate times the taxable value of your home. Each limit grabs a different part of that sum.</p></div>
+      <div class="cols4">
+        {LIMITS.map((k) => (
+          <article class={`lim lim-${k}`}>
+            <p class="big">{NATIONAL.yes(k)}<small>states, {NATIONAL.part(k)} partial</small></p>
+            <h3>{FIELDS[k].short}</h3>
+            <p>{HOW[k]}</p>
+          </article>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" aria-labelledby="ballot-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="ballot-h">On the Nov. 3, 2026 ballot</h2>
-        <p>Eleven property tax measures went to voters in ten states. Legislatures referred all but Wyoming's, a citizen initiative.</p>
-      </div>
-      <ul class="ballot-list">
-        {ballot.map((b) => (
-          <li>
-            <a href={`${base}/ballot/#${b.ab.toLowerCase()}-${encodeURIComponent((b.title || '').slice(0, 24).replace(/\W+/g, '-').toLowerCase())}`}>
-              <span class="bl-ab">{b.ab}</span>
-              <span class="bl-t">{b.title}</span>
-              <span class={`tag ${RES_TONE[ballotResult(b)]}`}>{ballotResult(b)}</span>
-            </a>
-          </li>
+    <section class="sec" aria-labelledby="v-h">
+      <div class="sec-h"><h2 id="v-h">Have the limits worked?</h2><p>Did property tax per person stay under inflation from FY2002 to FY2024? Each state's file explains the call.</p></div>
+      <div class="results">
+        {groups.map(([v, ss]) => (
+          <div class={`vcol vcol-${v.toLowerCase()}`}><p class="vcount num">{ss.length}</p><h3>{v}</h3>
+            <ul>{ss.map((s) => <li><a href={`${P}/state/${slug(s.ab)}/`}>{s.name}</a></li>)}</ul></div>
         ))}
-      </ul>
-      <p class="more-link"><a href={`${base}/ballot/`}>Every measure, with results</a></p>
-    </div>
-  </section>
-</Base>
+      </div>
+    </section>
 
-<style is:global>
-  .hero { background: var(--atr-navy); color: var(--on-navy-2); position: relative; overflow: clip; }
-  .hero-in { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap); align-items: end; min-height: min(640px, calc(100svh - 66px)); padding-top: var(--s12); padding-bottom: 168px; }
-  .hero-lockup { width: 180px; height: auto; margin-bottom: var(--s10); }
-  .hero h1 { color: var(--on-navy); font-size: var(--text-hero); line-height: .92; letter-spacing: -0.01em; max-width: 13ch; }
-  .hero .dek { margin-top: var(--s6); max-width: 58ch; font-size: var(--text-md); line-height: 1.6; color: var(--on-navy-2); }
-  .hero-find { display: flex; gap: var(--s2); margin-top: var(--s8); max-width: 520px; }
-  .hero-find input { flex: 1 1 auto; min-width: 0; height: 52px; border: 0; border-radius: var(--radius-ctl); padding: 0 var(--s4); font: 500 var(--text-md)/1 var(--font-body); background: var(--on-navy); color: var(--atr-navy); }
-  .hero-find .btn { height: 52px; padding: 0 var(--s6); font-size: var(--text-base); }
-  .torch { align-self: stretch; position: relative; }
-  .torch video { position: absolute; right: -8%; bottom: -168px; height: calc(100% + 168px); width: auto; max-width: none; object-fit: contain; object-position: bottom right; }
-  @media (max-width: 800px) {
-    .hero-in { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: var(--s8); padding-bottom: 120px; }
-    .hero-lockup { width: 140px; margin-bottom: var(--s6); }
-    .torch { position: absolute; right: 0; top: 0; height: 240px; width: 140px; opacity: .9; }
-    .torch video { right: -24px; bottom: auto; top: 0; height: 240px; }
-    .hero h1 { max-width: 11ch; }
-  }
-
-  /* The map sheet rises out of the hero */
-  .atlas { margin-top: -128px; position: relative; z-index: 2; }
-  @media (max-width: 800px) { .atlas { margin-top: -88px; } }
-  .sheet { background: var(--sheet); border-top: 2px solid var(--atr-red); box-shadow: var(--shadow-sheet); padding: var(--s8) var(--s8) var(--s10); }
-  @media (max-width: 640px) { .sheet { padding: var(--s5) var(--s4) var(--s8); margin: 0 calc(-1 * var(--gutter) + 8px); } }
-  .sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s6); margin-bottom: var(--s6); }
-  .sheet-head h2 { font-size: var(--text-xl); }
-  .sheet-head p { color: var(--muted); font-size: var(--text-sm); }
-
-  .explorer .ex-controls { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); margin-bottom: var(--s6); }
-  .seg { display: inline-flex; flex-wrap: wrap; background: var(--paper-2); border-radius: var(--radius-ctl); padding: 3px; gap: 2px; }
-  @media (max-width: 640px) { .explorer .ex-controls { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--s4)) var(--s5); padding: 0 var(--s4) 4px; scrollbar-width: none; } .seg { flex-wrap: nowrap; flex: none; } }
-  .seg button { white-space: nowrap; border: 0; background: transparent; padding: 0 14px; min-height: 36px; border-radius: 1px; font: 500 var(--text-sm)/1 var(--font-body); color: var(--ink-2); cursor: pointer; transition: background-color .15s var(--ease), color .15s var(--ease), transform .16s var(--ease); }
-  .seg button:hover { color: var(--ink); background: color-mix(in srgb, var(--sheet) 60%, transparent); }
-  .seg button:active { transform: scale(.97); }
-  .seg button[aria-checked="true"] { background: var(--sheet); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px color-mix(in srgb, var(--atr-navy) 16%, transparent), inset 0 -2px 0 var(--atr-red); }
-
-  .ex-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap); align-items: start; }
-  @media (max-width: 1000px) { .ex-body { grid-template-columns: minmax(0, 1fr); } }
-  .ex-cap { font-size: var(--text-sm); color: var(--ink-2); margin-bottom: var(--s4); min-height: 3em; }
-  .ex-cap b { color: var(--ink); }
-  .tiles { display: grid; gap: clamp(2px, .5vw, 6px); }
-  .tile { position: relative; aspect-ratio: 1; border: 0; padding: 0; cursor: pointer; background: var(--none); color: var(--ink); border-radius: 0; transition: background-color .32s var(--ease), color .32s var(--ease), transform .16s var(--ease), box-shadow .15s var(--ease); }
-  .tile:hover { box-shadow: inset 0 0 0 2px var(--ink); }
-  .tile:active { transform: scale(.95); }
-  .tile[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink), 0 0 0 2px var(--sheet), 0 0 0 4px var(--atr-red); z-index: 1; }
-  .tile .ab { position: absolute; left: 10%; top: 8%; font: 700 clamp(.62rem, 1.2vw, 1rem)/1 var(--font-display); letter-spacing: .02em; }
-  .tile .tv { position: absolute; left: 10%; bottom: 10%; font-size: clamp(.5rem, .8vw, .72rem); }
-  .tile-stamp { position: absolute; right: 9%; bottom: 9%; --yes: currentColor; --rule-strong: currentColor; --stamp-on: transparent; opacity: .9; }
-  @media (max-width: 560px) { .tile-stamp, .tile .tv { display: none; } .tile .ab { left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; } }
-  .t1 { background: var(--t1); color: var(--on-navy); } .t2 { background: var(--t2); color: var(--atr-navy); } .t3 { background: var(--t3); color: var(--atr-navy); } .t4 { background: var(--t4); color: var(--atr-navy); }
-  .t5 { background: repeating-linear-gradient(135deg, var(--t5) 0 6px, color-mix(in srgb, var(--t5) 72%, var(--sheet)) 6px 12px); color: var(--on-navy); }
-  .s-yes { background: var(--yes); color: var(--yes-ink-on); } .s-part { background: var(--part); color: var(--atr-navy); } .s-none { background: var(--none); color: var(--none-ink); }
-  .v-ok { background: var(--yes); color: var(--yes-ink-on); } .v-part { background: var(--part); color: var(--atr-navy); } .v-bad { background: var(--bad); color: var(--on-navy); }
-  .b0 { background: color-mix(in srgb, var(--harm) 10%, var(--sheet)); } .b1 { background: color-mix(in srgb, var(--harm) 25%, var(--sheet)); } .b2 { background: color-mix(in srgb, var(--harm) 42%, var(--sheet)); }
-  .b3 { background: color-mix(in srgb, var(--harm) 60%, var(--sheet)); color: var(--atr-navy); } .b4 { background: color-mix(in srgb, var(--harm) 80%, var(--atr-navy)); color: var(--on-navy); } .b5 { background: color-mix(in srgb, var(--harm) 55%, var(--atr-navy)); color: var(--on-navy); }
-  .g0 { background: color-mix(in srgb, var(--yes) 45%, var(--sheet)); }
-  .na { background: var(--paper-2); }
-  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s5) 0 0; padding: 0; font-size: var(--text-xs); color: var(--ink-2); }
-  .legend li { display: flex; align-items: center; gap: 8px; }
-  .sw { width: 14px; height: 14px; flex: none; }
-
-  .ex-panel { border-top: 2px solid var(--ink); padding-top: var(--s4); }
-  .tally h3 { font: 600 var(--text-sm)/1.3 var(--font-body); color: var(--muted); margin-bottom: var(--s2); }
-  .tally ul { list-style: none; margin: 0; padding: 0; }
-  .tally button { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s3); width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: var(--s3) var(--s2); cursor: pointer; transition: background-color .15s var(--ease); }
-  .tally button:hover { background: var(--paper); }
-  .tally button[aria-pressed="true"] { background: var(--paper); box-shadow: inset 3px 0 0 var(--atr-red); }
-  .t-n { grid-row: 1 / span 2; font-size: 2.5rem; line-height: 1; color: var(--ink); font-weight: 500; }
-  .t-l { display: grid; font-size: var(--text-sm); } .t-l b { color: var(--ink); } .t-l span { color: var(--muted); font-size: var(--text-xs); }
-  .t-p { grid-column: 2; font-size: var(--text-xs); color: var(--muted); }
-  .hint { margin-top: var(--s4); font-size: var(--text-sm); color: var(--muted); }
-
-  .card { outline: none; animation: card-in .28s var(--ease) both; }
-  @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
-  .card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s4); align-items: center; padding-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
-  .card-head h3 { font: 700 var(--text-xl)/1 var(--font-display); }
-  .num-line { font-size: var(--text-sm); color: var(--muted); margin-top: 4px; }
-  .x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; border-radius: var(--radius-ctl); color: var(--muted); align-self: start; transition: background-color .15s var(--ease), color .15s var(--ease); }
-  .x:hover { background: var(--paper-2); color: var(--ink); }
-  .card-rules { list-style: none; margin: 0; padding: 0; }
-  .card-rules li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); font-size: var(--text-sm); line-height: 1.5; }
-  .card-rules b { color: var(--ink); display: block; }
-  .card-rules .tag { justify-self: start; }
-  .card-verdict { margin: var(--s4) 0; padding: var(--s4); font-size: var(--text-sm); line-height: 1.5; background: var(--paper); }
-  .card-verdict p + p { margin-top: var(--s2); }
-  .card-verdict b { color: var(--ink); }
-  .card .btn { width: 100%; }
-  @media (max-width: 1000px) {
-    .ex-panel:has(.card) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-height: 78svh; overflow: auto; background: var(--sheet); border-top: 2px solid var(--atr-red); padding: var(--s4) var(--gutter) calc(var(--s6) + env(safe-area-inset-bottom)); box-shadow: 0 -24px 48px -16px color-mix(in srgb, var(--atr-navy) 40%, transparent); animation: sheet-up .36s var(--ease-sheet) both; }
-    @keyframes sheet-up { from { transform: translateY(100%); } }
-  }
-
-  .four { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
-  .four li { padding: var(--s6) var(--s6) var(--s6) 0; border-right: 1px solid var(--rule); }
-  .four li + li { padding-left: var(--s6); }
-  .four li:last-child { border-right: 0; }
-  .four-l { display: grid; place-items: center; width: 56px; height: 56px; background: var(--yes); color: var(--yes-ink-on); font: 700 2rem/1 var(--font-display); margin-bottom: var(--s5); }
-  .four h3 { margin-bottom: var(--s2); }
-  .four p { font-size: var(--text-sm); }
-  .four-n { margin-top: var(--s4); color: var(--muted); } .four-n b { color: var(--ink); font-size: var(--text-lg); }
-  @media (max-width: 900px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .four li { border-bottom: 1px solid var(--rule); } .four li:nth-child(2n) { border-right: 0; } .four li:nth-child(odd) { padding-left: 0; } }
-  @media (max-width: 520px) { .four { grid-template-columns: minmax(0, 1fr); } .four li { border-right: 0; padding-left: 0 !important; } }
-  .more-link { margin-top: var(--s8); font-weight: 600; }
-
-  .verdict-bar { display: flex; gap: 4px; }
-  .vb { min-width: 0; padding-top: var(--s3); border-top: 4px solid; }
-  .vb-ok { border-color: var(--yes); } .vb-part { border-color: var(--part); } .vb-bad { border-color: var(--bad); }
-  .vb-h { font-size: var(--text-sm); color: var(--ink-2); margin-bottom: var(--s3); }
-  .vb-h b { font-size: var(--text-2xl); color: var(--ink); display: block; line-height: 1; margin-bottom: 4px; }
-  .vb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-  .vb a { display: grid; place-items: center; width: 40px; height: 40px; font: 700 .9rem/1 var(--font-display); text-decoration: none; transition: transform .16s var(--ease), box-shadow .15s var(--ease); }
-  .vb-ok a { background: var(--yes); color: var(--yes-ink-on); } .vb-part a { background: var(--part); color: var(--atr-navy); } .vb-bad a { background: var(--bad); color: var(--on-navy); }
-  .vb a:hover { box-shadow: inset 0 0 0 2px var(--ink); }
-  .vb a:active { transform: scale(.95); }
-  @media (max-width: 720px) { .verdict-bar { flex-direction: column; gap: var(--s6); } }
-
-  .ballot-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); border-top: 2px solid var(--ink); }
-  .ballot-list a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: var(--s3); padding: var(--s4) 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); transition: background-color .15s var(--ease); }
-  .ballot-list a:hover .bl-t { text-decoration: underline; text-decoration-color: var(--accent); }
-  .bl-ab { font: 700 var(--text-lg)/1 var(--font-display); }
-  .bl-t { font-weight: 500; }
-  @media (max-width: 720px) { .ballot-list { grid-template-columns: minmax(0, 1fr); } }
-</style>
+    <section class="sec" aria-labelledby="b-h">
+      <div class="sec-h"><h2 id="b-h">Results: Nov. 3, 2026</h2><p>Eleven property tax measures went to voters in ten states. Legislatures referred all but Wyoming's, a citizen initiative.</p></div>
+      <table class="agate">
+        <thead><tr><th>State</th><th>Measure</th><th class="r">Result</th></tr></thead>
+        <tbody>{BALLOT.map((b: any) => <tr><td class="st-name"><a href={`${P}/state/${slug(b.ab)}/`}>{b.name}</a></td><td>{b.title}</td><td class="r"><span class={`res res-${b.result.toLowerCase()}`}>{b.result}</span></td></tr>)}</tbody>
+      </table>
+      <p style="margin-top:14px"><a class="btn" href={`${P}/ballot/`}>What each measure would have done</a></p>
+    </section>
+  </div>
+</Layout>
