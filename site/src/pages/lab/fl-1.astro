@@ -68,15 +68,18 @@ const steps = [
     <section aria-labelledby="worked">
       <h2 class="part-h" id="worked">Has it worked? <span class="verdict part">{m.verdict}</span></h2>
       <p class="l1-wk">{s.workedSyn}</p>
+
       <figure class="chart">
         <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows Florida’s FY2002 level with inflation.</figcaption>
         <LineChart id="pc-FL-l1" xs={m.xs} series={m.series} fmt="usd" zero label="Property tax per person in Florida and the United States, FY2002 to FY2024" />
       </figure>
+      <details class="more"><summary>Why it leaks</summary>{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</details>
     </section>
 
     <section aria-labelledby="more">
       <h2 class="part-h" id="more">The full file</h2>
       <p class="part-d">Every topic in the research, closed until you open it.</p>
+      <details class="chapter"><summary><span class="ch-t">Summary</span><span class="ch-s">The state file in one paragraph</span></summary><div class="ch-body"><p>{s.notes}</p></div></details>
       <Chapters m={m} />
       <details class="chapter"><summary><span class="ch-t">Other protections and relief</span><span class="ch-s">Rollback, votes, election dates, credits and state aid</span></summary>
         <div class="ch-body">{['spending', 'rollback', 'supermajority', 'november', 'use_restrictions', 'credits', 'subsidies', 'statewide'].map((k) => <RuleRow k={k} rule={s.f[k]} />)}</div>
@@ -84,7 +87,7 @@ const steps = [
     </section>
   </div>
   <ChartTip />
-  <script is:inline define:vars={{ X: 0 }}>
+  <script is:inline>
     const $ = (id) => document.getElementById(id);
     const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
     const ex1 = 25000, ex2 = 26411;
