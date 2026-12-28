@@ -1,0 +1,157 @@
+---
+// Layout 1: follow one bill. The page is the formula (value, exemptions, rate); each Florida rule sits on the step it limits.
+import Layout from '../../v/a/Layout.astro';
+import RuleRow from '../../components/RuleRow.astro';
+import LineChart from '../../components/LineChart.astro';
+import Chapters from '../../components/Chapters.astro';
+import ChartTip from '../../components/ChartTip.astro';
+import { FL as s, M as m } from '../../lib/lab';
+import { ASOF } from '../../lib/guide';
+const steps = [
+  { n: '1', h: 'Assessed value', k: ['assessment'], line: 'The appraiser sets a market value each year. For a homestead, the assessed value may rise only 3% or inflation, whichever is lower.', tag: 'Capped for homes' },
+  { n: '2', h: 'Minus exemptions', k: ['homestead', 'schools'], line: 'Homesteads take $25,000 off every tax, and a second exemption off city, county and district taxes.', tag: 'Exemptions' },
+  { n: '3', h: 'Times the tax rate', k: ['rate', 'levy', 'tnt'], line: 'Rates are capped at 10 mills per government. Going above last year’s revenue takes notices, hearings and a supermajority.', tag: 'Capped, often exceeded' },
+];
+---
+<Layout title="Florida, layout 1: follow one bill | ATR Property Tax Guide" current="research">
+  <div class="wrap l1">
+    <p class="dateline">Layout lab, 1 of 5. Research current as of {ASOF}.</p>
+    <header class="l1-h">
+      <h1>Florida</h1>
+      <p class="l1-dek">A Florida property tax bill is built in three steps. The state limits each one differently, and the gaps between them decide who pays more.</p>
+    </header>
+
+    <ol class="l1-steps" aria-label="How a Florida bill is built">
+      {steps.map((st, i) => (
+        <li class="l1-step">
+          <span class="l1-n" aria-hidden="true">{st.n}</span>
+          <h2>{st.h}</h2>
+          <p class="l1-tag">{st.tag}</p>
+          <p>{st.line}</p>
+          <a class="l1-go" href={`#rules-${i + 1}`}>The Florida rule</a>
+          {i < 2 && <span class="l1-op" aria-hidden="true">{i === 0 ? '−' : '×'}</span>}
+        </li>
+      ))}
+    </ol>
+
+    <section class="l1-try" aria-labelledby="try-h">
+      <div class="l1-try-c">
+        <h2 id="try-h">Same house, three owners</h2>
+        <p class="l1-try-d">Set a price and a purchase year. The page applies Florida’s caps and exemptions year by year up to the 2026 tax roll.</p>
+        <div class="l1-ctl">
+          <label>Bought in <output id="o-y">2010</output><input id="i-y" type="range" min="2009" max="2025" step="1" value="2010" /></label>
+          <label>Paid <output id="o-p">$200,000</output><input id="i-p" type="range" min="80000" max="1200000" step="10000" value="200000" /></label>
+          <label>Worth in 2026 <output id="o-v">$450,000</output><input id="i-v" type="range" min="80000" max="2000000" step="10000" value="450000" /></label>
+          <label class="l1-chk"><input id="i-a3" type="checkbox" /> Preview Amendment 3’s $250,000 homestead exemption</label>
+        </div>
+      </div>
+      <div class="l1-out" aria-live="polite">
+        <div class="l1-key"><span><i class="ns"></i>Taxed value for city, county and district taxes</span><span><i class="sc"></i>Taxed value for school taxes</span></div>
+        <div class="l1-row" data-o="home"><h3>Homeowner since <span class="yr">2010</span></h3><p class="l1-why">Save Our Homes cap, both exemptions</p><div class="l1-bars"><div class="bar ns"><b></b></div><div class="bar sc"><b></b></div></div></div>
+        <div class="l1-row" data-o="new"><h3>Neighbor who bought in 2026</h3><p class="l1-why">Taxed at the sale price, both exemptions</p><div class="l1-bars"><div class="bar ns"><b></b></div><div class="bar sc"><b></b></div></div></div>
+        <div class="l1-row" data-o="rent"><h3>Landlord since <span class="yr">2010</span></h3><p class="l1-why">10% cap on city and county taxes only, no exemption</p><div class="l1-bars"><div class="bar ns"><b></b></div><div class="bar sc"><b></b></div></div></div>
+        <p class="l1-sum" id="l1-sum"></p>
+        <p class="l1-fine">Simplified. Market value grows evenly between your two prices. Homestead caps are the Department of Revenue’s published rates for each year; the rental cap is 10% a year since 2009. The Amendment 3 preview applies the 2028 exemption to these 2026 values and leaves out its lower 5% cap on rentals and businesses. The calculator stops at taxed value because rates differ by county, city and district.</p>
+      </div>
+    </section>
+
+    <section class="l1-rules" aria-labelledby="rules-h">
+      <h2 id="rules-h" class="part-h">The rules behind each step</h2>
+      {steps.map((st, i) => (
+        <div class="l1-rg" id={`rules-${i + 1}`}>
+          <h3><span class="l1-n sm" aria-hidden="true">{st.n}</span>{st.h}</h3>
+          {st.k.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="worked">
+      <h2 class="part-h" id="worked">Has it worked? <span class="verdict part">{m.verdict}</span></h2>
+      <p class="l1-wk">{s.workedSyn}</p>
+      <figure class="chart">
+        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows Florida’s FY2002 level with inflation.</figcaption>
+        <LineChart id="pc-FL-l1" xs={m.xs} series={m.series} fmt="usd" zero label="Property tax per person in Florida and the United States, FY2002 to FY2024" />
+      </figure>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 class="part-h" id="more">The full file</h2>
+      <p class="part-d">Every topic in the research, closed until you open it.</p>
+      <Chapters m={m} />
+      <details class="chapter"><summary><span class="ch-t">Other protections and relief</span><span class="ch-s">Rollback, votes, election dates, credits and state aid</span></summary>
+        <div class="ch-body">{['spending', 'rollback', 'supermajority', 'november', 'use_restrictions', 'credits', 'subsidies', 'statewide'].map((k) => <RuleRow k={k} rule={s.f[k]} />)}</div>
+      </details>
+    </section>
+  </div>
+  <ChartTip />
+  <script is:inline define:vars={{ X: 0 }}>
+    const $ = (id) => document.getElementById(id);
+    const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    const ex1 = 25000, ex2 = 26411;
+    // Save Our Homes cap by tax roll, Florida Department of Revenue, “Save Our Homes Annual Increase” (rev. Jan. 2026)
+    const SOH = {2010:2.7,2011:1.5,2012:3.0,2013:1.7,2014:1.5,2015:0.8,2016:0.7,2017:2.1,2018:2.1,2019:1.9,2020:2.3,2021:1.4,2022:3.0,2023:3.0,2024:3.0,2025:2.9,2026:2.7};
+    function run() {
+      const y0 = +$('i-y').value, p = +$('i-p').value, v = +$('i-v').value, a3 = $('i-a3').checked, Y = 2026;
+      $('o-y').textContent = y0; $('o-p').textContent = usd(p); $('o-v').textContent = usd(v);
+      document.querySelectorAll('.l1 .yr').forEach((e) => (e.textContent = y0));
+      const g = Math.pow(v / p, 1 / (Y - y0)), mk = (y) => p * Math.pow(g, y - y0);
+      const capped = (cap) => { let a = p; for (let y = y0 + 1; y <= Y; y++) a = Math.min(mk(y), a * (1 + cap(y))); return a; };
+      const soh = capped((y) => SOH[y] / 100);
+      const nh = capped(() => 0.10);
+      const home = (a) => ({ sc: Math.max(0, a - ex1), ns: a3 ? Math.max(0, a - 250000) : Math.max(0, a - ex1 - Math.min(ex2, Math.max(0, a - 50000))) });
+      const out = { home: home(soh), new: home(v), rent: { sc: v, ns: nh } };
+      const max = Math.max(...Object.values(out).flatMap((o) => [o.ns, o.sc]), 1);
+      for (const [k, o] of Object.entries(out)) {
+        const row = document.querySelector(`.l1-row[data-o="${k}"]`);
+        for (const t of ['ns', 'sc']) { const b = row.querySelector('.bar.' + t); b.style.setProperty('--w', (o[t] / max * 78).toFixed(1) + '%'); b.querySelector('b').textContent = usd(o[t]); }
+      }
+      const r = out.home.ns > 0 ? out.new.ns / out.home.ns : null;
+      $('l1-sum').textContent = r ? `For city, county and district taxes, the 2026 buyer is taxed on ${r.toFixed(1)} times the value of the owner who bought in ${y0}, for the same house.` : `Under these settings the long-time owner owes no city, county or district tax on this house; the 2026 buyer is taxed on ${usd(out.new.ns)}.`;
+    }
+    document.querySelectorAll('.l1-ctl input').forEach((i) => i.addEventListener('input', run));
+    run();
+  </script>
+</Layout>
+
+<style>
+  .l1-h h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
+  .l1-dek { font-size: 1.25rem; max-width: 34em; margin: 12px 0 32px; color: var(--ink-2); }
+  .l1-steps { list-style: none; padding: 0; margin: 0 0 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; counter-reset: s; }
+  .l1-step { position: relative; border-top: 3px solid var(--ink); padding-top: 16px; }
+  .l1-step h2 { font-size: 1.35rem; margin: 4px 0 4px; }
+  .l1-step p { font-size: 1rem; }
+  .l1-n { font: 700 2.25rem/1 var(--font-display); color: var(--accent); }
+  .l1-n.sm { font-size: 1.25rem; margin-right: 10px; }
+  .l1-tag { font: 600 0.8125rem var(--font-agate); color: var(--muted); margin-bottom: 8px; }
+  .l1-go { font: 600 0.9375rem var(--font-agate); color: var(--accent); display: inline-block; margin-top: 8px; padding-block: 4px; }
+  .l1-op { position: absolute; right: -30px; top: 40px; font: 700 1.75rem/1 var(--font-display); color: var(--muted); }
+  .l1-try { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; background: var(--sheet); border-top: 3px solid var(--ink); padding: 24px; margin-bottom: 16px; }
+  .l1-try h2 { font-size: 1.75rem; }
+  .l1-try-d { color: var(--ink-2); margin: 8px 0 16px; }
+  .l1-ctl label { display: block; font: 600 0.9375rem var(--font-agate); margin-bottom: 16px; }
+  .l1-ctl output { float: right; font-variant-numeric: tabular-nums; }
+  .l1-ctl input[type=range] { display: block; width: 100%; margin: 8px 0 0; accent-color: var(--accent); }
+  .l1-chk { display: flex !important; gap: 8px; align-items: center; font-weight: 400 !important; }
+  .l1-chk input { accent-color: var(--accent); width: 18px; height: 18px; }
+  .l1-key { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-bottom: 8px; }
+  .l1-key i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+  .l1-key i.ns, .bar.ns::before { background: var(--accent); }
+  .l1-key i.sc, .bar.sc::before { background: var(--ink-2); }
+  .l1-row { padding: 12px 0; border-top: 1px solid var(--rule); }
+  .l1-row h3 { font-size: 1.05rem; }
+  .l1-why { font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-bottom: 8px; }
+  .bar { position: relative; height: 22px; margin-bottom: 4px; display: flex; align-items: center; }
+  .bar::before { content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: var(--w, 0%); transition: width 0ms; }
+  .bar b { position: relative; margin-left: calc(var(--w, 0%) + 8px); font: 600 0.875rem var(--font-agate); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .l1-sum { font: 600 1.05rem var(--font-body); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule-2); }
+  .l1-fine { font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-top: 8px; }
+  .l1-rg { margin-top: 24px; }
+  .l1-rg h3 { font-size: 1.2rem; margin-bottom: 4px; }
+  .l1-wk { font-size: 1.125rem; max-width: 40em; margin-bottom: 16px; }
+  .l1-rules { scroll-margin-top: 16px; }
+  @media (max-width: 860px) {
+    .l1-steps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .l1-op { display: none; }
+    .l1-try { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; }
+  }
+</style>
