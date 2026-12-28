@@ -5,13 +5,13 @@ import LineChart from '../LineChart.astro';
 import Chapters from '../Chapters.astro';
 import { stateModel, LIMITS, PROTECTIONS, RELIEF, BALLOT } from '../../lib/model';
 import { FIELDS, statusWord, statusTone, LETTER, ASOF, usd, signed, ordinal } from '../../lib/guide';
-import { first, lead as leadOf, leakHead } from '../../lib/lab';
+import { first, lead as leadOf, leakHead, measured } from '../../lib/lab';
 interface Props { s: any; n: string }
 const { s, n } = Astro.props;
 const m = stateModel(s);
 const ballot = BALLOT.filter((b: any) => b.ab === s.ab);
 const lead = leadOf(s, m.loop);
-const leak = leakHead(s, m);
+const leak = leakHead(s, m), meas = measured(s);
 const RES: Record<string, string> = { Passed: 'Voters approved', Failed: 'Voters rejected', Mixed: 'Mixed result for', Pending: 'Pending:' };
 const headNew = ballot.length ? `${RES[ballot[0].result]} ${ballot[0].title.split(':')[0]}.` : (m.reforms.length ? `Latest: ${m.reforms[m.reforms.length - 1].h || 'reforms'}.` : '');
 const ways = m.loop.filter((p: any) => p.h);
@@ -53,6 +53,7 @@ const qs = [
       {m.loop.length > 0 && (
         <section role="tabpanel" id="p-leak" aria-labelledby="t-leak" tabindex="0">
           <h2 class="q2-a">{leak}</h2>
+          {meas && <p class="q2-meas"><b>Measured:</b> {meas}</p>}
           {ways.length > 0 && <p class="q2-next">{ways.length} {ways.length === 1 ? 'way' : 'ways'} money gets around the limits. Open any one.</p>}
           {plain.map((p: any) => <p class="q2-p">{p.t}</p>)}
           {ways.map((p: any) => <details class="q2-d"><summary>{p.h}</summary><p>{p.t}</p></details>)}
@@ -163,6 +164,7 @@ const qs = [
   .q2-ps section:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   .q2-box:not(.js) .q2-ps section + section { margin-top: 40px; }
   .q2-a { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; margin-bottom: 16px; max-width: 24em; }
+  .q2-meas { font-size: 1.05rem; border-left: 3px solid var(--accent); padding-left: 12px; margin: 0 0 12px; max-width: 40em; }
   .q2-next { color: var(--muted); font-size: 0.9375rem; margin: 16px 0 4px; }
   .q2-p { font-size: 1.1rem; max-width: 40em; margin-bottom: 16px; }
   .q2-lims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }

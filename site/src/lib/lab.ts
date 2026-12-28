@@ -19,14 +19,19 @@ export function lead(s: any, loop: { h: string; t: string }[]): string {
   if (base.split(/\s+/).length > 6) return base;
   const p0 = loop[0] && !loop[0].h ? loop[0].t : '';
   const rest = p0.startsWith(base) ? p0.slice(base.length).trim() : p0;
-  return rest ? `${base} ${first(rest)}` : base;
+  const add = rest ? first(rest) : '';
+  return add && (base + ' ' + add).split(/\s+/).length <= 40 ? `${base} ${add}` : base;
 }
-/** Headline for why bills still rise: the measured result if there is one, else the first reason the research gives. */
+/** Headline for why bills still rise: the first reason the research gives. A measured result (tntOut) is shown beside it, never as the reason, because some results show a limit holding. */
 export function leakHead(s: any, m: any): string {
-  const t = s.tntOut && s.tntOut[0];
-  if (t) { const mm = t.match(/^(\d{4}):\s*([\s\S]*)$/); return mm ? `In ${mm[1]}, ${first(mm[2])}` : first(t); }
   const why = m.worked.find((p: any) => /leak/i.test(p.h));
   if (why) return first(why.t);
   const lab = m.loop.find((p: any) => p.h);
-  return lab ? `${lab.h}: ${first(lab.t)}` : '';
+  if (lab) return `${lab.h}: ${first(lab.t)}`;
+  return m.loop[1] ? first(m.loop[1].t) : '';
+}
+/** The measured result, if the research has one, as one sentence with its year. */
+export function measured(s: any): string {
+  const t = s.tntOut && s.tntOut[0]; if (!t) return '';
+  const mm = t.match(/^(\d{4}):\s*([\s\S]*)$/); return mm ? `In ${mm[1]}, ${first(mm[2])}` : first(t);
 }
