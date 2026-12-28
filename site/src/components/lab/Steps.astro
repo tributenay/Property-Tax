@@ -1,0 +1,161 @@
+---
+// Layout 4: guess, then step through one chart. Every step is computed from the state's own record, so any state renders.
+import RuleRow from '../RuleRow.astro';
+import LineChart from '../LineChart.astro';
+import Chapters from '../Chapters.astro';
+import { stateModel, LIMITS, PROTECTIONS, RELIEF } from '../../lib/model';
+import { FIELDS, statusWord, statusTone, LETTER, ASOF, usd, signed } from '../../lib/guide';
+import { leakHead, measured } from '../../lib/lab';
+interface Props { s: any; n: string }
+const { s, n } = Astro.props;
+const m = stateModel(s);
+const r = m.rec, us = m.us;
+const st = m.series[0].ys as number[], infl = m.series[1].ys as (number | null)[];
+const last = (a: (number | null)[]) => { for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return a[i] as number; return 0; };
+const y0 = m.xs[0], y1 = m.xs[m.xs.length - 1];
+const real = r ? r.real_pc_2002_2024 : 0, usReal = us.real_pc_2002_2024;
+const chg = (v: number) => `${v >= 0 ? 'rose' : 'fell'} ${Math.abs(v).toFixed(1)}%`;
+const pace = Math.abs(real - usReal) < 2 ? 'about as fast as' : real > usReal ? 'faster than' : 'slower than';
+const leak = leakHead(s, m), meas = measured(s);
+// Plain end labels: the steps give the after-inflation figures, so the chart's nominal growth tags would contradict them.
+const series = m.series.map((x: any, i: number) => ({ ...x, short: [s.ab, 'Inflation only', 'U.S.'][i] }));
+const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad';
+---
+<div class="wrap l4">
+  <p class="dateline">Layout lab, {n} of 5. Research current as of {ASOF}.</p>
+  <header class="l4-h">
+    <h1>{s.name}</h1>
+    <p class="l4-ask">Do {s.name}’s limits hold property taxes down? <span class="l4-v" hidden>{m.verdict && <span class={`verdict ${verdictCls}`}>{m.verdict}</span>}</span></p>
+  </header>
+
+  {r && m.xs.length > 0 ? (
+    <div class="l4-box" data-step="0">
+      <div class="l4-text">
+        <div class="l4-guess" data-s="0">
+          <h2>Start with a guess.</h2>
+          <p>After inflation, how much did property tax per {s.name} resident change from FY{y0} to FY{y1}?</p>
+          <label class="l4-range"><span class="sr-only">Your guess, percent change</span><output id="l4-o">+0%</output><input id="l4-g" type="range" min="-40" max="100" step="1" value="0" /></label>
+          <div class="l4-scale" aria-hidden="true"><span>−40%</span><span>0</span><span>+100%</span></div>
+          <button type="button" class="btn" id="l4-go">Show the answer</button>
+        </div>
+        <ol class="l4-steps">
+          <li data-s="1"><h2>FY{y0}: {usd(st[0])} a resident.</h2><p>Had it grown only with inflation, it would be {usd(last(infl))} by FY{y1}. That is the dotted line.</p></li>
+          <li data-s="2"><h2>FY{y1}: {usd(r.pc2024)}, {signed(r.real_pc_2002_2024)} after inflation.</h2><p class="l4-you" hidden data-real={real}>You guessed <b id="l4-yg"></b>, <span id="l4-off"></span>.</p></li>
+          <li data-s="3"><h2>The U.S. {chg(usReal)}.</h2><p>{s.name} grew {pace} the country after inflation.</p></li>
+          <li data-s="4"><h2>Since FY2019: {signed(r.real_pc_2019_2024)} in {s.name}.</h2><p>The country changed {signed(us.real_pc_2019_2024)} over the same years.</p></li>
+          <li data-s="5">
+            <h2>Why: {leak}</h2>
+            {meas && <p class="l4-meas"><b>Measured:</b> {meas}</p>}
+            <ul class="l4-lims">{LIMITS.map((k) => <li class={statusTone(k, s.f[k].s)}><b aria-hidden="true">{LETTER[k]}</b> {FIELDS[k].short}: {statusWord(k, s.f[k].s).toLowerCase()}</li>)}</ul>
+            <p><a href="#l4-rules">Read each rule</a></p>
+          </li>
+        </ol>
+        <div class="l4-nav" hidden>
+          <button type="button" class="l4-b" id="l4-back">Back</button>
+          <span id="l4-c" aria-live="polite">Step 1 of 5</span>
+          <button type="button" class="l4-b l4-next" id="l4-next">Next</button>
+        </div>
+      </div>
+      <figure class="l4-chart" data-show="cpi state us band">
+        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year.</figcaption>
+        <LineChart id={`pc-${s.ab}-l4`} xs={m.xs} series={series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY${y0} to FY${y1}`} />
+      </figure>
+    </div>
+  ) : <p class="l4-p">{s.workedSyn}</p>}
+
+  <section id="l4-rules" aria-labelledby="l4-rh">
+    <h2 class="part-h" id="l4-rh">The rules</h2>
+    <p class="part-d">{s.yes} of 4 limits in force{s.part ? `, ${s.part} partial` : ''}. Open any rule for the full text and its citations.</p>
+    {LIMITS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+    <details class="chapter"><summary><span class="ch-t">Protections when taxes go up</span><span class="ch-s">{m.inForce(PROTECTIONS)} of {PROTECTIONS.length} in force</span></summary><div class="ch-body">{PROTECTIONS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}</div></details>
+    <details class="chapter"><summary><span class="ch-t">Relief and the state’s role</span><span class="ch-s">Exemptions, credits and state aid</span></summary><div class="ch-body">{RELIEF.map((k) => <RuleRow k={k} rule={s.f[k]} />)}</div></details>
+  </section>
+  <section aria-labelledby="l4-more">
+    <h2 class="part-h" id="l4-more">The full file</h2>
+    <details class="chapter"><summary><span class="ch-t">Summary</span><span class="ch-s">The state file in one paragraph</span></summary><div class="ch-body"><p>{s.notes}</p></div></details>
+    <details class="chapter"><summary><span class="ch-t">Has it worked?</span><span class="ch-s">{m.verdict || 'The record'}</span></summary><div class="ch-body">{s.workedSyn && <p>{s.workedSyn}</p>}{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</div></details>
+    <Chapters m={m} />
+  </section>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('.l4-box');
+  if (box) {
+    const fig = box.querySelector<HTMLElement>('.l4-chart')!, svg = fig.querySelector<SVGSVGElement>('svg')!;
+    const steps = [...box.querySelectorAll<HTMLElement>('.l4-steps > li')], guess = box.querySelector<HTMLElement>('.l4-guess')!;
+    const nav = box.querySelector<HTMLElement>('.l4-nav')!, cnt = document.getElementById('l4-c')!;
+    const g = document.getElementById('l4-g') as HTMLInputElement, o = document.getElementById('l4-o')!;
+    const SHOW = ['', 'cpi', 'cpi state', 'cpi state us', 'cpi state us band', 'cpi state us'];
+    // Shade FY2019 onward, from the chart's own geometry.
+    const c = JSON.parse(svg.dataset.chart!), X = (x: number) => c.L + (x - c.x0) / (c.x1 - c.x0 || 1) * (c.W - c.L - c.R);
+    if (c.xs.includes(2019)) {
+      const band = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      band.setAttribute('class', 'band'); band.setAttribute('x', String(X(2019))); band.setAttribute('y', String(c.T));
+      band.setAttribute('width', String(X(c.x1) - X(2019))); band.setAttribute('height', String(c.H - c.T - c.B));
+      svg.insertBefore(band, svg.querySelector('path.ln'));
+    }
+    let i = 0, guessed = false;
+    const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '+') + Math.abs(v) + '%';
+    const go = (k: number) => {
+      i = Math.max(0, Math.min(steps.length, k));
+      box.dataset.step = String(i); fig.dataset.show = SHOW[i];
+      guess.hidden = i !== 0; nav.hidden = i === 0;
+      steps.forEach((li, j) => { li.hidden = j + 1 !== i; });
+      cnt.textContent = `Step ${i} of ${steps.length}`;
+      (document.getElementById('l4-next') as HTMLButtonElement).disabled = i === steps.length;
+      if (i === steps.length) document.querySelector<HTMLElement>('.l4-v')!.hidden = false;
+    };
+    g.addEventListener('input', () => { o.textContent = fmt(+g.value); });
+    document.getElementById('l4-go')!.addEventListener('click', () => {
+      guessed = true; document.getElementById('l4-yg')!.textContent = fmt(+g.value);
+      const you = document.querySelector<HTMLElement>('.l4-you')!, d = +g.value - +you.dataset.real!;
+      document.getElementById('l4-off')!.textContent = Math.abs(d) < 3 ? 'close to the record' : `${Math.abs(d).toFixed(0)} points ${d > 0 ? 'too high' : 'too low'}`;
+      document.querySelector<HTMLElement>('.l4-you')!.hidden = false; go(1); document.getElementById('l4-next')!.focus();
+    });
+    document.getElementById('l4-next')!.addEventListener('click', () => go(i + 1));
+    document.getElementById('l4-back')!.addEventListener('click', () => go(i - 1));
+    box.classList.add('js'); go(0);
+  }
+</script>
+<style>
+  .l4-h h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
+  .l4-ask { font: 600 1.05rem var(--font-agate); color: var(--ink-2); margin: 12px 0 24px; }
+  .l4-ask .verdict { margin-left: 8px; }
+  .l4-box { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; border-top: 3px solid var(--ink); padding-top: 24px; margin-bottom: 16px; align-items: start; }
+  .l4-text { min-height: 360px; display: flex; flex-direction: column; }
+  .l4-text h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; margin-bottom: 12px; }
+  .l4-text p { font-size: 1.1rem; }
+  .l4-steps { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .l4-box:not(.js) .l4-steps > li + li { margin-top: 24px; }
+  .l4-box:not(.js) .l4-guess { display: none; }
+  .l4-range { display: block; margin: 16px 0 4px; }
+  .l4-range output { display: block; font: 700 2.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .l4-range input { width: 100%; accent-color: var(--accent); }
+  .l4-scale { display: flex; justify-content: space-between; font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-bottom: 20px; }
+  .l4-nav[hidden], .l4-guess[hidden], .l4-steps > li[hidden] { display: none; }
+  .l4-nav { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .l4-nav span { font: 400 0.875rem var(--font-agate); color: var(--muted); flex: 1; text-align: center; }
+  .l4-b { font: 600 0.9375rem var(--font-agate); padding: 10px 20px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
+  .l4-b:hover:not(:disabled) { background: var(--paper-2); }
+  .l4-b:active:not(:disabled) { transform: scale(0.97); }
+  .l4-b:disabled { opacity: 0.4; cursor: default; }
+  .l4-next { background: var(--ink); color: var(--paper); }
+  .l4-next:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); }
+  .l4-b:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .l4-meas { border-left: 3px solid var(--accent); padding-left: 12px; font-size: 1rem !important; }
+  .l4-lims { list-style: none; padding: 0; margin: 12px 0; font: 400 0.9375rem var(--font-agate); }
+  .l4-lims li { padding: 4px 0; } .l4-lims b { font: 700 1.1rem var(--font-display); display: inline-block; width: 1.4em; }
+  .l4-lims li.none { color: var(--muted); }
+  .l4-chart { margin: 0; }
+  .l4-chart :global(.lc .ln), .l4-chart :global(.lc .end), .l4-chart :global(.lc .dl), .l4-chart :global(.lc .band) { transition: opacity 300ms var(--ease); }
+  .l4-chart:not([data-show~="state"]) :global(.state), .l4-chart:not([data-show~="cpi"]) :global(.cpi), .l4-chart:not([data-show~="us"]) :global(.us) { opacity: 0; }
+  .l4-chart :global(.lc .band) { fill: var(--paper-3); opacity: 0; }
+  .l4-chart[data-show~="band"] :global(.lc .band) { opacity: 1; }
+  .l4-p { font-size: 1.1rem; max-width: 40em; }
+  @media (prefers-reduced-motion: reduce) { .l4-chart :global(.lc *) { transition: none !important; } }
+  @media (max-width: 860px) {
+    .l4-box { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .l4-text { min-height: 0; }
+    .l4-chart { order: -1; }
+    .l4-box[data-step="0"] .l4-chart { order: 0; }
+  }
+</style>

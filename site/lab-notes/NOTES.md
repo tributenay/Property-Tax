@@ -17,3 +17,7 @@ Baseline /state/fl/: desk 282 words, phone 99.
 - Idea: one switch, "Read as a homeowner / a lawmaker". Homeowner: median bill ($2,993, ACS) + what protects the bill + what still raises it + bill chart vs inflation. Lawmaker: per-person change FY2019–24, levers table with legal authority (f.*.a), what localities do, latest action, per-person chart.
 - Words: desk 149, phone 84. Zero authoring; renders for Hawaii. labcheck 0 missing.
 - Carry forward: the median bill is the homeowner's number; the authority column is what a legislator scans for.
+## FL-4 Guess, then see
+- Idea: one slider guess (after-inflation change FY2002–24), then five Next/Back steps that reveal one line at a time on the per-person chart: FY2002 level and inflation, the state, the U.S., FY2019 on (shaded), then why (leak + measured + S/L/A/R status). Verdict appears at the end.
+- Words: desk 81, phone 64. Zero authoring; Hawaii renders. labcheck 0 missing.
+- Teaches by prediction; serves the general reader best; legislators get the record but statutes only in the rules below.
