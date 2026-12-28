@@ -21,3 +21,7 @@ Baseline /state/fl/: desk 282 words, phone 99.
 - Idea: one slider guess (after-inflation change FY2002–24), then five Next/Back steps that reveal one line at a time on the per-person chart: FY2002 level and inflation, the state, the U.S., FY2019 on (shaded), then why (leak + measured + S/L/A/R status). Verdict appears at the end.
 - Words: desk 81, phone 64. Zero authoring; Hawaii renders. labcheck 0 missing.
 - Teaches by prediction; serves the general reader best; legislators get the record but statutes only in the rules below.
+## FL-5 The path of a tax increase
+- Idea: system diagram: Home value → Exemptions → Tax rate → Total levy → Budget → Your bill; each rule is a gate (icon + status word, not colour alone). One control: three scenarios (value jumps / county wants more / school district asks), which outline the gates on that path and print a computed result line.
+- Words: desk 127, phone 79. Zero authoring (result lines are generic rules over statuses); tested on HI (all open), AZ (Worked), IL (partials). labcheck 0 missing on all four.
+- Data bug found: loopSum for IL and NJ is stored cut off with "…" (not used on live pages).

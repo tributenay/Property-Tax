@@ -15,7 +15,8 @@ export function first(t = ''): string {
 }
 /** A lead that stands on its own: a one-word verdict like "Partly." gets the sentence that explains it. */
 export function lead(s: any, loop: { h: string; t: string }[]): string {
-  const base = s.loopSum || first(s.notes);
+  // Two stored one-line answers (IL, NJ) were cut off with an ellipsis; fall back to their first sentence.
+  const base = s.loopSum ? (s.loopSum.endsWith('…') ? (s.loopSum.match(/^[^.]+\./) || [s.loopSum])[0] : s.loopSum) : first(s.notes);
   if (base.split(/\s+/).length > 6) return base;
   const p0 = loop[0] && !loop[0].h ? loop[0].t : '';
   const rest = p0.startsWith(base) ? p0.slice(base.length).trim() : p0;

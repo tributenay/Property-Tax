@@ -1,0 +1,165 @@
+---
+// Layout 5: the path of a tax increase. Each rule is a gate on the way from a home's value to its bill; a scenario lights the gates it passes.
+import RuleRow from '../RuleRow.astro';
+import Chapters from '../Chapters.astro';
+import { stateModel, LIMITS, PROTECTIONS, RELIEF } from '../../lib/model';
+import { FIELDS, statusWord, statusTone, ASOF } from '../../lib/guide';
+import { first, lead as leadOf } from '../../lib/lab';
+interface Props { s: any; n: string }
+const { s, n } = Astro.props;
+const m = stateModel(s);
+const F = s.f, yes = (k: string) => F[k].s === 'Yes', part = (k: string) => F[k].s === 'Partial';
+const lead = leadOf(s, m.loop);
+const cols = [
+  { h: 'Home value', k: ['assessment'] },
+  { h: 'Exemptions', k: ['homestead'] },
+  { h: 'Tax rate', k: ['rate', 'rollback'] },
+  { h: 'Total levy', k: ['levy', 'tnt', 'supermajority', 'november'] },
+  { h: 'Budget', k: ['spending', 'use_restrictions'] },
+  { h: 'Your bill', k: ['credits', 'subsidies'] },
+];
+const cap = (t: string, w = 28) => { const a = t.split(/\s+/); return a.length > w ? a.slice(0, w).join(' ') + '…' : t; };
+const line = (k: string) => cap(first(F[k].syn || F[k].sum || '') || `No ${FIELDS[k].short.toLowerCase()}.`);
+const over = yes('supermajority') ? ' by a supermajority or a public vote' : part('supermajority') ? ', in some cases by a supermajority' : '';
+const SC = [
+  {
+    id: 'value', chip: 'My home’s value jumps', path: ['assessment', 'homestead', 'rate', 'rollback', 'levy', 'credits'],
+    result: yes('assessment') ? 'Your taxable value can rise only as far as the assessment cap allows. The rate can still change.'
+      : yes('levy') ? 'Your value can rise freely, but the government’s total take is capped, so rates fall when values jump.'
+      : yes('rollback') ? 'The rate rolls back automatically unless the board votes to keep the extra revenue.'
+      : (part('assessment') || part('levy') || part('rollback')) ? 'Only partly protected: a limit covers some property or some governments. Open the gates below.'
+      : 'Nothing stops your bill from rising with your home’s value.',
+  },
+  {
+    id: 'revenue', chip: 'The county wants more money', path: ['rollback', 'tnt', 'levy', 'supermajority', 'rate', 'spending', 'november'],
+    result: (yes('levy') || yes('spending')) ? `It runs into a cap. Going above it takes an override${over}.`
+      : (yes('tnt') || yes('rollback')) ? 'It can collect more, after published notices and a public hearing.'
+      : yes('rate') ? 'It can collect more until its rate reaches the cap.'
+      : (part('levy') || part('spending') || part('tnt')) ? 'Some governments face a limit or a hearing; others do not. Open the gates below.'
+      : 'Nothing stands in the way.',
+  },
+  {
+    id: 'school', chip: 'A school district asks for more', path: ['schools', 'rate', 'november', 'supermajority', 'statewide'],
+    result: (yes('schools') ? 'Schools are held to the same limits.' : part('schools') ? 'Schools are only partly covered by the limits.' : 'School levies sit outside the limits.')
+      + (yes('november') ? ' Tax votes must wait for the November election.' : ''),
+  },
+];
+const gateTone = (k: string) => statusTone(k, F[k].s);
+---
+<div class="wrap p5">
+  <p class="dateline">Layout lab, {n} of 5. Research current as of {ASOF}.</p>
+  <header class="p5-h">
+    <h1>{s.name}</h1>
+    <p class="p5-ask">Do {s.name}’s limits hold property taxes down?</p>
+    <p class="p5-lead">{m.verdict && <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span>} {lead}</p>
+  </header>
+
+  <section class="p5-box" aria-labelledby="p5-q">
+    <h2 id="p5-q" class="p5-q">What happens when…</h2>
+    <div class="p5-chips" role="radiogroup" aria-labelledby="p5-q">
+      {SC.map((c, i) => <label><input type="radio" name="p5" value={c.id} checked={i === 0} /><span>{c.chip}</span></label>)}
+    </div>
+    <div class="p5-res" aria-live="polite">{SC.map((c) => <p data-sc={c.id}><b>{c.chip}:</b> {c.result}</p>)}</div>
+
+    <ol class="p5-path" aria-label="From a home’s value to its bill">
+      {cols.map((c, i) => (
+        <li class="p5-col">
+          <h3>{c.h}</h3>
+          <ul>
+            {c.k.map((k) => (
+              <li class={`p5-gate ${gateTone(k)}`} data-k={k} data-on={SC.filter((x) => x.path.includes(k)).map((x) => x.id).join(' ')}>
+                <a href={`#rule-${k}`}><i aria-hidden="true"></i><b>{FIELDS[k].short}</b><span>{statusWord(k, F[k].s)}</span></a>
+              </li>
+            ))}
+          </ul>
+          {i < cols.length - 1 && <span class="p5-arrow" aria-hidden="true"></span>}
+        </li>
+      ))}
+    </ol>
+    <p class="p5-key"><span><i class="yes"></i>In force</span><span><i class="part"></i>Partial</span><span><i class="none"></i>None</span><span class="p5-key-t">Gates on the chosen path are outlined. Select a gate for its rule.</span></p>
+  </section>
+
+  <section class="p5-gates" aria-labelledby="p5-gh">
+    <h2 class="part-h" id="p5-gh">The gates on this path</h2>
+    <ul class="p5-glist">
+      {['assessment', 'homestead', 'rate', 'rollback', 'levy', 'tnt', 'supermajority', 'november', 'spending', 'schools', 'statewide', 'credits'].map((k) => (
+        <li data-k={k} data-on={SC.filter((x) => x.path.includes(k)).map((x) => x.id).join(' ')}><b>{FIELDS[k].short}</b> <span class={`tag ${gateTone(k)}`}>{statusWord(k, F[k].s)}</span><p>{line(k)}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="p5-rh">
+    <h2 class="part-h" id="p5-rh">Every rule</h2>
+    <p class="part-d">Open any rule for the full text and its citations.</p>
+    {[...LIMITS, ...PROTECTIONS, ...RELIEF].map((k) => <RuleRow k={k} rule={F[k]} />)}
+  </section>
+  <section aria-labelledby="p5-more">
+    <h2 class="part-h" id="p5-more">The full file</h2>
+    <details class="chapter"><summary><span class="ch-t">Summary</span><span class="ch-s">The state file in one paragraph</span></summary><div class="ch-body"><p>{s.notes}</p></div></details>
+    <details class="chapter"><summary><span class="ch-t">Has it worked?</span><span class="ch-s">{m.verdict || 'The record'}</span></summary><div class="ch-body">{s.workedSyn && <p>{s.workedSyn}</p>}{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</div></details>
+    <Chapters m={m} />
+  </section>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('.p5')!;
+  const set = (id: string) => {
+    root.dataset.sc = id;
+    root.querySelectorAll<HTMLElement>('[data-sc]').forEach((p) => { if (p.tagName === 'P') p.hidden = p.dataset.sc !== id; });
+    root.querySelectorAll<HTMLElement>('[data-on]').forEach((g) => g.classList.toggle('on', g.dataset.on!.split(' ').includes(id)));
+    root.querySelectorAll<HTMLElement>('.p5-glist > li').forEach((g) => { g.hidden = !g.classList.contains('on'); });
+  };
+  root.querySelectorAll<HTMLInputElement>('input[name=p5]').forEach((r) => r.addEventListener('change', () => set(r.value)));
+  root.classList.add('js'); set('value');
+  // A gate link opens its rule.
+  root.querySelectorAll<HTMLAnchorElement>('.p5-gate a').forEach((a) => a.addEventListener('click', () => { const d = document.querySelector<HTMLDetailsElement>(a.getAttribute('href')!); if (d) d.open = true; }));
+</script>
+<style>
+  .p5-h h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
+  .p5-ask { font: 600 0.9375rem var(--font-agate); color: var(--muted); margin: 12px 0 4px; }
+  .p5-lead { font-size: 1.2rem; max-width: 38em; margin-bottom: 20px; }
+  .p5-lead .verdict { font-size: 0.9375rem; vertical-align: 3px; margin-right: 6px; }
+  .p5-box { border-top: 3px solid var(--ink); padding-top: 20px; margin-bottom: 16px; }
+  .p5-q { font-size: 1.35rem; margin-bottom: 12px; }
+  .p5-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .p5-chips label { position: relative; cursor: pointer; }
+  .p5-chips input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .p5-chips span { display: block; padding: 8px 16px; border: 1px solid var(--rule-2); font: 600 0.9375rem var(--font-agate); color: var(--ink-2); background: var(--paper); transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
+  .p5-chips label:hover input:not(:checked) + span { border-color: var(--ink); color: var(--ink); }
+  .p5-chips input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .p5-chips input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .p5-res p { font: 400 1.35rem/1.35 var(--font-body); max-width: 36em; margin-bottom: 20px; }
+  .p5-res b { font-weight: 600; }
+  .p5:not(.js) .p5-res p + p { margin-top: -8px; }
+  .p5-path { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+  .p5-col { position: relative; border-top: 1px solid var(--rule-2); padding-top: 10px; }
+  .p5-col h3 { font: 600 0.8125rem var(--font-agate); color: var(--muted); margin-bottom: 8px; }
+  .p5-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .p5-arrow { position: absolute; top: -5px; right: -18px; width: 9px; height: 9px; border-top: 1px solid var(--rule-2); border-right: 1px solid var(--rule-2); transform: rotate(45deg); }
+  .p5-gate a { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color 160ms var(--ease), opacity 160ms var(--ease), background-color 160ms var(--ease); }
+  .p5-gate a:hover { border-color: var(--ink); }
+  .p5-gate a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .p5-gate b { font: 600 0.875rem var(--font-agate); }
+  .p5-gate span { grid-column: 2; font: 400 0.75rem var(--font-agate); color: var(--muted); }
+  .p5-gate i, .p5-key i { width: 12px; height: 12px; border: 1.5px solid var(--ink); display: inline-block; align-self: center; grid-row: span 2; }
+  .p5-gate.yes i, .p5-gate.neutral i, .p5-gate.harm i, .p5-key i.yes { background: var(--ink); }
+  .p5-gate.part i, .p5-key i.part { background: linear-gradient(135deg, var(--ink) 50%, transparent 50%); }
+  .p5-gate.none i, .p5-key i.none { border-color: var(--rule-2); }
+  .p5.js .p5-gate:not(.on) a { opacity: 0.45; }
+  .p5.js .p5-gate.on a { border: 2px solid var(--ink); padding: 7px 9px; background: var(--sheet); }
+  .p5-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font: 400 0.8125rem var(--font-agate); color: var(--muted); }
+  .p5-key i { margin-right: 6px; vertical-align: -1px; }
+  .p5-glist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+  .p5-glist li { border-top: 1px solid var(--rule); padding: 12px 0; }
+  .p5-glist b { font: 700 1rem var(--font-display); margin-right: 6px; }
+  .p5-glist p { font-size: 0.9375rem; margin-top: 4px; }
+  .p5 .tag { white-space: nowrap; }
+  @media (max-width: 960px) {
+    .p5-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .p5-arrow { display: none; }
+  }
+  @media (max-width: 600px) {
+    .p5-path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .p5-glist { grid-template-columns: minmax(0, 1fr); }
+    .p5-res p { font-size: 1.15rem; }
+  }
+</style>
