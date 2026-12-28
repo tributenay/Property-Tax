@@ -27,3 +27,14 @@ Baseline /state/fl/: desk 282 words, phone 99.
 - Data bug found: loopSum for IL and NJ is stored cut off with "…" (not used on live pages).
 - Revision after advisor: two rows (your home; your local governments) meeting at the bill; Schools and Statewide gates placed; chip wording generic; school chip hidden where no districts levy (AK, HI, MD, NC); result lines composed from statuses and printed for all 50; revenue result appends the measured result; "No statewide rule" wording where the state has none.
 - Cross-layout fix: the verdict tag (the FY2002-24 record) contradicted the lead (does the law hold?) in about 15 states (OH Worked + "Partly."; MA Failed + "Partly."). Layouts 2-5 now print the tag on its own line, "The record since FY2002".
+
+## Part 1 summary (first-screen words, desk/phone; baseline /state/fl/ 239/99)
+| # | Idea | Best reader | Words | Interaction | 50-state cost |
+|---|---|---|---|---|---|
+| 1 | Follow one bill: value − exemptions × rate, then a same-house calculator | Florida homeowner | 175/71 | Teaches (calculator) | High: calculator needs each state's cap/exemption rules hand-coded |
+| 2 | A page of questions (tabs) | Either; scanners | 135/89 | Navigates | None |
+| 3 | Read as homeowner / lawmaker | Both, by self-selection | 197/96 | Navigates (persona switch) | None |
+| 4 | Guess, then see (5 steps on the per-person chart, constant dollars) | General reader | 82/65 | Teaches (prediction) | None |
+| 5 | The path of a tax increase (gates, scenarios) | Lawmaker; curious owner | 120/79 | Teaches (scenario lights the rules) | Low: result logic is authored once over the 14 statuses; checked for 50 |
+
+Recommendation: combine. Header = question + one-line answer + "The record since FY2002" tag (2-5). Optional opener = layout 4's guess (one row, skippable). Rules index = layout 5's two-row path. Depth = layout 2's question chapters with layout 3's authority column in the levers table. Layout 1's calculator stays a Florida-only extra.
