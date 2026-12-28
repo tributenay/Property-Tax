@@ -21,7 +21,10 @@ export function lead(s: any, loop: { h: string; t: string }[]): string {
   const p0 = loop[0] && !loop[0].h ? loop[0].t : '';
   const rest = p0.startsWith(base) ? p0.slice(base.length).trim() : p0;
   const add = rest ? first(rest) : '';
-  return add && (base + ' ' + add).split(/\s+/).length <= 48 ? `${base} ${add}` : base;
+  if (add && (base + ' ' + add).split(/\s+/).length <= 48) return `${base} ${add}`;
+  // A bare "No." needs a reason beside it: the first sentence of the summary.
+  if (base.split(/\s+/).length <= 2) { const n = first(s.notes); return (base + ' ' + n).split(/\s+/).length <= 60 ? `${base} ${n}` : n; }
+  return base;
 }
 /** Headline for why bills still rise: the first reason the research gives. A measured result (tntOut) is shown beside it, never as the reason, because some results show a limit holding. */
 export function leakHead(s: any, m: any): string {

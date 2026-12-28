@@ -4,54 +4,61 @@ import RuleRow from '../RuleRow.astro';
 import Chapters from '../Chapters.astro';
 import { stateModel, LIMITS, PROTECTIONS, RELIEF } from '../../lib/model';
 import { FIELDS, statusWord, statusTone, ASOF } from '../../lib/guide';
-import { first, lead as leadOf } from '../../lib/lab';
+import { first, lead as leadOf, measured } from '../../lib/lab';
 interface Props { s: any; n: string }
 const { s, n } = Astro.props;
 const m = stateModel(s);
 const F = s.f, yes = (k: string) => F[k].s === 'Yes', part = (k: string) => F[k].s === 'Partial';
 const lead = leadOf(s, m.loop);
-const cols = [
-  { h: 'Home value', k: ['assessment'] },
-  { h: 'Exemptions', k: ['homestead'] },
-  { h: 'Tax rate', k: ['rate', 'rollback'] },
-  { h: 'Total levy', k: ['levy', 'tnt', 'supermajority', 'november'] },
-  { h: 'Budget', k: ['spending', 'use_restrictions'] },
-  { h: 'Your bill', k: ['credits', 'subsidies'] },
+const rows = [
+  { h: 'Your home', id: 'home', cols: [{ h: 'Home value', k: ['assessment'] }, { h: 'Exemptions', k: ['homestead'] }] },
+  { h: 'Your local governments', id: 'gov', cols: [{ h: 'Budget', k: ['spending', 'use_restrictions', 'schools'] }, { h: 'Total levy', k: ['levy', 'tnt', 'supermajority', 'november'] }, { h: 'Tax rate', k: ['rate', 'rollback'] }] },
 ];
+const bill = { h: 'Your bill', k: ['credits', 'subsidies', 'statewide'] };
 const cap = (t: string, w = 28) => { const a = t.split(/\s+/); return a.length > w ? a.slice(0, w).join(' ') + '…' : t; };
 const line = (k: string) => cap(first(F[k].syn || F[k].sum || '') || `No ${FIELDS[k].short.toLowerCase()}.`);
 const over = yes('supermajority') ? ' by a supermajority or a public vote' : part('supermajority') ? ', in some cases by a supermajority' : '';
+const meas = measured(s);
+const nLim = LIMITS.filter(yes).length, pLim = LIMITS.filter(part).length;
+const schoolLine = yes('schools')
+  ? (nLim ? 'School districts fall under the same limits as other local governments.' : pLim ? 'School districts fall under the limits, but the limits cover only some places or some taxes.' : 'School districts face the same rules as other governments, and no limit is in force.')
+  : part('schools') ? 'Some school levies fall under the limits; others sit outside them.'
+  : 'School levies sit outside the limits.';
 const SC = [
   {
     id: 'value', chip: 'My home’s value jumps', path: ['assessment', 'homestead', 'rate', 'rollback', 'levy', 'credits'],
     result: yes('assessment') ? 'Your taxable value can rise only as far as the assessment cap allows. The rate can still change.'
-      : yes('levy') ? 'Your value can rise freely, but the government’s total take is capped, so rates fall when values jump.'
+      : yes('levy') ? 'Your value can rise freely, but the total each government collects is capped, so rates fall when values jump.'
       : yes('rollback') ? 'The rate rolls back automatically unless the board votes to keep the extra revenue.'
-      : (part('assessment') || part('levy') || part('rollback')) ? 'Only partly protected: a limit covers some property or some governments. Open the gates below.'
-      : 'Nothing stops your bill from rising with your home’s value.',
+      : (part('assessment') || part('levy') || part('rollback')) ? 'Only partly protected: a limit covers some property or some governments.'
+      : 'No statewide rule stops your bill from rising with your home’s value.',
   },
   {
-    id: 'revenue', chip: 'The county wants more money', path: ['rollback', 'tnt', 'levy', 'supermajority', 'rate', 'spending', 'november'],
-    result: (yes('levy') || yes('spending')) ? `It runs into a cap. Going above it takes an override${over}.`
-      : (yes('tnt') || yes('rollback')) ? 'It can collect more, after published notices and a public hearing.'
+    id: 'revenue', chip: 'A local government wants more money', path: ['rollback', 'tnt', 'levy', 'supermajority', 'rate', 'spending', 'november'],
+    result: ((yes('levy') || yes('spending')) ? `It runs into a cap. Going above it takes an override${over}.`
+      : yes('tnt') ? 'It can collect more after published notices and a public hearing.'
+      : yes('rollback') ? 'Its rate rolls back when values rise; it keeps more only by voting a higher rate.'
       : yes('rate') ? 'It can collect more until its rate reaches the cap.'
-      : (part('levy') || part('spending') || part('tnt')) ? 'Some governments face a limit or a hearing; others do not. Open the gates below.'
-      : 'Nothing stands in the way.',
+      : (part('levy') || part('spending') || part('tnt')) ? 'Some governments face a limit or a hearing; others do not.'
+      : 'No statewide rule stands in the way.')
+      + (!yes('levy') && !yes('spending') && (part('levy') || part('spending')) && (yes('tnt') || yes('rollback') || yes('rate')) ? ' A levy or spending limit covers some governments.' : '')
+      + (meas ? ` ${meas}` : ''),
   },
-  {
-    id: 'school', chip: 'A school district asks for more', path: ['schools', 'rate', 'november', 'supermajority', 'statewide'],
-    result: (yes('schools') ? 'Schools are held to the same limits.' : part('schools') ? 'Schools are only partly covered by the limits.' : 'School levies sit outside the limits.')
-      + (yes('november') ? ' Tax votes must wait for the November election.' : ''),
-  },
+  ...(s.gov?.school ? [{
+    id: 'school', chip: 'A school district asks for more', path: ['schools', 'rate', 'levy', 'november', 'supermajority', 'statewide'],
+    result: schoolLine + (yes('november') ? ' Tax votes must wait for the November election.' : ''),
+  }] : []),
 ];
 const gateTone = (k: string) => statusTone(k, F[k].s);
+const on = (k: string) => SC.filter((x) => x.path.includes(k)).map((x) => x.id).join(' ');
 ---
 <div class="wrap p5">
   <p class="dateline">Layout lab, {n} of 5. Research current as of {ASOF}.</p>
   <header class="p5-h">
     <h1>{s.name}</h1>
     <p class="p5-ask">Do {s.name}’s limits hold property taxes down?</p>
-    <p class="p5-lead">{m.verdict && <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span>} {lead}</p>
+    <p class="p5-lead">{lead}</p>
+    {m.verdict && <p class="p5-rec">The record since FY2002 <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span></p>}
   </header>
 
   <section class="p5-box" aria-labelledby="p5-q">
@@ -61,22 +68,20 @@ const gateTone = (k: string) => statusTone(k, F[k].s);
     </div>
     <div class="p5-res" aria-live="polite">{SC.map((c) => <p data-sc={c.id}><b>{c.chip}:</b> {c.result}</p>)}</div>
 
-    <ol class="p5-path" aria-label="From a home’s value to its bill">
-      {cols.map((c, i) => (
-        <li class="p5-col">
-          <h3>{c.h}</h3>
-          <ul>
-            {c.k.map((k) => (
-              <li class={`p5-gate ${gateTone(k)}`} data-k={k} data-on={SC.filter((x) => x.path.includes(k)).map((x) => x.id).join(' ')}>
-                <a href={`#rule-${k}`}><i aria-hidden="true"></i><b>{FIELDS[k].short}</b><span>{statusWord(k, F[k].s)}</span></a>
-              </li>
+    <div class="p5-map">
+      {rows.map((r) => (
+        <div class={`p5-row p5-${r.id}`}>
+          <h3 class="p5-rl">{r.h}</h3>
+          <ol class="p5-cols">
+            {r.cols.map((c) => (
+              <li class="p5-col"><h4>{c.h}</h4><ul>{c.k.map((k) => (<li class={`p5-gate ${gateTone(k)}`} data-k={k} data-on={on(k)}><a href={`#rule-${k}`}><i aria-hidden="true"></i><b>{FIELDS[k].short}</b><span>{statusWord(k, F[k].s)}</span></a></li>))}</ul></li>
             ))}
-          </ul>
-          {i < cols.length - 1 && <span class="p5-arrow" aria-hidden="true"></span>}
-        </li>
+          </ol>
+        </div>
       ))}
-    </ol>
-    <p class="p5-key"><span><i class="yes"></i>In force</span><span><i class="part"></i>Partial</span><span><i class="none"></i>None</span><span class="p5-key-t">Gates on the chosen path are outlined. Select a gate for its rule.</span></p>
+      <div class="p5-bill"><h3 class="p5-rl">Where they meet</h3><div class="p5-col"><h4>{bill.h}</h4><ul>{bill.k.map((k) => (<li class={`p5-gate ${gateTone(k)}`} data-k={k} data-on={on(k)}><a href={`#rule-${k}`}><i aria-hidden="true"></i><b>{FIELDS[k].short}</b><span>{statusWord(k, F[k].s)}</span></a></li>))}</ul></div></div>
+    </div>
+    <p class="p5-key"><span><i class="yes"></i>In force</span><span><i class="part"></i>Partial</span><span><i class="none"></i>None</span><span class="p5-key-t">Gates on the chosen path are outlined. Select a gate to read its rule.</span></p>
   </section>
 
   <section class="p5-gates" aria-labelledby="p5-gh">
@@ -117,7 +122,9 @@ const gateTone = (k: string) => statusTone(k, F[k].s);
   .p5-h h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
   .p5-ask { font: 600 0.9375rem var(--font-agate); color: var(--muted); margin: 12px 0 4px; }
   .p5-lead { font-size: 1.2rem; max-width: 38em; margin-bottom: 20px; }
-  .p5-lead .verdict { font-size: 0.9375rem; vertical-align: 3px; margin-right: 6px; }
+  .p5-lead { margin-bottom: 8px; }
+  .p5-rec { font: 400 0.9375rem var(--font-agate); color: var(--ink-2); margin-bottom: 20px; }
+  .p5-rec .verdict { margin-left: 6px; }
   .p5-box { border-top: 3px solid var(--ink); padding-top: 20px; margin-bottom: 16px; }
   .p5-q { font-size: 1.35rem; margin-bottom: 12px; }
   .p5-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -130,12 +137,20 @@ const gateTone = (k: string) => statusTone(k, F[k].s);
   .p5-res p { font: 400 1.35rem/1.35 var(--font-body); max-width: 36em; margin-bottom: 20px; }
   .p5-res b { font-weight: 600; }
   .p5:not(.js) .p5-res p + p { margin-top: -8px; }
-  .p5-path { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
-  .p5-col { position: relative; border-top: 1px solid var(--rule-2); padding-top: 10px; }
-  .p5-col h3 { font: 600 0.8125rem var(--font-agate); color: var(--muted); margin-bottom: 8px; }
+  .p5-map { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 40px; row-gap: 20px; }
+  .p5-home { grid-column: 1; grid-row: 1; }
+  .p5-gov { grid-column: 1; grid-row: 2; }
+  .p5-bill { grid-column: 2; grid-row: 1 / span 2; align-self: center; position: relative; }
+  .p5-bill::before { content: ''; position: absolute; left: -32px; top: 50%; width: 9px; height: 9px; border-top: 1px solid var(--ink-2); border-right: 1px solid var(--ink-2); transform: translateY(-50%) rotate(45deg); }
+  .p5-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .p5-rl { font: 600 0.9375rem/1.3 var(--font-agate); color: var(--ink); padding-top: 2px; }
+  .p5-bill .p5-rl { margin-bottom: 4px; }
+  .p5-cols { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .p5-col { position: relative; }
+  .p5-cols > .p5-col + .p5-col::before { content: ''; position: absolute; top: 18px; left: -17px; width: 9px; height: 9px; border-top: 1px solid var(--ink-2); border-right: 1px solid var(--ink-2); transform: rotate(45deg); }
+  .p5-col h4 { font: 400 0.8125rem var(--font-agate); color: var(--muted); padding: 2px 0 6px; border-bottom: 1px solid var(--rule-2); margin-bottom: 8px; }
   .p5-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .p5-arrow { position: absolute; top: -5px; right: -18px; width: 9px; height: 9px; border-top: 1px solid var(--rule-2); border-right: 1px solid var(--rule-2); transform: rotate(45deg); }
-  .p5-gate a { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color 160ms var(--ease), opacity 160ms var(--ease), background-color 160ms var(--ease); }
+  .p5-gate a { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease); }
   .p5-gate a:hover { border-color: var(--ink); }
   .p5-gate a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .p5-gate b { font: 600 0.875rem var(--font-agate); }
@@ -143,8 +158,8 @@ const gateTone = (k: string) => statusTone(k, F[k].s);
   .p5-gate i, .p5-key i { width: 12px; height: 12px; border: 1.5px solid var(--ink); display: inline-block; align-self: center; grid-row: span 2; }
   .p5-gate.yes i, .p5-gate.neutral i, .p5-gate.harm i, .p5-key i.yes { background: var(--ink); }
   .p5-gate.part i, .p5-key i.part { background: linear-gradient(135deg, var(--ink) 50%, transparent 50%); }
-  .p5-gate.none i, .p5-key i.none { border-color: var(--rule-2); }
-  .p5.js .p5-gate:not(.on) a { opacity: 0.45; }
+  .p5-gate.none i, .p5-key i.none { border-color: var(--ink-2); }
+  .p5.js .p5-gate:not(.on) a { color: var(--muted); border-style: dashed; }
   .p5.js .p5-gate.on a { border: 2px solid var(--ink); padding: 7px 9px; background: var(--sheet); }
   .p5-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font: 400 0.8125rem var(--font-agate); color: var(--muted); }
   .p5-key i { margin-right: 6px; vertical-align: -1px; }
@@ -154,11 +169,16 @@ const gateTone = (k: string) => statusTone(k, F[k].s);
   .p5-glist p { font-size: 0.9375rem; margin-top: 4px; }
   .p5 .tag { white-space: nowrap; }
   @media (max-width: 960px) {
-    .p5-path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .p5-arrow { display: none; }
+    .p5-map { grid-template-columns: minmax(0, 1fr); }
+    .p5-bill { grid-column: 1; grid-row: 3; }
+    .p5-bill::before { display: none; }
+    .p5-bill .p5-col ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 600px) {
-    .p5-path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .p5-row { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+    .p5-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .p5-cols > .p5-col + .p5-col::before { display: none; }
+    .p5-bill .p5-col ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .p5-glist { grid-template-columns: minmax(0, 1fr); }
     .p5-res p { font-size: 1.15rem; }
   }

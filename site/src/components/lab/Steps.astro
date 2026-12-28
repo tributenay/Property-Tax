@@ -36,7 +36,8 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
   <p class="dateline">Layout lab, {n} of 5. Research current as of {ASOF}.</p>
   <header class="l4-h">
     <h1>{s.name}</h1>
-    <p class="l4-ask">Do {s.name}’s limits hold property taxes down? <span class="l4-v">{m.verdict && <span class={`verdict ${verdictCls}`}>{m.verdict}</span>}</span></p>
+    <p class="l4-ask">Do {s.name}’s limits hold property taxes down?</p>
+    {m.verdict && <p class="l4-v">The record since FY2002 <span class={`verdict ${verdictCls}`}>{m.verdict}</span></p>}
   </header>
 
   {r && m.xs.length > 0 ? (
@@ -107,7 +108,7 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
       svg.insertBefore(band, svg.querySelector('path.ln'));
     }
     let i = 0;
-    const v = document.querySelector<HTMLElement>('.l4-v')!;
+    const v = document.querySelector<HTMLElement>('.l4-v') || document.createElement('p');
     const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '+') + Math.abs(v) + '%';
     const go = (k: number) => {
       i = Math.max(0, Math.min(steps.length, k));
@@ -178,4 +179,6 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
     .l4-chart { order: -1; }
     .l4-box[data-step="0"] .l4-chart { order: 0; }
   }
+  .l4-v { font: 400 0.9375rem var(--font-agate); color: var(--ink-2); margin-top: 4px; }
+  .l4-v .verdict { margin-left: 6px; }
 </style>

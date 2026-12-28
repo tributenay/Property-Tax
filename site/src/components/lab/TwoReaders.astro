@@ -30,7 +30,8 @@ const lastRef = m.reforms[m.reforms.length - 1];
   <header class="r3-h">
     <h1>{s.name}</h1>
     <p class="r3-ask">Do {s.name}’s limits hold property taxes down?</p>
-    <p class="r3-lead">{m.verdict && <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span>} {lead}</p>
+    <p class="r3-lead">{lead}</p>
+    {m.verdict && <p class="lab-rec">The record since FY2002 <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span></p>}
     <div class="r3-switch" role="radiogroup" aria-label="Read this page as">
       <span class="r3-sl" id="r3-sl">Read as</span>
       <label><input type="radio" name="r3" value="home" checked /> <span>A homeowner</span></label>
@@ -153,4 +154,6 @@ const lastRef = m.reforms[m.reforms.length - 1];
     .r3-switch { display: flex; width: 100%; } .r3-switch label { flex: 1; } .r3-switch span:not(.r3-sl) { text-align: center; padding: 10px 8px; }
     .r3-t td:last-child { font-size: 0.8125rem; overflow-wrap: anywhere; }
   }
+  .lab-rec { font: 400 0.9375rem var(--font-agate); color: var(--ink-2); margin: -8px 0 20px; }
+  .lab-rec .verdict { margin-left: 6px; }
 </style>

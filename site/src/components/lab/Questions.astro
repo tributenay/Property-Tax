@@ -33,7 +33,8 @@ const qs = [
   <header class="q2-h">
     <h1>{s.name}</h1>
     <p class="q2-ask">Do {s.name}’s limits hold property taxes down?</p>
-    <p class="q2-lead">{m.verdict && <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span>} {lead}</p>
+    <p class="q2-lead">{lead}</p>
+    {m.verdict && <p class="lab-rec">The record since FY2002 <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span></p>}
   </header>
 
   <div class="q2-box">
@@ -199,4 +200,6 @@ const qs = [
     .q2-qs button[aria-selected=true] { border-bottom-color: var(--accent); background: none; }
     .q2-lims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  .lab-rec { font: 400 0.9375rem var(--font-agate); color: var(--ink-2); margin: -8px 0 20px; }
+  .lab-rec .verdict { margin-left: 6px; }
 </style>
