@@ -1,0 +1,10 @@
+---
+import Layout from '../../v/a/Layout.astro';
+import ChartTip from '../../components/ChartTip.astro';
+import Questions from '../../components/lab/Questions.astro';
+import { BY } from '../../lib/model';
+---
+<Layout title="Florida, layout 2: questions | ATR Property Tax Guide" current="research">
+  <Questions s={BY.FL} n="2" />
+  <ChartTip />
+</Layout>
