@@ -44,7 +44,8 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
           <li data-s="3"><h2>The U.S. {chg(usReal)}.</h2><p>{s.name} grew {pace} the country after inflation.</p></li>
           <li data-s="4"><h2>Since FY2019: {signed(r.real_pc_2019_2024)} in {s.name}.</h2><p>The country changed {signed(us.real_pc_2019_2024)} over the same years.</p></li>
           <li data-s="5">
-            <h2>Why: {leak}</h2>
+            <h2>Why it leaks</h2>
+            <p>{leak}</p>
             {meas && <p class="l4-meas"><b>Measured:</b> {meas}</p>}
             <ul class="l4-lims">{LIMITS.map((k) => <li class={statusTone(k, s.f[k].s)}><b aria-hidden="true">{LETTER[k]}</b> {FIELDS[k].short}: {statusWord(k, s.f[k].s).toLowerCase()}</li>)}</ul>
             <p><a href="#l4-rules">Read each rule</a></p>
