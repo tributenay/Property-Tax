@@ -1,0 +1,10 @@
+---
+import Layout from '../../v/a/Layout.astro';
+import ChartTip from '../../components/ChartTip.astro';
+import TwoReaders from '../../components/lab/TwoReaders.astro';
+import { BY } from '../../lib/model';
+---
+<Layout title="Florida, layout 3: two readers | ATR Property Tax Guide" current="research">
+  <TwoReaders s={BY.FL} n="3" />
+  <ChartTip />
+</Layout>

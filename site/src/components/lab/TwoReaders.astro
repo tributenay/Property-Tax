@@ -1,0 +1,148 @@
+---
+// Layout 3: two readers, one page. A homeowner and a lawmaker see the same research, ordered and worded for what each came to ask.
+import RuleRow from '../RuleRow.astro';
+import LineChart from '../LineChart.astro';
+import Chapters from '../Chapters.astro';
+import { stateModel, LIMITS, PROTECTIONS, RELIEF } from '../../lib/model';
+import { FIELDS, statusWord, statusTone, ASOF, usd, signed, ordinal, DATA } from '../../lib/guide';
+import { first, lead as leadOf, leakHead } from '../../lib/lab';
+interface Props { s: any; n: string }
+const { s, n } = Astro.props;
+const m = stateModel(s);
+const lead = leadOf(s, m.loop), leak = leakHead(s, m);
+const usR = DATA.usRec, cpi = DATA.cpi;
+const bill = m.rec?.bill;
+const usBill = Object.fromEntries(usR.bill.y.map((y: number, i: number) => [y, usR.bill.v[i]]));
+const billSeries = bill ? [
+  { name: `${s.name} median bill`, short: s.ab, ys: bill.v, tone: 'state' as const },
+  { name: `${s.name}'s 2010 bill grown with inflation`, short: 'Inflation', ys: bill.y.map((y: number) => +(bill.v[0] * cpi[y] / cpi[bill.y[0]]).toFixed(0)), tone: 'cpi' as const },
+  { name: 'U.S. median bill', short: 'U.S.', ys: bill.y.map((y: number) => usBill[y] ?? null), tone: 'us' as const },
+] : [];
+// What a homeowner can lean on: the rules that touch one home's bill, in force or partial.
+const mine = ['assessment', 'homestead', 'credits', 'tnt'].filter((k) => s.f[k].s !== 'No');
+const levers = [...LIMITS, 'supermajority', 'rollback'];
+const lastRef = m.reforms[m.reforms.length - 1];
+---
+<div class="wrap r3">
+  <p class="dateline">Layout lab, {n} of 5. Research current as of {ASOF}.</p>
+  <header class="r3-h">
+    <h1>{s.name}</h1>
+    <p class="r3-lead">{lead}</p>
+    <div class="r3-switch" role="radiogroup" aria-label="Read this page as">
+      <span class="r3-sl" id="r3-sl">Read as</span>
+      <label><input type="radio" name="r3" value="home" checked /> <span>A homeowner</span></label>
+      <label><input type="radio" name="r3" value="law" /> <span>A lawmaker</span></label>
+    </div>
+  </header>
+
+  <section class="r3-v" data-v="home" aria-label="For homeowners">
+    <div class="r3-top">
+      <div class="r3-big">
+        {m.rec?.mtax2024 && <>
+          <p class="r3-n">{usd(m.rec.mtax2024)}</p>
+          <p class="r3-nl">Median property tax a homeowner paid in 2024. {m.rec.bill_real_2010_2024 != null && <>{signed(m.rec.bill_real_2010_2024)} after inflation since 2010; U.S. {signed(usR.bill_real_2010_2024)}.</>}</p>
+        </>}
+      </div>
+      <div class="r3-col">
+        <h2>What protects your bill</h2>
+        <ul class="r3-list">{mine.map((k) => <li><b>{FIELDS[k].short}</b> <span class={`tag ${statusTone(k, s.f[k].s)}`}>{statusWord(k, s.f[k].s)}</span><p>{first(s.f[k].syn || s.f[k].sum || '')}</p></li>)}</ul>
+        {mine.length === 0 && <p>None of the protections that apply to one home's bill are in force.</p>}
+      </div>
+      <div class="r3-col">
+        <h2>What can still raise it</h2>
+        <p class="r3-leak">{leak}</p>
+      </div>
+    </div>
+    {billSeries.length > 0 && (
+      <figure class="chart">
+        <figcaption><b>The median homeowner’s bill</b>Median real estate taxes paid by owner-occupants, American Community Survey, in dollars of each year. No 2020 survey was published. The dotted line grows the 2010 bill with inflation.</figcaption>
+        <LineChart id={`bill-${s.ab}-r3`} xs={bill.y} series={billSeries} fmt="usd" zero label={`Median homeowner property tax bill in ${s.name} and the United States, 2010 to 2024`} />
+      </figure>
+    )}
+    <h2 class="part-h">Relief for homeowners</h2>
+    {RELIEF.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+  </section>
+
+  <section class="r3-v" data-v="law" aria-label="For lawmakers">
+    <div class="r3-top">
+      <div class="r3-big">
+        {m.rec && <>
+          <p class="r3-n">{signed(m.rec.real_pc_2019_2024)}</p>
+          <p class="r3-nl">Change in property tax per person after inflation, FY2019–24. U.S. {signed(m.us.real_pc_2019_2024)}. {usd(m.rec.pc2024)} per person in FY2024, {ordinal(m.rec.pcRank)} highest of 50.</p>
+        </>}
+      </div>
+      <div class="r3-col r3-wide">
+        <h2>The levers in law</h2>
+        <table class="r3-t">
+          <thead><tr><th scope="col">Lever</th><th scope="col">Status</th><th scope="col">Authority</th></tr></thead>
+          <tbody>{levers.map((k) => <tr><th scope="row">{FIELDS[k].short}</th><td><span class={`tag ${statusTone(k, s.f[k].s)}`}>{statusWord(k, s.f[k].s)}</span></td><td>{s.f[k].a || '—'}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="r3-two">
+      <div><h2>What localities do with it</h2><p class="r3-leak">{leak}</p></div>
+      {lastRef && <div><h2>Latest action{lastRef.h ? `, ${lastRef.h}` : ''}</h2><p>{lastRef.t}</p></div>}
+    </div>
+    <figure class="chart">
+      <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation.</figcaption>
+      <LineChart id={`pc-${s.ab}-r3`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY2024`} />
+    </figure>
+    <h2 class="part-h">The four limits, in full</h2>
+    {LIMITS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+    <h2 class="part-h">Protections when taxes go up</h2>
+    {PROTECTIONS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+  </section>
+
+  <section aria-labelledby="r3-more">
+    <h2 class="part-h" id="r3-more">The full file</h2>
+    <p class="part-d">Every topic in the research, for either reader.</p>
+    <details class="chapter"><summary><span class="ch-t">Summary</span><span class="ch-s">The state file in one paragraph</span></summary><div class="ch-body"><p>{s.notes}</p></div></details>
+    <details class="chapter"><summary><span class="ch-t">Has it worked?</span><span class="ch-s">{m.verdict || 'The record'}</span></summary><div class="ch-body">{s.workedSyn && <p>{s.workedSyn}</p>}{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</div></details>
+    <Chapters m={m} />
+  </section>
+</div>
+<script>
+  const box = document.querySelector<HTMLElement>('.r3')!;
+  const views = [...box.querySelectorAll<HTMLElement>('.r3-v')];
+  const radios = [...box.querySelectorAll<HTMLInputElement>('input[name=r3]')];
+  const set = (v: string) => {
+    views.forEach((el) => { el.hidden = el.dataset.v !== v; });
+    radios.forEach((r) => { r.checked = r.value === v; });
+    const u = new URL(location.href); if (v === 'home') u.searchParams.delete('view'); else u.searchParams.set('view', v); history.replaceState(null, '', u);
+  };
+  radios.forEach((r) => r.addEventListener('change', () => set(r.value)));
+  set(new URLSearchParams(location.search).get('view') === 'law' ? 'law' : 'home');
+</script>
+<style>
+  .r3-h h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
+  .r3-lead { font-size: 1.25rem; max-width: 36em; margin: 12px 0 20px; }
+  .r3-switch { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--rule-2); padding: 4px; margin-bottom: 24px; background: var(--sheet); }
+  .r3-sl { font: 400 0.875rem var(--font-agate); color: var(--muted); padding: 0 8px; }
+  .r3-switch label { position: relative; cursor: pointer; }
+  .r3-switch input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .r3-switch span:not(.r3-sl) { display: block; padding: 8px 16px; font: 600 0.9375rem var(--font-agate); color: var(--ink-2); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+  .r3-switch input:checked + span { background: var(--ink); color: var(--paper); }
+  .r3-switch input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .r3-switch label:hover input:not(:checked) + span { color: var(--ink); background: var(--paper-2); }
+  .r3-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: 40px; border-top: 3px solid var(--ink); padding-top: 24px; margin-bottom: 32px; }
+  .r3-top:has(.r3-wide) { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); }
+  .r3-n { font: 700 clamp(3rem, 6vw, 4.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; margin: 0; }
+  .r3 .tag { white-space: nowrap; }
+  .r3-nl { font: 400 0.9375rem var(--font-agate); color: var(--ink-2); margin: 12px 0 0; max-width: 18em; }
+  .r3-col h2, .r3-two h2 { font-size: 1.2rem; margin-bottom: 8px; }
+  .r3-list { list-style: none; padding: 0; margin: 0; }
+  .r3-list li { border-top: 1px solid var(--rule); padding: 8px 0; }
+  .r3-list b { font: 700 1rem var(--font-display); margin-right: 6px; }
+  .r3-list p { font-size: 0.9375rem; margin-top: 2px; }
+  .r3-leak { font-size: 1.125rem; }
+  .r3-t { width: 100%; border-collapse: collapse; font: 400 0.875rem var(--font-agate); }
+  .r3-t th, .r3-t td { text-align: left; padding: 8px 12px 8px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+  .r3-t thead th { color: var(--muted); font-weight: 400; border-top: 0; }
+  .r3-t tbody th { font: 700 0.9375rem var(--font-display); white-space: nowrap; }
+  .r3-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-bottom: 24px; }
+  @media (max-width: 860px) {
+    .r3-top, .r3-top:has(.r3-wide), .r3-two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .r3-switch { display: flex; width: 100%; } .r3-switch label { flex: 1; } .r3-switch span:not(.r3-sl) { text-align: center; padding: 10px 8px; }
+    .r3-t td:last-child { font-size: 0.8125rem; overflow-wrap: anywhere; }
+  }
+</style>
