@@ -36,7 +36,7 @@ const cvs = ROWS.filter((r: any) => r.cv).map((r: any) => r.ab);
           <label><input type="radio" name="h3o" value="b" /><span>Largest bill</span></label>
         </div>
         <p class="h3-key"><span class="k-st"></span>The state <span class="k-us"></span>United States</p>
-        <p class="h3-src">Median real estate taxes paid by owner-occupied homes, Census Bureau American Community Survey one-year estimates, 2010 to 2024 (no 2020 release), adjusted with the BLS consumer price index. Each line is the change since 2010; the gray rule is no change, and every chart shares one scale, from {yMin}% to +{yMax}%.</p>
+        <p class="h3-src">Median real estate taxes paid by owner-occupied homes, Census Bureau American Community Survey one-year estimates, 2010 to 2024 (no 2020 release), adjusted with the BLS consumer price index. Each line is the change since 2010; the gray rule is no change, and every chart shares one scale, from {yMin < 0 ? `−${Math.abs(yMin)}` : yMin}% to +{yMax}%.</p>
       </aside>
       <section aria-labelledby="h3-h">
         <h2 id="h3-h" class="sr-only">The median homeowner's bill in each state, 2010 to 2024</h2>
