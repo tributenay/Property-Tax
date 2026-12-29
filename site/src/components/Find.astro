@@ -9,14 +9,20 @@ const { prefix, id, label = 'Find your state', button = 'Show my state', cls = '
   <input id={id} type="search" placeholder={label} autocomplete="off" list={`${id}-list`} />
   <datalist id={`${id}-list`}>{STATE_INDEX.map(([, n]) => <option value={n} />)}</datalist>
   {button && <button type="submit">{button}</button>}
+  <p class="find-msg" role="status" aria-live="polite"></p>
 </form>
 <script is:inline define:vars={{ idx: STATE_INDEX }}>
   document.querySelectorAll('form[data-find]').forEach(function (f) {
     if (f.dataset.bound) return; f.dataset.bound = '1';
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var q = f.querySelector('input').value.trim().toLowerCase(); if (!q) return;
-      var hit = idx.find(function (x) { return x[0].toLowerCase() === q || x[1].toLowerCase() === q; }) || idx.find(function (x) { return x[1].toLowerCase().indexOf(q) === 0; });
-      if (hit) location.href = f.dataset.find + '/state/' + hit[0].toLowerCase() + '/';
+      var hit = idx.find(function (x) { return x[0].toLowerCase() === q || x[1].toLowerCase() === q; });
+      var some = hit ? [] : idx.filter(function (x) { return x[1].toLowerCase().indexOf(q) === 0; });
+      if (some.length === 1) hit = some[0];
+      var msg = f.querySelector('.find-msg');
+      if (some.length > 1) { var n = some.map(function (x) { return x[1]; }); if (msg) msg.textContent = 'More than one state starts with \u201c' + f.querySelector('input').value.trim() + '\u201d: ' + n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] + '. Type more of the name.'; }
+      else if (hit) { if (msg) msg.textContent = ''; location.href = f.dataset.find + '/state/' + hit[0].toLowerCase() + '/'; }
+      else if (msg) msg.textContent = 'No state matches \u201c' + f.querySelector('input').value.trim() + '\u201d. Try a state name or its two-letter code.';
     });
   });
 </script>

@@ -83,12 +83,15 @@ export function mapProps(prefix: string) {
     ab: s.ab, name: s.name, href: `${prefix}/state/${slug(s.ab)}/`, yes: s.yes, part: s.part, tier: tierOf(s),
     f: Object.fromEntries(['spending', 'levy', 'assessment', 'rate', 'tnt', 'subsidies'].map((k) => [k, { s: s.f[k].s }])),
     syn: Object.fromEntries(LIMITS.map((k) => [k, s.f[k].syn || s.f[k].sum])),
-    verdict: verdictOf(s), workedSyn: s.workedSyn, pc: s.rec?.pc2024, grow: s.rec?.real_pc_2002_2024, pcRank: s.rec?.pcRank,
+    verdict: verdictOf(s), workedSyn: s.workedSyn, pc: s.rec?.pc2024, grow: s.rec?.real_pc_2002_2024, pcRank: s.rec?.pcRank, yr: s.rec?.ser?.y?.at(-1),
   }));
   const counts = Object.fromEntries(LIMITS.map((k) => [k, { yes: NATIONAL.yes(k), part: NATIONAL.part(k) }]));
   return { states, grid: GRID, counts, tiers: TIERS };
 }
 export const HERO_H1 = 'Is anything stopping your property taxes from rising?';
-export const HERO_DEK = 'States can hold property taxes down four ways: cap local spending, cap the total levy, cap assessed values or cap tax rates. Arizona is the only state with all four in force. 13 states have none fully in force, and nearly every limit has a way around it.';
+const ALL4 = STATES.filter((s: any) => LIMITS.every((k) => s.f[k].s === 'Yes'));
+const NONE = STATES.filter((s: any) => LIMITS.every((k) => s.f[k].s !== 'Yes')).length;
+const allFour = ALL4.length === 1 ? `${ALL4[0].name} is the only state with all four in force.` : `${ALL4.length} states have all four in force.`;
+export const HERO_DEK = `States can hold property taxes down four ways: cap local spending, cap the total levy, cap assessed values or cap tax rates. ${allFour} ${NONE} states have none fully in force, and nearly every limit has a way around it.`;
 export const MAP_H = 'Interactive 50-State Map';
 export const MAP_CAP = 'Select one of the 4 limits to color the map according to that limitation.';

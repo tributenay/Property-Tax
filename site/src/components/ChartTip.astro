@@ -17,10 +17,12 @@
       tip.innerHTML = `<b>FY${c.xs[j]}</b>` + c.series.map((s: any) => s.ys[j] == null ? '' : `<div class="tr"><span><i class="${s.tone}"></i>${s.name}</span><b>${fmtv(c.fmt, s.ys[j])}</b></div>`).join('');
       tip.hidden = false;
       const sx = m.a * x + m.e, w = tip.offsetWidth, vw = document.documentElement.clientWidth;
-      tip.style.left = (sx + 16 + w > vw - 8 ? sx - w - 16 : sx + 16) + 'px';
+      tip.style.left = Math.max(8, Math.min(vw - w - 8, sx + 16 + w > vw - 8 ? sx - w - 16 : sx + 16)) + 'px';
       tip.style.top = (e.clientY + scrollY - tip.offsetHeight / 2) + 'px';
     };
     hov.addEventListener('pointermove', move as any); hov.addEventListener('pointerdown', move as any);
-    hov.addEventListener('pointerleave', () => { svg.classList.remove('on'); tip.hidden = true; });
+    hov.addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'touch') return; svg.classList.remove('on'); tip.hidden = true; });
   });
+  // On touch the reading stays until the next tap outside a chart
+  document.addEventListener('pointerdown', (e) => { if (!(e.target as Element).closest?.('svg[data-chart]')) { tip.hidden = true; document.querySelectorAll('svg[data-chart].on').forEach((s) => s.classList.remove('on')); } });
 </script>

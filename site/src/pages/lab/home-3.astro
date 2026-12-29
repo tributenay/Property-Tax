@@ -43,7 +43,7 @@ const cvs = ROWS.filter((r: any) => r.cv).map((r: any) => r.ab);
         <ol class="h3-wall" data-ord={JSON.stringify(ORD)}>
           {tiles.map((t: any) => (
             <li data-ab={t.ab} style={`order:${ORD.a[t.ab]}`}>
-              <a href={`${P}${t.href}`} aria-label={`${t.name}: median bill ${usd(t.bill)} in 2024, ${signed(t.g)} after inflation since 2010`}>
+              <a href={`${P}${t.href}`}>
                 <span class="h3-n">{t.name}</span>
                 <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
                   <line class="base" x1={pad} x2={W - pad} y1={Y(0)} y2={Y(0)} />
@@ -51,7 +51,7 @@ const cvs = ROWS.filter((r: any) => r.cv).map((r: any) => r.ab);
                   <path class="st" d={t.d} />
                   <circle cx={t.end[0]} cy={t.end[1]} r="2.5" />
                 </svg>
-                <span class="h3-v num"><b>{usd(t.bill)}</b> {signed(t.g)}</span>
+                <span class="h3-v num"><span class="sr-only">median bill in 2024, </span><b>{usd(t.bill)}</b> {signed(t.g)}<span class="sr-only"> after inflation since 2010</span></span>
               </a>
             </li>
           ))}

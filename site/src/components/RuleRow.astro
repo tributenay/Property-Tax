@@ -19,5 +19,6 @@ const empty = !syn && full.length === 0;
   <div class="rule-body">
     <p class="rule-what">{field.help}</p>
     {full.map((p) => <p>{p}</p>)}
+    {empty && <p>The research file has no further detail on this limit for this state.</p>}
   </div>
 </details>

@@ -1,6 +1,5 @@
 ---
 // The full research file for one state, one closed topic at a time. Same content in every direction.
-import { slug } from '../lib/model';
 interface Props { m: any; cls?: string }
 const { m, cls = 'chapter' } = Astro.props;
 const s = m.s;
@@ -14,7 +13,7 @@ const s = m.s;
 {m.reforms.length > 0 && (
   <details class={cls}>
     <summary><span class="ch-t">Recent reforms and the 2026 ballot</span><span class="ch-s">{m.years.length > 1 ? `${m.years[0]} to ${m.years[m.years.length - 1]}` : m.years[0] || `${m.reforms.length} entries`}</span></summary>
-    <div class="ch-body">{m.reforms.map((p: any) => <div class="reform">{p.h && <h4 class="num">{p.h}</h4>}<p>{p.t}</p></div>)}</div>
+    <div class="ch-body">{m.reforms.map((p: any) => <div class="reform">{p.h && <h3 class="num">{p.h}</h3>}<p>{p.t}</p></div>)}</div>
   </details>
 )}
 {s.juris && (
@@ -28,13 +27,13 @@ const s = m.s;
 )}
 {m.tt.length > 0 && (
   <details class={cls}>
-    <summary><span class="ch-t">What taxpayer groups say</span><span class="ch-s">{m.tt.length} statements from {new Set(m.tt.map((t: any) => t.o)).size} groups</span></summary>
-    <div class="ch-body"><ul class="tt">{m.tt.map((t: any) => <li><h4>{t.o}</h4><p>{t.u ? <a href={t.u}>{t.ti}</a> : t.ti}{t.d && <span>{t.d}</span>}</p>{t.post && <p class="tt-p">{t.post}</p>}</li>)}</ul></div>
+    <summary><span class="ch-t">What taxpayer groups say</span><span class="ch-s">{(() => { const g = new Set(m.tt.map((t: any) => t.o)).size; return `${m.tt.length} ${m.tt.length === 1 ? 'statement' : 'statements'} from ${g} ${g === 1 ? 'group' : 'groups'}`; })()}</span></summary>
+    <div class="ch-body"><ul class="tt">{m.tt.map((t: any) => <li><h3>{t.o}</h3><p>{t.ti && t.pre && <span class="tt-by">{t.pre}: </span>}{t.u ? <a href={t.u}>{t.ti || t.pre}</a> : (t.ti || t.pre)}{t.d && <span>{t.d}</span>}</p>{t.post && <p class="tt-p">{t.post}</p>}</li>)}</ul></div>
   </details>
 )}
 {(s.res || []).length > 0 && (
   <details class={cls}>
-    <summary><span class="ch-t">Sources</span><span class="ch-s"><span class="num">{s.res.length}</span> documents, from bill texts to news</span></summary>
-    <div class="ch-body">{Object.entries(m.resByType).map(([ty, rs]: any) => <div class="src-g"><h4>{ty}</h4><ul>{rs.map((r: any) => <li><a href={r.u}>{r.t}</a><span>{r.h}</span></li>)}</ul></div>)}</div>
+    <summary><span class="ch-t">Sources</span><span class="ch-s"><span class="num">{s.res.length}</span> {s.res.length === 1 ? 'document' : 'documents'}, from bill texts to news</span></summary>
+    <div class="ch-body">{Object.entries(m.resByType).map(([ty, rs]: any) => <div class="src-g"><h3>{ty}</h3><ul>{rs.map((r: any) => <li><a href={r.u}>{r.t}</a><span>{r.h}</span></li>)}</ul></div>)}</div>
   </details>
 )}

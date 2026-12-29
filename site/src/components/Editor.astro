@@ -119,7 +119,10 @@ html.pte-pick :is(h1, h2, h3, h4, p, li, dt, dd, td, th, figcaption, blockquote,
     /* Keys typed inside a <summary> would open or close its <details>; remember the state and put it back */
     const det = el.closest('details'); el._pteDet = det ? [det, det.open] : null;
     el.setAttribute('contenteditable', 'true'); el.classList.add('pte-on'); el.focus();
-    if(ev && document.caretRangeFromPoint){ const rg = document.caretRangeFromPoint(ev.clientX, ev.clientY); if(rg && el.contains(rg.startContainer)){ const s = getSelection(); s.removeAllRanges(); s.addRange(rg); } }
+    if(ev){ let rg = null;
+      if(document.caretPositionFromPoint){ const cp = document.caretPositionFromPoint(ev.clientX, ev.clientY); if(cp){ rg = document.createRange(); rg.setStart(cp.offsetNode, cp.offset); } }
+      else if(document.caretRangeFromPoint) rg = document.caretRangeFromPoint(ev.clientX, ev.clientY);
+      if(rg && el.contains(rg.startContainer)){ const s = getSelection(); s.removeAllRanges(); s.addRange(rg); } }
     el.addEventListener('blur', onBlur); el.addEventListener('keydown', onKey); el.addEventListener('paste', onPaste);
   }
   function onKey(e){
@@ -185,7 +188,7 @@ html.pte-pick :is(h1, h2, h3, h4, p, li, dt, dd, td, th, figcaption, blockquote,
     bar = document.createElement('div'); bar.id = 'pte-bar'; bar.className = 'pte-ui'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Text editor');
     bar.innerHTML = `<div class="pte-seg" role="group" aria-label="Click mode"><button type="button" data-pte="pick">Edit text</button><button type="button" data-pte="browse">Browse</button></div>
       <span id="pte-count" aria-live="polite"></span><span class="pte-hint"></span>
-      <button type="button" data-pte="review" class="pte-primary">Review and export</button><button type="button" data-pte="exit" aria-label="Turn off the editor">Exit</button>`;
+      <button type="button" data-pte="review" class="pte-primary">Review and export</button><button type="button" data-pte="exit" aria-label="Exit the editor">Exit</button>`;
     document.body.appendChild(bar);
     bar.addEventListener('click', e => {
       const b = e.target.closest('[data-pte]'); if(!b) return;

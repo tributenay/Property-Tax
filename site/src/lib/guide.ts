@@ -38,7 +38,7 @@ export const GRID: Record<string, [number, number]> = {AK:[0,0],ME:[11,0],WI:[6,
 
 export const ordinal = (n: number) => { const v = n % 100; return n + ((v >= 11 && v <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as any)[n % 10] || 'th'); };
 export const usd = (v: number) => '$' + Math.round(v).toLocaleString('en-US');
-export const signed = (v: number, d = 1) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d) + '%';
+export const signed = (v: number, d = 1) => { const r = +v.toFixed(d); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(d) + '%'; };
 export const statusWord = (k: string, st: Status) => {
   if (k === 'subsidies') return st === 'Yes' ? 'Yes' : st === 'Partial' ? 'Some' : 'None';
   return st === 'Yes' ? 'In force' : st === 'Partial' ? 'Partial' : 'None';

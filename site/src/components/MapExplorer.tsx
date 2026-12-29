@@ -5,7 +5,7 @@ import Stamp from './Stamp';
 export interface MapState {
   ab: string; name: string; href: string; yes: number; part: number; tier: string;
   f: Record<string, { s: string }>; syn: Record<string, string>;
-  verdict?: string; workedSyn: string; pc?: number; grow?: number; pcRank?: number;
+  verdict?: string; workedSyn: string; pc?: number; grow?: number; pcRank?: number; yr?: number;
 }
 interface Props { states: MapState[]; grid: Record<string, [number, number]>; counts: Record<string, { yes: number; part: number }>; tiers: { k: string; name: string; d: string }[] }
 
@@ -21,14 +21,13 @@ const LIMIT_HELP: Record<string, string> = {
 };
 const PC_BINS: [number, string, string][] = [[1000, 'b0', 'Under $1,000'], [1500, 'b1', '$1,000–1,500'], [2000, 'b2', '$1,500–2,000'], [2500, 'b3', '$2,000–2,500'], [3000, 'b4', '$2,500–3,000'], [1e9, 'b5', '$3,000 or more']];
 const GR_BINS: [number, string, string][] = [[0, 'g0', 'Fell'], [10, 'b1', 'Up to 10%'], [20, 'b2', '10–20%'], [30, 'b3', '20–30%'], [50, 'b4', '30–50%'], [1e9, 'b5', '50% or more']];
-const usd = (v: number) => '$' + Math.round(v).toLocaleString('en-US');
-const sgn = (v: number) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+const sgn = (v: number) => { const r = +v.toFixed(1); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1) + '%'; };
 const statusWord = (st: string) => (st === 'Yes' ? 'In force' : st === 'Partial' ? 'Partial' : 'None');
 const tone = (st: string) => (st === 'Yes' ? 'yes' : st === 'Partial' ? 'part' : 'none');
 
 function fillFor(s: MapState, m: Mode): string {
   if (m === 'tier') return s.tier;
-  if (m === 'verdict') return s.verdict === 'Worked' ? 'v-ok' : s.verdict === 'Partly' ? 'v-part' : 'v-bad';
+  if (m === 'verdict') return s.verdict === 'Worked' ? 'v-ok' : s.verdict === 'Partly' ? 'v-part' : s.verdict === 'Failed' ? 'v-bad' : 'na';
   if (m === 'pc') return s.pc == null ? 'na' : PC_BINS.find(([c]) => s.pc! < c)![1];
   if (m === 'grow') return s.grow == null ? 'na' : GR_BINS.find(([c]) => s.grow! < c)![1];
   return 's-' + tone(s.f[m].s);
@@ -68,25 +67,27 @@ export default function MapExplorer({ states, grid, counts, tiers }: Props) {
   const legend = legendFor(mode, tiers);
   const isLimit = ['spending', 'levy', 'assessment', 'rate'].includes(mode);
   const inMode = isLimit ? states.filter((s) => s.f[mode].s === 'Yes').length : 0;
+  const shortYr = states.filter((s) => s.yr && s.yr !== 2024);
+  const yrNote = (mode === 'pc' || mode === 'grow') && shortYr.length ? ' ' + shortYr.map((s) => `${s.name}: FY${s.yr}.`).join(' ') : '';
 
   return (
     <div className={`explorer${cur ? ' has-sel' : ''}`} data-mode={mode}>
       <div className="ex-controls" role="toolbar" aria-label="Colour the map by">
-        <div className="seg" role="radiogroup" aria-label="The four limits">
+        <div className="seg" role="group" aria-label="The four limits">
           {LIMIT_MODES.map(([k, l]) => (
-            <button key={k} type="button" role="radio" aria-checked={mode === k} onClick={() => setMode(k)}>{l}</button>
+            <button key={k} type="button" aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>
           ))}
         </div>
-        <div className="seg" role="radiogroup" aria-label="Results">
+        <div className="seg" role="group" aria-label="Results">
           {RESULT_MODES.map(([k, l]) => (
-            <button key={k} type="button" role="radio" aria-checked={mode === k} onClick={() => setMode(k)}>{l}</button>
+            <button key={k} type="button" aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>
           ))}
         </div>
       </div>
 
       <div className="ex-body">
         <div className="ex-map">
-          <p className="ex-cap" aria-live="polite">{isLimit ? <><b className="num">{inMode}</b> states have a {LIMIT_LONG[mode].toLowerCase()} in force. </> : null}{CAPTION[mode]}</p>
+          <p className="ex-cap" aria-live="polite">{isLimit ? <><b className="num">{inMode}</b> states have a {LIMIT_LONG[mode].toLowerCase()} in force. </> : null}{CAPTION[mode]}{yrNote}</p>
           <div className="tiles" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, auto)` }}>
             {states.map((s) => {
               const [x, y] = grid[s.ab];
@@ -108,7 +109,7 @@ export default function MapExplorer({ states, grid, counts, tiers }: Props) {
           </ul>
         </div>
 
-        <aside className="ex-panel" aria-live="polite">
+        <aside className="ex-panel">
           {!cur && (
             <div className="tally">
               <h3>How many states have each limit</h3>

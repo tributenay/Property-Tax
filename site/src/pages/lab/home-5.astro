@@ -29,7 +29,7 @@ const pct = (v: number) => v.toFixed(2) + '%';
     </div>
     <div class="h5-grid" role="table" aria-label="States by change in effective rate and in the median bill, 2010 to 2024">
       <div role="row" class="h5-row h5-head">
-        <span role="columnheader" class="h5-corner"></span>
+        <span role="columnheader" class="h5-corner"><span class="sr-only">Change in effective rate</span></span>
         {BK.map(([, l]) => <span role="columnheader" class="h5-ch">{l}</span>)}
       </div>
       {RK.map(([rk, rl]) => (

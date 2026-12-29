@@ -38,7 +38,9 @@ button, input, select { font: inherit; color: inherit; }
 .mast .find { justify-self: end; }
 
 /* Find */
-.find { display: flex; gap: 8px; }
+.find { display: flex; flex-wrap: wrap; gap: 8px; }
+.find-msg { flex-basis: 100%; margin: 0; font: 0.875rem var(--font-agate); color: var(--ink-2); }
+.find-msg:empty { display: none; }
 .find input { flex: 1; min-width: 0; padding: 8px 12px; background: var(--sheet); border: 1px solid var(--rule-2); border-radius: 0; }
 .find button { padding: 8px 16px; background: var(--ink); color: var(--paper); border: 0; font: 600 0.9375rem var(--font-agate); cursor: pointer; transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
 .find button:hover { background: var(--accent); }
@@ -92,13 +94,13 @@ button, input, select { font: inherit; color: inherit; }
 .seg { display: flex; flex-wrap: wrap; border: 1px solid var(--rule-2); }
 .seg button { border: 0; border-left: 1px solid var(--rule); background: none; padding: 8px 12px; font: 500 0.875rem var(--font-agate); cursor: pointer; transition: background-color 160ms var(--ease); }
 .seg button:first-child { border-left: 0; }
-.seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .ex-cap { font-size: 0.9375rem; color: var(--muted); margin: 0 0 8px; }
 .ex-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
 .ex-map { min-width: 0; }
 .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 4px; }
 .tile { position: relative; aspect-ratio: 1; border: 0; padding: 4px; text-align: left; cursor: pointer; font: 600 clamp(0.6rem, 1vw, 0.8125rem) var(--font-agate); color: var(--paper); transition: transform 160ms var(--ease); }
-.tile:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) { .tile:hover { transform: translateY(-2px); } }
 .tile[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
 .tile .ab { position: absolute; left: 5px; top: 4px; }
 .tile-stamp { position: absolute; right: 4px; bottom: 4px; width: 36%; }
@@ -158,13 +160,13 @@ button, input, select { font: inherit; color: inherit; }
 .rule .rs { font-size: 1rem; }
 .rule .chev { color: var(--muted); transition: transform 160ms var(--ease); }
 .rule[open] .chev { transform: rotate(180deg); }
-.rule.empty summary { pointer-events: none; } .rule.empty .chev { visibility: hidden; }
 .rule-body { padding: 0 0 16px 44px; columns: 2 11em; column-gap: 28px; column-rule: 1px solid var(--rule); text-align: justify; hyphens: auto; font-size: 0.96875rem; }
 .rule-what { font-style: italic; color: var(--muted); column-span: all; text-align: left; }
 .dropcap::first-letter { float: left; font: 700 4.1em/0.82 var(--font-display); margin: 8px 8px 0 0; color: var(--accent); }
 .worked-syn { font-size: 1.1875rem; line-height: 1.5; }
 .chart { margin: 16px 0; background: var(--sheet); padding: 16px; border-top: 1px solid var(--rule-2); }
 .chart figcaption { font-size: 0.875rem; color: var(--muted); margin-bottom: 8px; } .chart figcaption b { color: var(--ink); font-family: var(--font-display); display: block; font-size: 1.05rem; }
+.chart-note { margin: 8px 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
 .lc { width: 100%; height: auto; font-family: var(--font-agate); }
 .lc .gl { stroke: var(--rule); stroke-width: 1; } .lc .gl.z { stroke: var(--rule-2); }
 .lc .ax { fill: var(--muted); font-size: 11px; }
@@ -185,7 +187,8 @@ button, input, select { font: inherit; color: inherit; }
 .chapter[open] summary::after { content: "Close"; }
 .ch-body { columns: 2 12em; column-gap: 32px; column-rule: 1px solid var(--rule); padding-bottom: 20px; text-align: justify; hyphens: auto; font-size: 0.96875rem; }
 .ch-body > * { break-inside: avoid; }
-.ch-body h4 { font: 700 1rem var(--font-display); margin: 0 0 4px; }
+.ch-body :is(h3, h4) { font: 700 1rem var(--font-display); margin: 0 0 4px; }
+.ch-body li span.tt-by { display: inline; font-size: inherit; color: var(--ink-2); }
 .ch-body ul { list-style: none; padding: 0; margin: 0 0 12px; }
 .ch-body li { margin-bottom: 8px; text-align: left; }
 .ch-body li span { display: block; font-size: 0.8125rem; color: var(--muted); }

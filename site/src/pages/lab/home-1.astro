@@ -69,7 +69,7 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
                 <text class="gh" x={g.cx} y={H - 12} text-anchor="middle">{g.lab} ({g.n})</text>
                 {g.med != null && <line class="med" x1={g.cx - colW / 2 + 16} x2={g.cx + colW / 2 - 16} y1={Y(g.med)} y2={Y(g.med)} />}
                 {g.dots.map((d: any, i: number) => (
-                  <a href={`${P}${d.href}`} class={`dot${i === 0 || i === g.dots.length - 1 ? ' ex' : ''}`} aria-label={`${d.name}: ${signed(d.g02)}`}>
+                  <a href={`${P}${d.href}`} class={`dot${i === 0 || i === g.dots.length - 1 ? ' ex' : ''}`} aria-label={`${d.ab} ${signed(d.g02)}, ${d.name}`}>
                     <circle class="hit" cx={d.x} cy={d.y} r="11" />
                     <circle cx={d.x} cy={d.y} r="5" />
                     <text x={d.x} y={i === 0 && g.dots.length > 1 ? d.y + 22 : d.y - 11} text-anchor="middle">{d.ab} {signed(d.g02)}</text>

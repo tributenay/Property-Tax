@@ -11,6 +11,10 @@ export function getStaticPaths() { return STATES.map((s: any) => ({ params: { ab
 const { s } = Astro.props as { s: any };
 const m = stateModel(s);
 const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base;
+const yEnd = m.xs[m.xs.length - 1] || 2024;
+const other = s.ab === 'AZ' ? 'WY' : 'AZ';
+/* Caveats on the per-person record: a shortened series, a sample estimate, a verdict set by judgment */
+const recNotes = [m.rec?.note, m.rec?.cv && !m.rec?.note ? `The Census FY2024 figure for ${s.name} is a sample estimate with a ${m.rec.cv}% coefficient of variation, so single-year changes are uncertain.` : '', s.vnote].filter(Boolean);
 ---
 <Layout title={`${s.name}: property tax limits | ATR Property Tax Guide`} current="research">
   <div class="wrap">
@@ -24,12 +28,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base;
         <h2>{s.yes} of 4 limits in force{s.part ? `, ${s.part} partial` : ''}</h2>
         <Stamp s={s} size={160} six labels className="seal" />
         <dl>
-          {m.rec && <div><dt>Property tax per person, FY2024</dt><dd>{usd(m.rec.pc2024)}<small>{ordinal(m.rec.pcRank)} highest of 50</small></dd></div>}
-          {m.rec && <div><dt>Change after inflation, FY2002–24</dt><dd>{signed(m.rec.real_pc_2002_2024)}<small>U.S. {signed(m.us.real_pc_2002_2024)}</small></dd></div>}
+          {m.rec && <div><dt>Property tax per person, FY{yEnd}</dt><dd>{usd(m.rec.pc2024)}<small>{ordinal(m.rec.pcRank)} highest of 50</small></dd></div>}
+          {m.rec && <div><dt>Change after inflation, FY2002–{String(yEnd).slice(2)}</dt><dd>{signed(m.rec.real_pc_2002_2024)}<small>U.S. {signed(m.us.real_pc_2002_2024)}</small></dd></div>}
           {s.tf && <div><dt>Effective rate on homes</dt><dd>{s.tf.rate.toFixed(2)}%<small>{ordinal(s.tf.property)} lowest, Tax Foundation 2026</small></dd></div>}
           {m.verdict && <div><dt>Has it worked?</dt><dd><a href="#worked">{m.verdict}</a></dd></div>}
         </dl>
-        <a class="btn" href={`${P}/compare/?s=${s.ab},AZ`}>Compare with another state</a>
+        <a class="btn" href={`${P}/compare/?s=${s.ab},${other}`}>Compare with another state</a>
       </aside>
       <div class="story-b">
         <h2 class="part-h" id="limits">The four limits</h2>
@@ -41,7 +45,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base;
         {m.xs.length > 0 && (
           <figure class="chart">
             <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation.</figcaption>
-            <LineChart id={`pc-${s.ab}`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY2024`} />
+            <LineChart id={`pc-${s.ab}`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY${yEnd}`} />
+            {recNotes.map((n: string) => <p class="chart-note">{n}</p>)}
           </figure>
         )}
         {m.workedRest.length > 0 && <details class="more"><summary>Why it leaks</summary>{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</details>}
