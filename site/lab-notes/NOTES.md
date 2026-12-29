@@ -66,3 +66,7 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 ## H-4 Who sends the bill
 - Almanac structure: a short explanation (a bill is several taxes; 90,835 local governments in the 2022 Census; a limit works only if it reaches each levying one) above a sortable table of all 50 (all local governments, counties, cities and towns, school districts, special districts, median bill 2024). Sort buttons in headers set aria-sort and announce the order.
 - Words desk 177, phone 105 (lede plus table head).
+- H-4 revisions: "in the 50 states"; school clause from the four states' schools rule text; counts-track-size note (no population field in the data); bill column dropped (no stated link to counts); visible heading hidden like the others; sticky first column on phone.
+## H-5 Then and now
+- A bill is rate times value. 3 x 2 grid of state names (effective rate fell 5%+ / held / rose 5%+, by median bill up or down after inflation, 2010-2024), each with rate 2010 to 2024 and bill change. Key cell: rate fell, bill rose (15 states). Effective rate = Tax Foundation series (tf.ser; its 2024 value is the rate the live state page shows). No control: the grid is the lead.
+- Words desk 224 (lede + first cell), phone 106.

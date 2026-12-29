@@ -3,7 +3,7 @@
 import Layout from '../../v/a/Layout.astro';
 import TorchFig from '../../components/labhome/TorchFig.astro';
 import MapTail from '../../components/labhome/MapTail.astro';
-import { STATES, usd } from '../../lib/labhome';
+import { STATES } from '../../lib/labhome';
 const P = import.meta.env.BASE_URL.replace(/\/$/, '');
 const n = (v: number | null | undefined) => v ?? 0;
 const rows = STATES.map((s: any) => ({ ab: s.ab, name: s.name, href: `/state/${s.ab.toLowerCase()}/`, total: n(s.gov.total), county: n(s.gov.county), city: n(s.gov.muni) + n(s.gov.town), school: n(s.gov.school), special: n(s.gov.special), bill: s.rec.mtax2024 }));
@@ -11,7 +11,7 @@ const sum = (k: string) => rows.reduce((a: number, r: any) => a + r[k], 0);
 const T = { total: sum('total'), school: sum('school'), special: sum('special') };
 const top = [...rows].sort((a: any, b: any) => b.total - a.total);
 const noSchool = rows.filter((r: any) => !r.school).map((r: any) => r.name);
-const cols = [['name', 'State'], ['total', 'All local governments'], ['county', 'Counties'], ['city', 'Cities and towns'], ['school', 'School districts'], ['special', 'Special districts'], ['bill', 'Median bill, 2024']] as const;
+const cols = [['name', 'State'], ['total', 'All local governments'], ['county', 'Counties'], ['city', 'Cities and towns'], ['school', 'School districts'], ['special', 'Special districts']] as const;
 const f = (v: number) => (v ? v.toLocaleString('en-US') : '–');
 ---
 <Layout title="Home layout 4: who sends the bill | ATR Property Tax Guide" current="home">
@@ -20,27 +20,27 @@ const f = (v: number) => (v ? v.toLocaleString('en-US') : '–');
     <p class="dateline h4-date">Home layout lab, 4 of 5.</p>
     <div class="h4-top">
       <div>
-        <h2 class="h4-h">Who sends the bill</h2>
-        <p class="h4-lede">A property tax bill is several taxes on one page, each set by a different government. The 2022 Census counted {T.total.toLocaleString('en-US')} local governments, from counties and cities to {T.school.toLocaleString('en-US')} school districts and {T.special.toLocaleString('en-US')} special districts. A limit holds a bill down only if it reaches each one that levies.</p>
-        <p class="h4-how">Select a column heading to sort. {top[0].name} has the most governments, {top[0].total.toLocaleString('en-US')}. {noSchool.slice(0, -1).join(', ')} and {noSchool[noSchool.length - 1]} have no independent school districts; schools there are run by the state, counties or cities.</p>
+        <h2 class="sr-only">Who sends the bill</h2>
+        <p class="h4-lede">A property tax bill is several taxes on one page, each set by a different government. The 2022 Census counted {T.total.toLocaleString('en-US')} local governments in the 50 states, from counties and cities to {T.school.toLocaleString('en-US')} school districts and {T.special.toLocaleString('en-US')} special districts. A limit holds a bill down only if it reaches each one that levies.</p>
+        <p class="h4-how">Select a column heading to sort. Counts track a state's size and history more than its tax burden. {top[0].name} has the most governments, {top[0].total.toLocaleString('en-US')}. {noSchool.slice(0, -1).join(', ')} and {noSchool[noSchool.length - 1]} have no independent school districts; schools there are funded by the state, boroughs, counties or cities.</p>
       </div>
       <TorchFig h={260} />
     </div>
     <div class="h4-wrap" role="region" aria-label="Local governments by state" tabindex="0">
       <table class="h4-t">
-        <caption class="sr-only">Local governments by state, 2022 Census of Governments, and the median homeowner's property tax bill in 2024</caption>
+        <caption class="sr-only">Local governments by state, 2022 Census of Governments</caption>
         <thead><tr>{cols.map(([k, l]) => <th scope="col" aria-sort={k === 'name' ? 'ascending' : 'none'} class={k === 'name' ? '' : 'r'}><button type="button" data-k={k}>{l}</button></th>)}</tr></thead>
         <tbody>
           {rows.map((r: any) => (
-            <tr data-name={r.name} data-total={r.total} data-county={r.county} data-city={r.city} data-school={r.school} data-special={r.special} data-bill={r.bill}>
+            <tr data-name={r.name} data-total={r.total} data-county={r.county} data-city={r.city} data-school={r.school} data-special={r.special}>
               <th scope="row"><a href={`${P}${r.href}`}>{r.name}</a></th>
-              <td class="r num">{f(r.total)}</td><td class="r num">{f(r.county)}</td><td class="r num">{f(r.city)}</td><td class="r num">{f(r.school)}</td><td class="r num">{f(r.special)}</td><td class="r num">{usd(r.bill)}</td>
+              <td class="r num">{f(r.total)}</td><td class="r num">{f(r.county)}</td><td class="r num">{f(r.city)}</td><td class="r num">{f(r.school)}</td><td class="r num">{f(r.special)}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    <p class="h4-src">Local governments: Census Bureau, 2022 Census of Governments (counts of all local governments, taxing or not; a dash means none of that type). Median bill: Census Bureau American Community Survey one-year estimate, 2024, real estate taxes paid by owner-occupied homes. Connecticut and Rhode Island have no county governments.</p>
+    <p class="h4-src">Local governments: Census Bureau, 2022 Census of Governments (counts of all local governments, taxing or not; a dash means none of that type). Connecticut and Rhode Island have no county governments.</p>
     <p class="sr-only" aria-live="polite" id="h4-live"></p>
     <MapTail />
   </div>
@@ -67,6 +67,8 @@ const f = (v: number) => (v ? v.toLocaleString('en-US') : '–');
   .h4-wrap { margin-top: 20px; overflow-x: auto; border-top: 2px solid var(--ink); }
   .h4-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .h4-t { width: 100%; border-collapse: collapse; font: 400 0.9375rem var(--font-agate); font-variant-numeric: tabular-nums; }
+  .h4-t tbody th { position: sticky; left: 0; background: var(--paper); }
+  .h4-t thead th:first-child { left: 0; z-index: 2; }
   .h4-t thead th { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--ink); padding: 0; text-align: left; vertical-align: bottom; }
   .h4-t thead th.r { text-align: right; }
   .h4-t thead button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 10px 8px; font: 600 0.8125rem/1.3 var(--font-agate); color: var(--ink); cursor: pointer; text-align: inherit; }
