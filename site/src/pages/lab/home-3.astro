@@ -14,13 +14,13 @@ const usR = realB(US.bill);
 const yMax = Math.ceil(Math.max(...all.flatMap((a: any) => a.r), ...usR) / 10) * 10, yMin = Math.floor(Math.min(...all.flatMap((a: any) => a.r), ...usR) / 10) * 10;
 const X = (y: number) => pad + ((y - 2010) / 14) * (W - 2 * pad);
 const Y = (v: number) => H - pad - ((v - yMin) / (yMax - yMin)) * (H - 2 * pad);
-const path = (ys: number[], r: number[]) => 'M' + ys.map((y, i) => `${X(y).toFixed(1)} ${Y(r[i]).toFixed(1)}`).join(' L');
+// A missing year (2020) breaks the line instead of being bridged
+const path = (ys: number[], r: number[]) => ys.map((y, i) => `${i === 0 || y - ys[i - 1] > 1 ? 'M' : 'L'}${X(y).toFixed(1)} ${Y(r[i]).toFixed(1)}`).join(' ');
 const tiles = all.map(({ s, r }: any) => ({ ab: s.ab, name: s.name, href: `/state/${s.ab.toLowerCase()}/`, d: path(s.rec.bill.y, r), end: [X(2024), Y(r[r.length - 1])], bill: s.rec.mtax2024, g: s.rec.bill_real_2010_2024 }));
 const usD = path(US.bill.y, usR);
 const up = tiles.filter((t: any) => t.g > 0).length;
 const order = (k: string) => { const a = [...tiles].sort(k === 'g' ? (x: any, y: any) => y.g - x.g : k === 'b' ? (x: any, y: any) => y.bill - x.bill : (x: any, y: any) => x.name.localeCompare(y.name)); return Object.fromEntries(a.map((t: any, i: number) => [t.ab, i])); };
 const ORD = { a: order('a'), g: order('g'), b: order('b') };
-const cvs = ROWS.filter((r: any) => r.cv).map((r: any) => r.ab);
 ---
 <Layout title="Home layout 3: fifty bills | ATR Property Tax Guide" current="home">
   <h1 class="sr-only">ATR Property Tax Guide</h1>
@@ -35,8 +35,9 @@ const cvs = ROWS.filter((r: any) => r.cv).map((r: any) => r.ab);
           <label><input type="radio" name="h3o" value="g" /><span>Fastest rise</span></label>
           <label><input type="radio" name="h3o" value="b" /><span>Largest bill</span></label>
         </div>
+        <p class="sr-only" aria-live="polite" id="h3-said"></p>
         <p class="h3-key"><span class="k-st"></span>The state <span class="k-us"></span>United States</p>
-        <p class="h3-src">Median real estate taxes paid by owner-occupied homes, Census Bureau American Community Survey one-year estimates, 2010 to 2024 (no 2020 release), adjusted with the BLS consumer price index. Each line is the change since 2010; the gray rule is no change, and every chart shares one scale, from {yMin < 0 ? `−${Math.abs(yMin)}` : yMin}% to +{yMax}%.</p>
+        <p class="h3-src">Median real estate taxes paid by owner-occupied homes, Census Bureau American Community Survey one-year estimates, 2010 to 2024 (no 2020 release), adjusted with the BLS consumer price index. Each line is the change since 2010; the gray rule is no change, and every chart shares one scale, from {yMin < 0 ? `−${Math.abs(yMin)}` : yMin}% to +{yMax}%. The figures are survey estimates, so small states' lines carry more sampling error.</p>
       </aside>
       <section aria-labelledby="h3-h">
         <h2 id="h3-h" class="sr-only">The median homeowner's bill in each state, 2010 to 2024</h2>
@@ -68,6 +69,7 @@ const cvs = ROWS.filter((r: any) => r.cv).map((r: any) => r.ab);
     const o = ORD[r.value], items = [...wall.children] as HTMLElement[];
     // Reorder the DOM itself, so tab order and screen readers follow the visible order.
     items.sort((a, b) => o[a.dataset.ab!] - o[b.dataset.ab!]).forEach((li) => { li.style.order = ''; wall.appendChild(li); });
+    document.getElementById('h3-said')!.textContent = 'States ordered ' + (r.value === 'a' ? 'A to Z' : r.value === 'g' ? 'by fastest rise' : 'by largest bill') + '.';
   }));
 </script>
 <style>

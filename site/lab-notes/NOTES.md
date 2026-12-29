@@ -60,7 +60,7 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 - Control changes (chips, sort, period) not announced to screen readers; add a polite live region where text changes.
 - Charts hidden behind controls are unreachable without scripts (home 1, home 2 periods, state 4 steps). Show all without JS or provide table.
 - Palette validator never run on new charts (accent, ink, ink-2 dashed on paper).
-- Home 3: line drawn straight across missing 2020; break it. Add sampling-error clause.
+- Home 3: line drawn straight across missing 2020; break it. Add sampling-error clause. DONE in Part 4.
 - Home 1: show HOW[k] under the selected chip.
 - Each lab home drops search, four-limit cards, verdict lists and ballot table: list in write-up (they stay on the live home unless chosen otherwise).
 ## H-4 Who sends the bill
@@ -68,7 +68,7 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 - Words desk 177, phone 105 (lede plus table head).
 - H-4 revisions: "in the 50 states"; school clause from the four states' schools rule text; counts-track-size note (no population field in the data); bill column dropped (no stated link to counts); visible heading hidden like the others; sticky first column on phone.
 ## H-5 Then and now
-- A bill is rate times value. 3 x 2 grid of state names (effective rate fell 5%+ / held / rose 5%+, by median bill up or down after inflation, 2010-2024), each with rate 2010 to 2024 and bill change. Key cell: rate fell, bill rose (15 states). Effective rate = Tax Foundation series (tf.ser; its 2024 value is the rate the live state page shows). No control: the grid is the lead.
+- A bill is rate times value. 3 x 2 grid of state names (effective rate fell 5%+ / held / rose 5%+, by median bill up or down after inflation, 2010-2024), each with rate 2010 to 2024 and bill change. Key cell: rate fell, bill rose (14 states). Effective rate = Tax Foundation series (tf.ser; its 2024 value is the rate the live state page shows). No control: the grid is the lead.
 - Words desk 224 (lede + first cell), phone 106.
 
 ## Part 2 summary (first-screen words desk/phone; live home for comparison is the torch + dek + search)

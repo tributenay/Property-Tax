@@ -53,7 +53,7 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
       <div class="h1-pick" role="radiogroup" aria-labelledby="h1-ask">
         {LIMITS.map((k) => <label><input type="radio" name="h1k" value={k} checked={k === 'levy'} /><span>{FIELDS[k].short}</span></label>)}
       </div>
-      {charts.map((c) => <p class="h1-say" data-k={c.k} hidden={c.k !== 'levy'}>{c.say}</p>)}
+      <div aria-live="polite">{charts.map((c) => <div class="h1-say" data-k={c.k} hidden={c.k !== 'levy'}><p class="h1-how">{FIELDS[c.k].short}: {FIELDS[c.k].help}</p><p>{c.say}</p></div>)}</div>
     </Torch>
       {charts.map((c) => (
         <div class="h1-chart" data-k={c.k} hidden={c.k !== 'levy'}>
@@ -100,6 +100,7 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
   }));
 </script>
 <style>
+  .h1-how { font: 0.875rem var(--font-agate); color: var(--ink-2); margin: 0 0 4px; }
   .h1-sub { font: 400 1rem/1.45 var(--font-agate); color: var(--ink-2); margin: 4px 0 14px; max-width: 34em; }
   .h1-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .h1-pick label { position: relative; cursor: pointer; }

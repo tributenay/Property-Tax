@@ -111,6 +111,7 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
     const v = document.querySelector<HTMLElement>('.l4-v') || document.createElement('p');
     const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '+') + Math.abs(v) + '%';
     const go = (k: number) => {
+      const hadNext = document.activeElement?.id === 'l4-next';
       i = Math.max(0, Math.min(steps.length, k));
       box.dataset.step = String(i); fig.dataset.show = SHOW[i];
       guess.hidden = i !== 0; nav.hidden = i === 0;
@@ -118,7 +119,7 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
       cnt.textContent = `Step ${i} of ${steps.length}`;
       (document.getElementById('l4-next') as HTMLButtonElement).disabled = i === steps.length;
       v.hidden = i !== steps.length;
-      if (i === steps.length && document.activeElement?.id === 'l4-next') document.getElementById('l4-back')!.focus();
+      if (i === steps.length && hadNext) document.getElementById('l4-back')!.focus();
     };
     g.addEventListener('input', () => { o.textContent = fmt(+g.value); });
     document.getElementById('l4-go')!.addEventListener('click', () => {
