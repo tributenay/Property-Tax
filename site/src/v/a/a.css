@@ -99,7 +99,7 @@ button, input, select { font: inherit; color: inherit; }
 .ex-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
 .ex-map { min-width: 0; }
 .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 4px; }
-.tile { position: relative; aspect-ratio: 1; border: 0; padding: 4px; text-align: left; cursor: pointer; font: 600 clamp(0.6rem, 1vw, 0.8125rem) var(--font-agate); color: var(--paper); transition: transform 160ms var(--ease); }
+.tile { position: relative; aspect-ratio: 1; border: 0; padding: 4px; text-align: left; cursor: pointer; font: 600 clamp(0.6rem, 1vw, 0.8125rem) var(--font-agate); color: var(--paper); transition: transform 160ms var(--ease), background-color 240ms var(--ease) var(--d, 0ms); }
 @media (hover: hover) and (pointer: fine) { .tile:hover { transform: translateY(-2px); } }
 .tile[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
 .tile .ab { position: absolute; left: 5px; top: 4px; }
@@ -116,7 +116,7 @@ button, input, select { font: inherit; color: inherit; }
 .ex-panel { border-left: 1px solid var(--rule); padding-left: 24px; }
 .tally { list-style: none; padding: 0; margin: 0; }
 .tally li button, .tally li > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 12px 0; cursor: pointer; }
-.tv { font: 500 2.25rem/1 var(--font-agate); }
+.tile .tv { position: absolute; left: 5px; bottom: 4px; font: 500 clamp(0.62rem, 1.05vw, 0.875rem)/1 var(--font-agate); font-variant-numeric: tabular-nums; }
 .t-n { font: 700 1.05rem var(--font-display); display: block; } .t-l, .t-p { display: block; font-size: 0.875rem; color: var(--muted); }
 .hint { font-size: 0.875rem; color: var(--muted); }
 .card-head { display: flex; gap: 16px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--rule-2); }

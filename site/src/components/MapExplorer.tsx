@@ -21,7 +21,6 @@ const LIMIT_HELP: Record<string, string> = {
 };
 const PC_BINS: [number, string, string][] = [[1000, 'b0', 'Under $1,000'], [1500, 'b1', '$1,000–1,500'], [2000, 'b2', '$1,500–2,000'], [2500, 'b3', '$2,000–2,500'], [3000, 'b4', '$2,500–3,000'], [1e9, 'b5', '$3,000 or more']];
 const GR_BINS: [number, string, string][] = [[0, 'g0', 'Fell'], [10, 'b1', 'Up to 10%'], [20, 'b2', '10–20%'], [30, 'b3', '20–30%'], [50, 'b4', '30–50%'], [1e9, 'b5', '50% or more']];
-const sgn = (v: number) => { const r = +v.toFixed(1); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(1) + '%'; };
 const statusWord = (st: string) => (st === 'Yes' ? 'In force' : st === 'Partial' ? 'Partial' : 'None');
 const tone = (st: string) => (st === 'Yes' ? 'yes' : st === 'Partial' ? 'part' : 'none');
 
@@ -93,13 +92,13 @@ export default function MapExplorer({ states, grid, counts, tiers }: Props) {
               const [x, y] = grid[s.ab];
               return (
                 <button key={s.ab} type="button" className={`tile ${fillFor(s, mode)}`} aria-pressed={sel === s.ab}
-                  style={{ gridColumn: x + 1, gridRow: y + 1, transitionDelay: `${(x + y) * 14}ms` }}
+                  style={{ gridColumn: x + 1, gridRow: y + 1, ['--d' as any]: `${(x + y) * 14}ms` }}
                   aria-label={`${s.ab}, ${s.name}. ${s.yes} of 4 limits in force${s.part ? `, ${s.part} partial` : ''}`}
                   onClick={(e) => { lastTile.current = e.currentTarget; setSel(sel === s.ab ? null : s.ab); }}>
                   <span className="ab">{s.ab}</span>
                   {mode === 'tier' && <Stamp s={s} size="38%" className="tile-stamp" />}
                   {mode === 'pc' && s.pc != null && <span className="tv num">{'$' + (s.pc / 1000).toFixed(1) + 'k'}</span>}
-                  {mode === 'grow' && s.grow != null && <span className="tv num">{sgn(s.grow).replace('.0%', '%')}</span>}
+                  {mode === 'grow' && s.grow != null && <span className="tv num">{(Math.round(s.grow) > 0 ? '+' : Math.round(s.grow) < 0 ? '−' : '') + Math.abs(Math.round(s.grow)) + '%'}</span>}
                 </button>
               );
             })}
