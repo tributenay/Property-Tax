@@ -46,3 +46,6 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 - Finding it surfaces: levy limits in force median +21.4% vs +30.8% without; rate caps make no difference (+25.5% vs +24.5%).
 - Words desk 96, phone 56.
 - Revision after advisor: no display question (it echoed the headline the user removed and the state-layout header); the control and a computed dek-size sentence lead. Groups of five or fewer name their states instead of a median (spending: AZ, NJ, CO, CA). "In force today" plus a caveat that statuses are current, Georgia/Iowa/Maine timing, Maine FY2023 and six sample estimates. Extreme dot in each group labelled; 22px hit circles; phone text ~11px.
+## H-2 The ledger
+- All 50 ranked by dollars per resident above the inflation-only path (FY2024 per-person tax minus the base year's level grown with CPI). One control: since FY2002 / since FY2019. Sentence computed per period (45 of 50 and +$439 U.S.; since FY2019, 25 states and −$24 U.S.). Maine marked "to FY2023"; sample-estimate rows marked.
+- Words desk 106, phone 69. No chart library: rows with bars on a shared zero.

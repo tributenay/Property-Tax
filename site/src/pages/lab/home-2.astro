@@ -1,0 +1,89 @@
+---
+// Home layout 2: the ledger. Every state ranked by how many dollars a resident pays above what inflation alone would have produced.
+import Layout from '../../v/a/Layout.astro';
+import Torch from '../../components/labhome/Torch.astro';
+import MapTail from '../../components/labhome/MapTail.astro';
+import { ROWS, US, usd, DATA, ASOF_NOTE } from '../../lib/labhome';
+const P = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cpi: Record<string, number> = DATA.cpi;
+const above = (ser: any, from: number) => {
+  const i = ser.y.indexOf(from), y1 = ser.y[ser.y.length - 1], now = ser.pc[ser.pc.length - 1];
+  return now - ser.pc[i] * cpi[y1] / cpi[from];
+};
+const money = (v: number) => (v >= 0 ? '+' : '−') + usd(Math.abs(v));
+const periods = [2002, 2019].map((from) => {
+  const rows = ROWS.map((r: any) => ({ ...r, v: above(r.ser, from), y1: r.ser.y[r.ser.y.length - 1] })).sort((a: any, b: any) => b.v - a.v);
+  const up = rows.filter((r: any) => r.v > 0).length, us = above(US.ser, from);
+  const say = from === 2002
+    ? `Property tax per person outgrew inflation in ${up} of 50 states from FY2002 to FY2024. Across the country, each resident now pays ${usd(us)} a year more than if it had only kept pace.`
+    : `Since FY2019 the picture splits: ${up} states still outgrew inflation, but across the country each resident pays ${usd(Math.abs(us))} a year ${us < 0 ? 'less' : 'more'} than the FY2019 level grown with inflation.`;
+  return { from, rows, up, us, say };
+});
+const max = Math.max(...periods.flatMap((p) => p.rows.map((r: any) => Math.abs(r.v))));
+const lo = Math.min(0, ...periods.flatMap((p) => p.rows.map((r: any) => r.v)));
+const zero = (-lo / (max - lo)) * 100;
+const W = (v: number) => (Math.abs(v) / (max - lo)) * 100;
+---
+<Layout title="Home layout 2: the ledger | ATR Property Tax Guide" current="home">
+  <div class="wrap h2x">
+    <section aria-labelledby="h2-h">
+      <Torch n="2">
+        <h2 id="h2-h" class="sr-only">Dollars per resident above inflation, by state</h2>
+        <div class="h2-pick" role="radiogroup" aria-label="Compare with">
+          <label><input type="radio" name="h2p" value="2002" checked /><span>Since FY2002</span></label>
+          <label><input type="radio" name="h2p" value="2019" /><span>Since FY2019</span></label>
+        </div>
+        {periods.map((p) => <p class="h2-say" data-p={p.from} hidden={p.from !== 2002}>{p.say}</p>)}
+        <p class="h2-how">Each row is property tax per resident in FY2024 minus the chosen year's level grown with consumer prices. Rows open the state's page.</p>
+      </Torch>
+      {periods.map((p) => (
+        <ol class="h2-list" data-p={p.from} hidden={p.from !== 2002} style={`--z:${zero}%`}>
+          {p.rows.map((r: any, i: number) => (
+            <li>
+              <span class="h2-rk num">{i + 1}</span>
+              <a href={`${P}${r.href}`}>{r.name}</a>
+              <span class="h2-bar" aria-hidden="true"><i class={r.v < 0 ? 'neg' : ''} style={`width:${W(r.v)}%;${r.v < 0 ? `right:${100 - zero}%` : `left:${zero}%`}`}></i></span>
+              <span class="h2-v num">{money(r.v)}{r.y1 !== 2024 && <small> to FY{r.y1}</small>}{r.cv && !r.note && <small> estimate</small>}</span>
+            </li>
+          ))}
+        </ol>
+      ))}
+      <p class="h2-src">{ASOF_NOTE} Maine ends in FY2023, the last year its Census figure is reliable. Rows marked estimate rest on FY2024 Census sample figures with coefficients of variation of 12% to 24%.</p>
+    </section>
+    <MapTail />
+  </div>
+</Layout>
+<script>
+  const root = document.querySelector('.h2x')!;
+  root.querySelectorAll<HTMLInputElement>('input[name=h2p]').forEach((r) => r.addEventListener('change', () => {
+    root.querySelectorAll<HTMLElement>('[data-p]').forEach((el) => { el.hidden = el.dataset.p !== r.value; });
+  }));
+</script>
+<style>
+  .h2-pick { display: inline-flex; border: 1px solid var(--ink); margin: 4px 0 16px; }
+  .h2-pick label { position: relative; cursor: pointer; }
+  .h2-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .h2-pick span { display: block; padding: 8px 18px; font: 600 0.9375rem var(--font-agate); color: var(--ink); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+  .h2-pick input:checked + span { background: var(--ink); color: var(--paper); }
+  .h2-pick input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .h2-say { font: 400 1.35rem/1.4 var(--font-body); max-width: 32em; margin-bottom: 10px; }
+  .h2-how { font: 400 0.875rem/1.45 var(--font-agate); color: var(--muted); max-width: 40em; }
+  .h2-list { list-style: none; padding: 0; margin: 24px 0 0; max-width: 900px; border-top: 2px solid var(--ink); }
+  .h2-list li { display: grid; grid-template-columns: 32px 150px minmax(0, 1fr) 150px; column-gap: 16px; align-items: center; min-height: 30px; border-bottom: 1px solid var(--rule); }
+  .h2-rk { font: 400 0.8125rem var(--font-agate); color: var(--muted); text-align: right; }
+  .h2-list a { font: 600 0.9375rem var(--font-agate); color: var(--ink); text-decoration: none; }
+  .h2-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .h2-list a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .h2-bar { position: relative; height: 12px; }
+  .h2-bar::before { content: ''; position: absolute; left: var(--z); top: -9px; bottom: -9px; border-left: 1px solid var(--ink-2); }
+  .h2-bar i { position: absolute; top: 0; bottom: 0; background: var(--ink); }
+  .h2-bar i.neg { background: var(--ink-2); opacity: 0.55; }
+  .h2-v { font: 600 0.9375rem var(--font-agate); text-align: right; font-variant-numeric: tabular-nums; }
+  .h2-v small { font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+  .h2-src { font: 400 0.8125rem var(--font-agate); color: var(--muted); max-width: 52em; margin: 12px 0 8px; }
+  @media (max-width: 600px) {
+    .h2-list li { grid-template-columns: 24px minmax(0, 1fr) 96px; row-gap: 2px; padding: 6px 0; }
+    .h2-bar { grid-column: 2 / span 2; grid-row: 2; height: 8px; }
+    .h2-say { font-size: 1.15rem; }
+  }
+</style>
