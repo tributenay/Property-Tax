@@ -25,8 +25,17 @@ for u,p,c in H:
         if c.get('lv'): e['level']=c['lv']
         if not e['type']: e['type']='Free-market analysis'
     if fld=='refs': e['title']=e['title'] or c.get('t',''); e['type']=e['type'] or 'Site-wide reference'
+AG=[('/opm/','Office of Policy and Management'),('financeandadmin','Finance and Administration Cabinet'),('governor','Office of the Governor'),('whitmer','Office of the Governor'),('dlgf','Department of Local Government Finance'),('dca/dlgs','Department of Community Affairs, Division of Local Government Services'),('pfrs','Division of Pensions and Benefits (Police and Firemen\'s Retirement System)'),('pensions','Division of Pensions and Benefits'),('treasury/taxation','Division of Taxation'),('treasury/omb','Office of Management and Budget'),('treasury','Department of the Treasury'),('state/elections','Division of Elections'),('elections','State Election Board'),('sos','Department of State'),('taxes','Department of Treasury (tax administration)'),('revenue','Department of Revenue'),('/dor/','Department of Revenue'),('education','Department of Education'),('/doe/','Department of Education'),('dbedt','Department of Business, Economic Development and Tourism'),('/biz/','Business Oregon'),('technical-information-release','Department of Revenue'),('info-details','Division of Local Services, Department of Revenue')]
+STATEOF={'in.gov':'Indiana','nj.gov':'New Jersey','pa.gov':'Pennsylvania','michigan.gov':'Michigan','mass.gov':'Massachusetts','maine.gov':'Maine','oregon.gov':'Oregon','oklahoma.gov':'Oklahoma','kentucky.gov':'Kentucky','portal.ct.gov':'Connecticut','files.hawaii.gov':'Hawaii'}
+def agency(u):
+    h=host(u); 
+    if h not in STATEOF: return ''
+    pth=u.lower().split(h,1)[-1]
+    for k,n in AG:
+        if k in pth: return f'{STATEOF[h]} {n}'
+    return ''
 for e in E.values():
-    if not e['pub']: e['pub']=P.get(host(e['url']),host(e['url']))
+    if not e['pub']: e['pub']=agency(e['url']) or P.get(host(e['url']),host(e['url']))
     e['pub']=e['pub'].strip()
 # legacy coverage
 un=lambda s: html.unescape(s)
@@ -63,7 +72,7 @@ for s in D['states']:
         if v.get('a'): LA.append((s['ab'],k,v['a']))
 with open(R+'deliverables/citations/legal_authorities.csv','w',newline='') as f:
     w=csv.writer(f); w.writerow(['state','rule','authority (as recorded in the guide data)','where'])
-    for ab,k,a in LA: w.writerow([ab,k,a,f'/state/{ab.lower()}/ data field f.{k}.a; not displayed on the live page; shown in lab layout 3 (TwoReaders) for FL, HI, NE'])
+    for ab,k,a in LA: w.writerow([ab,k,a,f'/state/{ab.lower()}/ data field f.{k}.a; not displayed on the live page'+('; shown in lab layout 3 at /lab/'+ab.lower()+'-3/' if ab in ('FL','HI','NE') else '')])
 json.dump({'n':len(E),'la':len(LA)},open('counts.json','w'))
 import pickle; pickle.dump((rows,LA),open('rows.pkl','wb'))
 print(len(E),'sources',len(LA),'authorities')

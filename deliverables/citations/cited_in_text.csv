@@ -1,6 +1,6 @@
 state_or_section,kind,citation as written,text fields,matches a linked source or recorded authority for that state
 CA,court case,Cal. Cannabis Coalition v. City of Upland,f.supermajority.more f.supermajority.t,no
-CA,court case,Legislature v. Weber,reforms,yes
+CA,court case,Legislature v. Weber,reforms,no
 CA,court case,Tyler v. Hennepin County,tt.post,no
 IL,court case,Tyler v. Hennepin County,reforms,no
 MI,court case,Bolt v. City of Lansing,loop,no
@@ -687,7 +687,7 @@ OH,named source,Auditor,loop,yes
 OH,named source,Joint Committee,reforms,yes
 OK,named source,Census,juris loop,yes
 OK,named source,Tax Foundation,loop,yes
-OR,named source,Department of Revenue,f.credits.more f.credits.t f.levy.more f.levy.t jsrc juris loop,no
+OR,named source,Department of Revenue,f.credits.more f.credits.t f.levy.more f.levy.t jsrc juris loop,yes
 OR,named source,Census,juris loop,yes
 OR,named source,Tax Foundation,loop,yes
 OR,named source,Taxpayers Association,tt.o,yes

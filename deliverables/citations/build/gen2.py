@@ -201,9 +201,20 @@ A('## 9. Sources off the site: consulted or removed')
 A('')
 TN=json.load(open('transcript_new.json'))
 WB=json.load(open('wbmap.json'))
-A('**Searched or read in this session and not cited.** Every address below appears in the session transcript and is not on the site. "Search result" means the address was returned by a web search and was not opened; "read" means it was fetched or opened.')
+A('**Searched or read in this session and not cited.** Every address below appears in the session transcript and is not on the site. "Search result" means the address was returned by a web search; it was not opened unless marked "opened later in the session". "Read" means it was fetched or opened.')
 A('')
 A('- 2026-12-13, read: Wyoming Legislature enrolled acts 2024 HB 45, 2025 SF 69 and 2026 HB 45 (wyoleg.gov/2024/Enroll/HB0045.pdf and the like), checked against the Wyoming text.')
+# Addresses opened by any tool (a fetch, or a download in a shell command), so a search result that was later opened says so
+FET=set()
+for l in open('/root/.claude/projects/-home-user/d7305425-8ebd-53c8-839d-54107ac58500.jsonl'):
+    try: m=json.loads(l).get('message') or {}
+    except Exception: continue
+    for bl in (m.get('content') if isinstance(m.get('content'),list) else []):
+        if isinstance(bl,dict) and bl.get('type')=='tool_use':
+            inp=bl.get('input') or {}; cmd=inp.get('command','') if bl.get('name')=='Bash' else ''
+            if bl.get('name') in ('WebFetch',) : FET.update(re.findall(r'https?://[^\s"\'<>]+',json.dumps(inp)))
+            elif re.search(r'\b(curl|node (heads|req|dl|lk)\.js)\b',cmd): FET.update(re.findall(r'https?://[^\s"\'<>)]+',cmd))
+FET={u.rstrip('\\').rstrip('"') for u in FET}
 qs=collections.OrderedDict()
 for o in TN: qs.setdefault((o['date'],o['how'],o['query']),[]).append(o)
 for (d,how,q),L in qs.items():
@@ -211,7 +222,8 @@ for (d,how,q),L in qs.items():
     A(head+':')
     for o in L:
         t=(o['title']+': ') if o['title'] and not o['title'].startswith('www.') else ''
-        A(f"  - {t}<{o['url']}>"+(f" ({o['note']})" if o.get('note') else ''))
+        later=' (opened later in the session)' if q and o['url'] in FET else ''
+        A(f"  - {t}<{o['url']}>"+(f" ({o['note']})" if o.get('note') else '')+later)
 A('- The Georgia State University Center for State and Local Finance HB 581 analysis and the Talbot County FY27 budget release (both read on 2026-12-13, listed above) were proposed by the audit and dropped because they returned 404 at the final link check.')
 A('')
 A('**In your original matrix or the audit files, removed from the site.** Titles and states come from the workbook\'s Sources sheet where it lists the address; for addresses that appear only inside a matrix cell, the state is that row and the title is the address. The audit integration (Dec. 13, 2026) replaced or dropped addresses that no longer worked and one miscited statute (Ohio R.C. 1313.36, a receivership section); where a patch file names the address exactly, it is given.')
@@ -242,12 +254,22 @@ A('')
 A('## 10. Problems found while compiling')
 A('')
 SL=[e for e in rows if re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)+',e['title'] or '')]
-A(f'- {len(SL)} Sources titles are web-address slugs (for example "should-we-make-property-tax-hikes-easier-part-two"). The methods note says titles come from the address when a page blocks automated reading, but the hyphenated form reads as a fault on the page. They are queued for the code review (Part 4), which will give them plain titles; this list will be regenerated afterward.')
+A('This section was first written before the code review (Part 4). It now records what the review did with each problem.')
+A('')
+A(f'- Sources titled with a web-address slug: {len(SL)} remain. The five found earlier (one Maine, three Maryland, one Florida) now carry the headline each page shows; the Florida TaxWatch link moved to the page that holds the briefing.')
+A('- Titles with a site name after a vertical bar (" | ") now use a dash.')
+A('- The archived Common Sense Institute ranking (archive.commonsenseinstituteus.org), cited in nine states, returned 404. Every citation now points to the live copy already cited for Iowa.')
+A('- Replaced with live successors: the Indiana DLGF memo of May 27, 2026 (the address without commas), the Maryland SDAT 2026-27 tax table (the July revision; the September revision cited before is gone at both spellings, and the July file carries the figures the Maryland page cites: county homestead caps from 0% in Talbot and Worcester to 10%), and P.L. 2005, ch. 2 for Maine (the Legislature\'s copy).')
+A('- Two earlier "404" results were faults in the first link check, which cut addresses at commas and parentheses: the Pennsylvania $226 million release returns 200, and the Ballotpedia Arizona measure page blocks scripts (403). The second check fed full addresses.')
+A('- The code review found data the rebuilt site had never shown: author names on 159 taxpayer-group statements, 23 items cited elsewhere in the research, 55 groups checked with nothing since 2021, truth-in-taxation outcomes for 10 states, and four Census source notes. All now appear on the state pages, and the build check covers them.')
 od=[e for e in rows if 'in data only' in e['where']]
-A(f'- {len(od)} URLs are in the data but on no page: '+'; '.join(f"{e['pub']} ({'/'.join(sorted(e['states']))})" for e in od)+'. They sit in the "checked, no report since 2021" and cited-elsewhere lists, which the live state page does not render.')
+if od: A(f'- {len(od)} URLs are in the data but on no page: '+'; '.join(f"{e['pub']} ({'/'.join(sorted(e['states']))})" for e in od)+'.')
+else: A('- Every address in the data now appears on a page.')
 if LC:
     bad=[e for e in rows if LC.get(e['url']) in ('404','410')]
-    A(f'- {len(bad)} URLs returned 404 or 410 on {CD}. They are listed in `sources.csv` (column link_status); the code review (Part 4) will replace those that have a known successor, and this list will be regenerated afterward.')
+    A(f'- Still returning 404 on {CD}, with no successor found ({len(bad)}); each stays cited, since the page records what the source said: '+'; '.join(f"{e['title'] or e['url']} ({'/'.join(sorted(e['states']))}, {e['url']})" for e in bad)+'.')
+    oth=[e for e in rows if LC.get(e['url']) in ('000','500','503','511','530','429')]
+    A(f'- {len(oth)} more did not answer the script or returned a server error on {CD} (mostly state legislature sites that drop automated requests). They are marked in `sources.csv` and were not treated as dead.')
 open(R+'deliverables/citations/CITATIONS.md','w').write('\n'.join(md)+'\n')
 # add link status to sources.csv
 rs=list(csv.reader(open(R+'deliverables/citations/sources.csv')))

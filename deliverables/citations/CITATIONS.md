@@ -1,6 +1,6 @@
 # ATR Property Tax Guide: citation list
 
-Compiled 2026-12-29 from the files that build the site. It lists every source the guide cites or draws on: the 1,427 documents linked from the state pages, the data series behind every figure, the legal authorities recorded for each rule, the organizations the text names as sources, the material you supplied, the sources used only in the layout lab, the design assets, and the sources that were consulted or removed and are not on the site.
+Compiled 2026-12-29 from the files that build the site. It lists every source the guide cites or draws on: the 1,426 documents linked from the state pages, the data series behind every figure, the legal authorities recorded for each rule, the organizations the text names as sources, the material you supplied, the sources used only in the layout lab, the design assets, and the sources that were consulted or removed and are not on the site.
 
 Each entry gives the author or publisher and where it applies on the site. Paths are site paths on https://propertytaxes.netlify.app (for example `/state/fl/`). The CSV files beside this one hold the same records in sortable form: `sources.csv` (one row per URL), `legal_authorities.csv` (one row per state and rule), `named_in_text.csv` (organizations) and `cited_in_text.csv` (court cases, bills, session laws, statutes and ballot measures the text cites).
 
@@ -20,11 +20,11 @@ Each entry gives the author or publisher and where it applies on the site. Paths
 
 ## How the list was built and checked
 
-- **Extraction.** Every string in `site/src/data/guide.json` (the data the site is built from) was scanned for URLs, keeping the path where each was found. That gives 1,427 unique URLs cited 1,544 times across the 50 states. Each URL's title, type and publication date come from the record that cites it (`res` for the Sources lists, `tt` for the taxpayer-group statements).
+- **Extraction.** Every string in `site/src/data/guide.json` (the data the site is built from) was scanned for URLs, keeping the path where each was found. That gives 1,426 unique URLs cited 1,544 times across the 50 states. Each URL's title, type and publication date come from the record that cites it (`res` for the Sources lists, `tt` for the taxpayer-group statements).
 - **Publisher.** For taxpayer-group statements the publisher is the group the data names. For every other URL it comes from the web domain, mapped by hand to the organization that runs it (501 domains; for state portals such as in.gov and nj.gov, the agency is taken from the first part of the path). Where a copy is hosted by a third party (Justia, FindLaw, LegiScan, a law firm), the publisher named is the host and the title names the underlying document.
 - **Where it applies.** Every non-lab page of the built site (55 pages) was searched for each URL. A state's sources appear in the Sources chapter at the foot of its page, grouped by type; taxpayer-group statements appear in the chapter "What taxpayer groups say".
 - **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: all 1,427 plus fonts, atr.org and the site's own address), the legacy `data.json` (1,427, identical), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session's full transcript (Dec. 13 to Dec. 29, 2026), scanned line by line for every web address in messages, tool calls and tool results: 3 web searches returning 54 results, plus pages read with the fetch and shell tools. Every source URL found in those files appears in section 4 or section 9. Transcripts of sessions before Dec. 13 are not on this machine, so sources consulted then and never cited cannot be listed.
-- **Link check, 2026-12-29.** Each of the 1,427 URLs was requested once from this session. Results: 1,304 ok, 73 blocked to scripts (403), 29 no response, 8 not found (404), 4 HTTP 429, 3 HTTP 500, 2 HTTP 530, 1 HTTP 202, 1 HTTP 511, 1 HTTP 301, 1 HTTP 503. A 403 or no response usually comes from a site that refuses automated requests (many legislatures and news sites do), and such pages generally still open in a browser. The status of each URL is in its entry and in `sources.csv`.
+- **Link check, 2026-12-29.** Each of the 1,426 URLs was requested once from this session. Results: 1,310 ok, 73 blocked to scripts (403), 27 no response, 4 not found (404), 4 HTTP 429, 2 HTTP 530, 2 HTTP 500, 1 HTTP 202, 1 HTTP 511, 1 HTTP 301, 1 HTTP 503. A 403 or no response usually comes from a site that refuses automated requests (many legislatures and news sites do), and such pages generally still open in a browser. The status of each URL is in its entry and in `sources.csv`.
 - **Dates.** Publication dates are given where the data records one (taxpayer-group statements). The research was frozen for the Dec. 13, 2026 build ("Research current as of December 13, 2026" on every page), and the audit integration ran a final link check that day. Retrieval dates for individual sources before Dec. 13 are not recorded in any file available to this session; the transcript from earlier sessions is not on this machine. Fetches made since Dec. 13 carry their date.
 
 ## 1. Data series and methods
@@ -222,7 +222,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Local government**
 
-- **Mohave County, Arizona**, *Exemptions / Mohave County* (Local government). Sources. Link: ok. <https://mohave.gov/departments/assessor/program-enrollment/exemptions>
+- **Mohave County, Arizona**, *Exemptions – Mohave County* (Local government). Sources. Link: ok. <https://mohave.gov/departments/assessor/program-enrollment/exemptions>
 
 **News**
 
@@ -373,7 +373,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Advance Colorado (taxpayer group, with Colorado Concern)**, *Colorado property tax ballot initiatives withdrawn as part of deal with governor, lawmakers* (Free-market analysis; Sept. 4, 2024). What taxpayer groups say, Sources. Link: ok. <https://www.denvergazette.com/2024/09/04/colorado-property-tax-ballot-initiatives-withdrawn-as-part-of-deal-with-governor-lawmakers/>
 - **Common Sense Institute**, *Does SB24-233 Provide Taxpayer Relief and Predictability?* (Free-market analysis; May 8, 2024). What taxpayer groups say. Link: ok. <https://commonsenseinstituteus.org/colorado/research/taxes-and-fees/does-sb24-233-provide-taxpayer-relief-and-predictability/>
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by GA, IN, NE, NJ, OH, SD, TX, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by GA, IA, IN, NE, NJ, OH, SD, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Common Sense Institute**, *Reining in Property Taxes: The Voters’ Choice at the 2024 November Ballot* (Free-market analysis; Aug. 13, 2024). What taxpayer groups say. Link: ok. <https://commonsenseinstituteus.org/colorado/research/taxes-and-fees/reining-in-property-taxes-the-voters-choice-at-the-2024-november-ballot/>
 - **Independence Institute**, *Leviathan by Loophole: the Growth of Colorado's State Government After TABOR* (Free-market analysis; Jan. 20, 2026). What taxpayer groups say. Link: ok. <https://i2i.org/leviathan-by-loophole-the-growth-of-colorados-state-government-after-tabor/>
 - **Independence Institute**, *Review of Colorado's Property Taxes and Model Policy* (Free-market analysis; Sept. 4, 2024). What taxpayer groups say. Link: ok. <https://i2i.org/wp-content/uploads/IP_3_2024_b.pdf>
@@ -516,7 +516,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Florida TaxWatch**, *truth-in-property-taxation-can-be-hard-to-come-by-3* (Free-market groups & GOP caucuses). Sources. Link: ok. <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-3>
+- **Florida TaxWatch**, *Truth in Property Taxation Can be Hard to Come By* (Free-market groups & GOP caucuses). Sources. Link: ok. <https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by/>
 - **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). Sources. Also cited by AZ, CA, CO, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
 
 **Local government**
@@ -526,7 +526,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **News**
 
-- **Caribbean National Weekly**, *Broward commissioners approve $9.2 billion budget with modest millage reduction (Caribbean National Weekly)* (News). Sources. Link: blocked to scripts (403). <https://www.caribbeannationalweekly.com/posts/broward-commissioners-approve-92-billion-budget-with-modest-millage-reduction>
+- **Caribbean National Weekly**, *Broward commissioners approve $9.2 billion budget with modest millage reduction (Caribbean National Weekly)* (News). Sources. Link: ok. <https://www.caribbeannationalweekly.com/posts/broward-commissioners-approve-92-billion-budget-with-modest-millage-reduction>
 - **WKMG News 6 (Orlando)**, *Here’s what you need to know about Florida’s new property tax law* (News). Sources. Link: ok. <https://www.clickorlando.com/news/local/2026/07/08/heres-what-to-know-about-floridas-new-property-tax-law/>
 - **WUSF (Tampa)**, *DeSantis signs bills to tamp down local taxes. Here's what to know* (News). Sources. Link: ok. <https://www.wusf.org/2026-06-24/desantis-signs-bills-tamp-down-local-taxes-what-to-know>
 
@@ -559,7 +559,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 **Free-market analysis**
 
 - **Americans for Prosperity-Georgia**, *AFP-GA Applauds Senate Passage of HB 1116* (Free-market analysis; March 31, 2026). What taxpayer groups say. Link: ok. <https://americansforprosperity.org/press-release/afp-ga-applauds-senate-passage-of-hb-1116/>
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, IN, NE, NJ, OH, SD, TX, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, IA, IN, NE, NJ, OH, SD, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Georgia Public Policy Foundation**, *Guide to the Issues 2026: Thirty years after the first edition* (Free-market analysis; Oct. 1, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.georgiapolicy.org/news/guide-to-the-issues-2026-thirty-years-after-the-first-edition/>
 - **Georgia Public Policy Foundation**, *How Can We Cap Property Taxes in Georgia?* (Free-market analysis; Jan. 1, 2026). What taxpayer groups say. Link: ok. <https://www.georgiapolicy.org/news/how-can-we-cap-property-taxes-in-georgia/>
 - **Georgia Public Policy Foundation**, *What the 2025 legislative session means for Georgia taxpayers* (Free-market analysis; April 3, 2025). What taxpayer groups say, Sources. Link: ok. <https://www.georgiapolicy.org/news/what-the-2025-legislative-session-means-for-georgia-taxpayers/>
@@ -586,10 +586,10 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Appeal Ally (property tax appeal firm)**, *Georgia SB 33 (HOME Act) Explained* (Research & associations). Sources. Link: ok. <https://appealally.com/blog/article/georgia-property-tax-cap-sb-33>
 - **Civic Atlanta**, *Atlanta weighs 30-year extension of tax districts to fund reinvestment plan* (Research & associations). Sources. Link: ok. <https://civicatlanta.org/blog/2025-10-19-atlanta-weighs-tad-extension>
-- **Georgia Municipal Association**, *General Assembly Concludes Special Session* (Research & associations). Sources. Link: blocked to scripts (403). <https://www.gacities.com/articles/general-assembly-concludes-special-session>
+- **Georgia Municipal Association**, *General Assembly Concludes Special Session* (Research & associations). Sources. Link: ok. <https://www.gacities.com/articles/general-assembly-concludes-special-session>
 - **Georgia Municipal Association**, *Property Taxes: Homeownership Opportunity and Market Equalization Act of 2026* (Research & associations). Sources. Link: ok. <https://billtracker.gacities.com/legislation/69550>
 - **Georgia Municipal Association**, *SB 33: The Homeownership Opportunity and Market Equalization Act of 2026* (Research & associations). Sources. Link: ok. <https://www.gacities.com/articles/sb-33-the-homeownership-opportunity-and-market-equalization-act-of-2026>
-- **Georgia Municipal Association**, *The 2026 Session in Review: What Passed, What Didn't, and What It Means* (Research & associations). Sources. Link: blocked to scripts (403). <https://www.gacities.com/articles/the-2026-session-in-review-what-passed-what-didnt-and-what-it-means>
+- **Georgia Municipal Association**, *The 2026 Session in Review: What Passed, What Didn't, and What It Means* (Research & associations). Sources. Link: ok. <https://www.gacities.com/articles/the-2026-session-in-review-what-passed-what-didnt-and-what-it-means>
 - **Lincoln Institute of Land Policy**, *Lincoln Institute, truth in taxation summary tables (2024)* (Research & associations). Sources. Also cited by DE, IA, IL, KY, MD, MI, MN, MO, NC, ND, NE, NM, NV, NY, OH, OK, OR, PA, RI, TN, TX, UT, VA, VT, WV. Link: ok. <https://www.lincolninst.edu/app/uploads/2024/10/truth_in_taxation_2024.xlsx>
 
 **State government**
@@ -769,7 +769,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Americans for Prosperity-Indiana**, *AFP-IN and Community Partners Celebrate Victory for Taxpayers as Northwest Allen County Referendum Fails* (Free-market analysis; Nov. 4, 2025). What taxpayer groups say. Link: ok. <https://americansforprosperity.org/press-release/afp-in-and-community-partners-celebrate-victory-for-taxpayers-as-northwest-allen-county-referendum-fails/>
 - **Americans for Prosperity-Indiana**, *AFP-IN Launches Campaign Urging Hoosiers to Vote NO on School Property Tax Referendums* (Free-market analysis; Aug. 21, 2026). What taxpayer groups say, Sources. Link: ok. <https://americansforprosperity.org/press-release/afp-in-launches-campaign-urging-hoosiers-to-vote-no-on-school-property-tax-referendums/>
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, NE, NJ, OH, SD, TX, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IA, NE, NJ, OH, SD, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Indiana Farm Bureau**, *Tax Facts: When it comes to property taxes, nothing is simple* (Free-market analysis; March 26, 2025). What taxpayer groups say, Sources. Link: ok. <https://www.infarmbureau.org/news/news-article/2025/03/26/tax-facts-when-it-comes-to-property-taxes-nothing-is-simple>
 - **Indiana House Republicans**, *Northeast Indiana legislators: Legislation delivering robust property tax relief and reform to Hoosiers signed into law* (Free-market analysis; April 17, 2025). What taxpayer groups say. Link: ok. <https://www.indianahouserepublicans.com/news/press-releases/northeast-indiana-legislators-legislation-delivering-robust-property-tax-relief-and-reform-to-hoosiers-signed-into-law/>
 - **Indiana Policy Review Foundation**, *Franke: Property-Tax Misery* (Free-market analysis; March 3, 2025). What taxpayer groups say. Link: ok. <https://inpolicy.org/franke-property-tax-misery/>
@@ -792,7 +792,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Indiana Department of Local Government Finance**, *DLGF, county option circuit breaker tax credit (July 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250728-Cockerill-Memo-County-Option-Circuit-Breaker-Tax-Credit.pdf>
 - **Indiana Department of Local Government Finance**, *DLGF, Indianapolis Public Education Corporation operating referendum determination* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/referendum-documentation2/2026-november-referendum-documents/26-029-Indianapolis-Public-Education-Corporation-Operating-Determination.pdf>
-- **Indiana Department of Local Government Finance**, *DLGF, legislation affecting deductions, credits and exemptions (May 27, 2026)* (State government). Sources. Link: not found (404). <https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions,-Credits,-and-Exemptions.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF, legislation affecting deductions, credits and exemptions (May 27, 2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Exemptions.pdf>
 - **Indiana Department of Local Government Finance**, *DLGF, legislation affecting local budgeting matters (2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Legislation-Affecting-Local-Budgeting-Matters.pdf>
 - **Indiana Department of Local Government Finance**, *DLGF, legislative changes to property tax referenda and controlled projects (June 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250610-Cockerill-Memo-Legislative-Changes-to-Property-Tax-Referenda-and-Controlled-Projects.pdf>
 - **Indiana Department of Local Government Finance**, *DLGF, veterans deductions FAQ (Aug. 12, 2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Veterans-Deductions-FAQ_DLGF_08122026-1.pdf>
@@ -826,8 +826,8 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market analysis**
 
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IN, NE, NJ, OH, SD, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Common Sense Institute Iowa**, *Counties, Cities, and the Cap—Iowa’s Local Payroll Growth Meets SF 2472* (Free-market analysis; Sept. 25, 2026). What taxpayer groups say. Link: ok. <https://commonsenseinstituteus.org/research/counties-cities-and-the-cap-iowas-local-payroll-growth-meets-sf-2472/>
-- **Common Sense Institute Iowa**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; Aug. 6, 2026). What taxpayer groups say. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Common Sense Institute Iowa**, *Iowa’s Largest Property Tax Reform in Decades Changes the U.S. Tax Burden Map* (Free-market analysis; June 5, 2026). What taxpayer groups say. Link: ok. <https://commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowas-largest-property-tax-reform-in-decades-changes-the-us-tax-burden-map/>
 - **Common Sense Institute Iowa**, *Property Tax Reform: Targeting Iowa’s High Local Tax Burden* (Free-market analysis; April 9, 2025). What taxpayer groups say. Link: ok. <https://commonsenseinstituteus.org/iowa/research/taxes-and-fees/property-tax-reform-targeting-iowas-high-local-tax-burden/>
 - **Iowans for Tax Relief**, *New Law Puts Limits on Property Tax Levies in Iowa* (Free-market analysis; May 4, 2026). What taxpayer groups say. Link: ok. <https://itrfoundation.org/new-law-puts-limits-on-property-tax-levies-in-iowa/>
@@ -847,7 +847,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **CBS 2 Iowa (KGAN)**, *Cedar Rapids releases $928 million budget for 2027* (News). Sources. Link: ok. <https://www.cbs2iowa.com/news/local/cedar-rapids-releases-928-million-budget-for-2027-fiscal-year-city-manager>
 - **Iowa Capital Dispatch**, *Gov. Kim Reynolds signs property tax law projected to save $4.2 billion over 6 years (Iowa Capital Dispatch)* (News). Sources. Link: ok. <https://iowacapitaldispatch.com/2026/05/18/gov-kim-reynolds-signs-property-tax-law-projected-to-save-4-2-billion-over-6-years/>
 - **Iowa Public Radio**, *2026 Iowa constitutional amendment election results (Iowa Public Radio)* (News). Sources. Link: ok. <https://www.iowapublicradio.org/political-news/2026-11-03/2026-iowa-constitutional-amendment-election-results>
-- **KMA Land (Shenandoah, Iowa)**, *Governor signs Iowa property tax limitation into law* (News). Sources. Link: HTTP 429. <https://www.kmaland.com/news/governor-signs-iowa-property-tax-limitation-into-law/article_6dd323c4-87fe-4a0e-9754-ba8efdb8b750.html>
+- **KMA Land (Shenandoah, Iowa)**, *Governor signs Iowa property tax limitation into law* (News). Sources. Link: ok. <https://www.kmaland.com/news/governor-signs-iowa-property-tax-limitation-into-law/article_6dd323c4-87fe-4a0e-9754-ba8efdb8b750.html>
 - **The Gazette (Cedar Rapids)**, *What’s in Iowa’s property tax legislation?* (News). Sources. Link: HTTP 429. <https://www.thegazette.com/news/state/what-s-in-iowa-s-property-tax-legislation/article_bccdd01a-d59f-48d6-a0eb-dddecf8fc473.html>
 
 **Research & associations**
@@ -953,7 +953,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 **Free-market analysis**
 
 - **Bluegrass Institute**, *KY's flawed property tax system allows silent increases* (Free-market analysis; January 26, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.bluegrassinstitute.org/kys-flawed-property-tax-system-allows-silent-increases/>
-- **Kentucky Senate Majority (Republican) Communications**, *Boswell bill strengthening taxpayer protections passes Senate* (Free-market analysis; March 11, 2026). What taxpayer groups say, Sources. Link: ok. <https://kysenaterepublicans.com/press-releases/2026/4/8/boswell-bill-strengthening-taxpayer-protections-passes-senate>
+- **Kentucky Senate Majority (Republican) Communications**, *Boswell bill strengthening taxpayer protections passes Senate* (Free-market analysis; March 11, 2026). What taxpayer groups say, Sources. Link: HTTP 429. <https://kysenaterepublicans.com/press-releases/2026/4/8/boswell-bill-strengthening-taxpayer-protections-passes-senate>
 - **Tax Foundation**, *Aligning Kentucky's Tax Code for Growth* (Free-market analysis; November 30, 2021). What taxpayer groups say. Link: ok. <https://taxfoundation.org/research/all/state/kentucky-tax-reform/>
 
 **Local government**
@@ -1049,12 +1049,12 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Bills & legislative documents**
 
-- **Maine Department of Education**, *P.L. 2005, ch. 2 (LD 1)* (Bills & legislative documents). Sources. Link: not found (404). <https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf>
 - **Maine Legislature**, *LD 140 (2025-26) bill status* (Bills & legislative documents). Sources. Link: ok. <https://legislature.maine.gov/LawMakerWeb/summary.asp?LD=140&SessionID=16>
 - **Maine Legislature**, *LD 140 fiscal note* (Bills & legislative documents). Sources. Link: ok. <https://legislature.maine.gov/legis/bills/bills_132nd/fiscalnotes/FN014002.htm>
 - **Maine Legislature**, *LD 290 engrossed fiscal note (2022 stabilization program)* (Bills & legislative documents). Sources. Link: ok. <https://legislature.maine.gov/legis/bills/bills_130th/fiscalnotes/FN029005.htm>
 - **Maine Legislature**, *LD 542 (2025) bill status* (Bills & legislative documents). Sources. Link: ok. <https://legislature.maine.gov/LawMakerWeb/summary.asp?LD=542&SessionID=16>
 - **Maine State Law and Legislative Reference Library**, *LD 2102 (2024) legislative history* (Bills & legislative documents). Sources. Link: ok. <https://lldc.mainelegislature.org/Open/Meta/LegHist/131/lh131-LD-2102.pdf>
+- **Maine State Law and Legislative Reference Library**, *P.L. 2005, ch. 2 (LD 1)* (Bills & legislative documents). Sources. Link: ok. <https://lldc.mainelegislature.org/Open/Laws/2005/2005_PL_c002.pdf>
 - **Maine State Law and Legislative Reference Library**, *P.L. 2023, ch. 603 (LD 2102), levy limit repeal* (Bills & legislative documents). Sources. Link: ok. <https://lldc.mainelegislature.org/Open/Laws/2023/2023_PL_c603.pdf>
 - **Office of the Speaker, Maine House**, *MRS municipal commitment series (task force exhibit)* (Bills & legislative documents). Sources. Link: no response. <https://speaker.maine.gov/doc/12789>
 
@@ -1085,11 +1085,11 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 **Local government**
 
 - **Portland Public Schools (Maine)**, *Portland Public Schools, voters approve FY27 budget* (Local government). Sources. Link: blocked to scripts (403). <https://www.portlandschools.org/calendars/news/~board/district-school-news/post/voters-decisively-approve-fy27-budget>
-- **Town of Kennebunk, Maine**, *Exemptions and Tax Credits / Kennebunk, ME* (Local government). Sources. Link: ok. <https://kennebunkmaine.us/470/Exemptions-and-Tax-Credits>
+- **Town of Kennebunk, Maine**, *Exemptions and Tax Credits – Kennebunk, ME* (Local government). Sources. Link: ok. <https://kennebunkmaine.us/470/Exemptions-and-Tax-Credits>
 
 **News**
 
-- **Maine Morning Star**, *legislature-trying-to-reimburse-municipalities-after-repeal-of-failed-senior-tax-relief-program* (News). Sources. Link: ok. <https://mainemorningstar.com/2024/02/13/legislature-trying-to-reimburse-municipalities-after-repeal-of-failed-senior-tax-relief-program/>
+- **Maine Morning Star**, *Legislature trying to reimburse municipalities after repeal of failed senior tax relief program* (News). Sources. Link: ok. <https://mainemorningstar.com/2024/02/13/legislature-trying-to-reimburse-municipalities-after-repeal-of-failed-senior-tax-relief-program/>
 - **Spectrum News**, *Lewiston considers layoffs, hiring freezes to lower budget* (News). Sources. Link: ok. <https://spectrumlocalnews.com/me/maine/news/2026/04/16/lewiston-considers-layoffs--hiring-freezes-to-lower-budget>
 - **Spectrum News**, *New Maine task force looks to find ways lower property taxes* (News). Sources. Link: ok. <https://spectrumlocalnews.com/me/maine/politics/2025/09/12/new-maine-task-force-looks-to-find-ways-lower-property-taxes>
 - **Spectrum News**, *Portland taxpayers to bear increase after council approves municipal budget (Spectrum News)* (News). Sources. Link: ok. <https://spectrumlocalnews.com/me/maine/news/2026/06/02/portland-taxpayers-to-bear-5-7--increase-after-council-approves-municipal-budget>
@@ -1150,9 +1150,9 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Montgomery Perspective (Adam Pagnucco blog)**, *Another Tax Hike? - Montgomery Perspective* (News). Sources. Link: ok. <https://montgomeryperspective.com/2026/08/03/another-tax-hike/>
 - **Montgomery Perspective (Adam Pagnucco blog)**, *How the Council Voted on Making Property Tax Hikes Easier* (News). Sources. Link: HTTP 511. <https://montgomeryperspective.com/2024/07/24/how-the-council-voted-on-making-property-tax-hikes-easier/>
 - **Montgomery Perspective (Adam Pagnucco blog)**, *MoCo’s Shocking Homeowner Tax Hike* (News). Sources. Link: ok. <https://montgomeryperspective.com/2026/07/02/mocos-shocking-homeowner-tax-hike/>
-- **Montgomery Perspective (Adam Pagnucco blog)**, *more-outrage-over-taxes-top-stories-august-2026* (News). Sources. Link: ok. <https://montgomeryperspective.com/2026/09/04/more-outrage-over-taxes-top-stories-august-2026/>
-- **Montgomery Perspective (Adam Pagnucco blog)**, *should-we-make-property-tax-hikes-easier-part-two* (News). Sources. Link: ok. <https://montgomeryperspective.com/2024/07/18/should-we-make-property-tax-hikes-easier-part-two/>
-- **Montgomery Perspective (Adam Pagnucco blog)**, *the-challenge-of-getting-to-eight* (News). Sources. Link: ok. <https://montgomeryperspective.com/2026/05/13/the-challenge-of-getting-to-eight/>
+- **Montgomery Perspective (Adam Pagnucco blog)**, *More Outrage Over Taxes: Top Stories, August 2026* (News). Sources. Link: ok. <https://montgomeryperspective.com/2026/09/04/more-outrage-over-taxes-top-stories-august-2026/>
+- **Montgomery Perspective (Adam Pagnucco blog)**, *Should We Make Property Tax Hikes Easier? Part Two* (News). Sources. Link: ok. <https://montgomeryperspective.com/2024/07/18/should-we-make-property-tax-hikes-easier-part-two/>
+- **Montgomery Perspective (Adam Pagnucco blog)**, *The Challenge of Getting to Eight* (News). Sources. Link: ok. <https://montgomeryperspective.com/2026/05/13/the-challenge-of-getting-to-eight/>
 
 **Research & associations**
 
@@ -1169,23 +1169,23 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Maryland State Department of Assessments and Taxation**, *Constant Yield Tax Rates* (State government). Sources. Link: ok. <https://dat.maryland.gov/realproperty/Pages/Constant-Yield-Tax-Rates.aspx>
 - **Maryland State Department of Assessments and Taxation**, *SDAT tax rates and homestead credit caps, 2025-26* (State government). Sources. Link: ok. <https://dat.maryland.gov/Documents/Accessible%20Documents/Real%20Property%20Reports/Tax%20Rates%20and%20Homestead%20Cap%20Percentages/County%20%26%20Municipal%20property%20tax%20rates%20%26%20Homestead%20Credit%20Caps%20in%20effect%20for%20July%201%2c%202025%20tax%20bills_0426-A%20%281%29.pdf>
 - **Maryland State Department of Assessments and Taxation**, *SDAT tax rates, 2023-24* (State government). Sources. Link: ok. <https://dat.maryland.gov/Documents/Accessible%20Documents/Real%20Property%20Reports/Tax%20Rates%20and%20Homestead%20Cap%20Percentages/County%20%26%20Municipal%20property%20tax%20rates%20in%20effect%20for%20July%201%2c%202023%20tax%20bills_0426-A.pdf>
-- **Maryland State Department of Assessments and Taxation**, *Tax Rates 2026-2027 - Tax Table & Homestead Credit Caps* (State government). Sources. Link: not found (404). <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20%26%20Homestead%20Credit%20Caps_July%202026_0926-A.pdf>
+- **Maryland State Department of Assessments and Taxation**, *Tax Rates 2026-2027 - Tax Table & Homestead Credit Caps* (State government). Sources. Link: ok. <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20&%20Homestead%20Credit%20Caps_July%202026_0726-A.pdf>
 
 ### Massachusetts (`/state/ma/`): 51 sources
 
 **Bills & legislative documents**
 
-- **Massachusetts General Court**, *Bill S.2902* (Bills & legislative documents). Sources. Link: no response. <https://malegislature.gov/Bills/194/S2902>
+- **Massachusetts General Court**, *Bill S.2902* (Bills & legislative documents). Sources. Link: ok. <https://malegislature.gov/Bills/194/S2902>
 - **Massachusetts General Court**, *Bill S.2917* (Bills & legislative documents). Sources. Link: ok. <https://malegislature.gov/Bills/194/S2917>
-- **Massachusetts General Court**, *Massachusetts Senate press release, property tax relief package (Jan. 15, 2026)* (Bills & legislative documents). Sources. Link: no response. <https://malegislature.gov/PressRoom/Detail?pressReleaseId=309>
+- **Massachusetts General Court**, *Massachusetts Senate press release, property tax relief package (Jan. 15, 2026)* (Bills & legislative documents). Sources. Link: ok. <https://malegislature.gov/PressRoom/Detail?pressReleaseId=309>
 - **Massachusetts General Court**, *Senate Journal, Jan. 15, 2026* (Bills & legislative documents). Sources. Link: ok. <https://malegislature.gov/Journal/Senate/194/1123/sj01152026_0100PM.pdf>
 
 **Constitution & statutes**
 
-- **Massachusetts General Court**, *General Law - Part I, Title IX, Chapter 58, Section 1A* (Constitution & statutes). Sources. Link: ok. <https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter58/Section1A>
+- **Massachusetts General Court**, *General Law - Part I, Title IX, Chapter 58, Section 1A* (Constitution & statutes). Sources. Link: no response. <https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter58/Section1A>
 - **Massachusetts General Court**, *General Law - Part I, Title IX, Chapter 59, Section 21C* (Constitution & statutes). Sources. Link: ok. <https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section21C>
 - **Massachusetts General Court**, *General Law - Part I, Title IX, Chapter 59, Section 5C* (Constitution & statutes). Sources. Link: ok. <https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter59/Section5C>
-- **Massachusetts General Court**, *General Law - Part I, Title VII, Chapter 40, Section 56* (Constitution & statutes). Sources. Link: ok. <https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40/Section56>
+- **Massachusetts General Court**, *General Law - Part I, Title VII, Chapter 40, Section 56* (Constitution & statutes). Sources. Link: no response. <https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40/Section56>
 - **Massachusetts General Court**, *General Law - Part I, Title VII, Chapter 44B, Section 3* (Constitution & statutes). Sources. Link: ok. <https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter44B/Section3>
 
 **Courts**
@@ -1210,7 +1210,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Citizens for Limited Taxation (Massachusetts)**, *Citizens for Limited Taxation (archived; ceased operations in 2022)* (Free-market groups & GOP caucuses). Sources. Link: ok. <https://cltg.org/>
+- **Citizens for Limited Taxation (Massachusetts)**, *Citizens for Limited Taxation (archived; ceased operations in 2022)* (Free-market groups & GOP caucuses). Sources. Link: no response. <https://cltg.org/>
 
 **Local government**
 
@@ -1392,7 +1392,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Minnesota Department of Revenue**, *Homeowner's Homestead Credit Refund* (State government). Sources. Link: ok. <https://www.revenue.state.mn.us/homeowners-homestead-credit-refund>
 - **Minnesota Department of Revenue**, *Minnesota Revenue announces guidance for one-time increase to homeowner refunds* (State government). Sources. Link: ok. <https://www.revenue.state.mn.us/press-release/2026-06-05/minnesota-revenue-announces-guidance-one-time-increase-homeowner-refunds>
 - **Minnesota Department of Revenue**, *Preliminary Property Tax Levies for 2026* (State government). Sources. Link: ok. <https://revenue.state.mn.us/press-release/2025-11-13/preliminary-property-tax-levies-2026>
-- **Minnesota Department of Revenue**, *Renter's Credit / Minnesota Department of Revenue* (State government). Sources. Link: ok. <https://www.revenue.state.mn.us/renters-credit>
+- **Minnesota Department of Revenue**, *Renter's Credit – Minnesota Department of Revenue* (State government). Sources. Link: ok. <https://www.revenue.state.mn.us/renters-credit>
 
 ### Mississippi (`/state/ms/`): 22 sources
 
@@ -1474,8 +1474,8 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Missouri Independent**, *Judge promises quick decision on challenge to Missouri property tax caps • Missouri Independent* (News). Sources. Link: ok. <https://missouriindependent.com/2026/07/30/judge-promises-quick-decision-on-challenge-to-missouri-property-tax-caps/>
 - **Missouri Independent**, *Judge rejects constitutional challenge to Missouri property tax caps tied to stadium bill* (News). Sources. Link: ok. <https://missouriindependent.com/?p=33472>
 - **Missouri Independent**, *Missouri governor allows more spending, property tax cap as he pursues stadium deal • Missouri Independent* (News). Sources. Link: ok. <https://missouriindependent.com/2025/06/05/missouri-governor-allows-more-spending-property-tax-cap-as-he-pursues-stadium-deal/>
-- **News Tribune (Jefferson City)**, *Aug. 4 Primary Results: Missouri Constitution Amendments / Jefferson City News-Tribune* (News). Sources. Link: ok. <https://www.newstribune.com/news/2026/aug/04/aug-4-primary-results-missouri-constitution-amendments/>
-- **News Tribune (Jefferson City)**, *Bernskoetter recognized for keeping Cole County off tax cap / Jefferson City News-Tribune* (News). Sources. Link: ok. <https://www.newstribune.com/news/2025/jun/08/bernskoetter-recognized-for-keeping-cole-county/>
+- **News Tribune (Jefferson City)**, *Aug. 4 Primary Results: Missouri Constitution Amendments – Jefferson City News-Tribune* (News). Sources. Link: ok. <https://www.newstribune.com/news/2026/aug/04/aug-4-primary-results-missouri-constitution-amendments/>
+- **News Tribune (Jefferson City)**, *Bernskoetter recognized for keeping Cole County off tax cap – Jefferson City News-Tribune* (News). Sources. Link: ok. <https://www.newstribune.com/news/2025/jun/08/bernskoetter-recognized-for-keeping-cole-county/>
 - **St. Louis Public Radio**, *Missouri legislature ends drama-reduced week with key agenda items now up to voters* (News). Sources. Link: ok. <https://www.stlpr.org/government-politics-issues/2026-05-15/missouri-legislature-ends-drama-reduced-week-with-key-agenda-items-now-up-to-voters>
 - **The Beacon (Kansas City)**, *Kansas City earnings tax renewed (The Beacon)* (News). Sources. Link: ok. <https://thebeaconnews.org/stories/2026/04/08/kansas-city-earnings-tax-renewed-results>
 
@@ -1567,17 +1567,17 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Nebraska Legislature**, *Neb. Rev. Stat. §13-3403* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=13-3403>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §13-3404* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=13-3404>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §13-3405* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=13-3405>
-- **Nebraska Legislature**, *Neb. Rev. Stat. §13-3406* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=13-3406>
+- **Nebraska Legislature**, *Neb. Rev. Stat. §13-3406* (Constitution & statutes). Sources. Link: no response. <https://nebraskalegislature.gov/laws/statutes.php?statute=13-3406>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §13-519* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=13-519>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §77-1631* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-1631>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §77-1633* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-1633>
-- **Nebraska Legislature**, *Neb. Rev. Stat. §77-201* (Constitution & statutes). Sources. Link: no response. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-201>
+- **Nebraska Legislature**, *Neb. Rev. Stat. §77-201* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-201>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §77-3442* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-3442>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §77-3444* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-3444>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §77-3501.01* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-3501.01>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §77-4212* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-4212>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §77-7305* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=77-7305>
-- **Nebraska Legislature**, *Neb. Rev. Stat. §79-1023* (Constitution & statutes). Sources. Link: no response. <https://nebraskalegislature.gov/laws/statutes.php?statute=79-1023>
+- **Nebraska Legislature**, *Neb. Rev. Stat. §79-1023* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=79-1023>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §79-3402* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=79-3402>
 - **Nebraska Legislature**, *Neb. Rev. Stat. §79-3405* (Constitution & statutes). Sources. Link: ok. <https://nebraskalegislature.gov/laws/statutes.php?statute=79-3405>
 
@@ -1588,7 +1588,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 **Free-market analysis**
 
 - **Americans for Prosperity-Nebraska**, *AFP-Nebraska Response to Pillen Tax Plan Press Conference* (Free-market analysis; July 18, 2024). What taxpayer groups say. Link: ok. <https://americansforprosperity.org/press-release/afp-nebraska-response-to-pillen-tax-plan-press-conference/>
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IN, NJ, OH, SD, TX, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IA, IN, NJ, OH, SD, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Platte Institute**, *How Lincoln Raised Property Taxes Without Raising Rates* (Free-market analysis; July 8, 2026). What taxpayer groups say, Sources. Link: ok. <https://platteinstitute.org/how-lincoln-raised-property-taxes-without-raising-rates/>
 - **Platte Institute**, *How Nebraska Can Improve Truth-in-Taxation: Lessons from Utah's Property Tax Reform* (Free-market analysis; September 16, 2025). What taxpayer groups say. Link: ok. <https://platteinstitute.org/how-nebraska-can-improve-truth-in-taxation-lessons-from-utahs-property-tax-reform/>
 - **Platte Institute**, *Nebraska Property Taxes Keep Rising Despite Tax Caps* (Free-market analysis; September 25, 2025). What taxpayer groups say. Link: ok. <https://platteinstitute.org/nebraska-property-taxes-keep-rising-despite-tax-caps/>
@@ -1616,7 +1616,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Nebraska Department of Revenue**, *2026 Household Income Table* (State government). Sources. Link: ok. <https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/2026%20Income%20Table.pdf>
 - **Nebraska Department of Revenue**, *2026 Nebraska Legislative Changes* (State government). Sources. Link: ok. <https://revenue.nebraska.gov/about/2026-nebraska-legislative-changes>
 - **Nebraska Department of Revenue**, *Table 3A 2015 - 2025 Annual and Cumulative % Change in Nebraska's Property Valuation & Taxes Levied by Local Governments and* (State government). Sources. Link: ok. <https://revenue.nebraska.gov/sites/default/files/doc/pad/research/annual-reports/2025/annrpt2025%20table%203.pdf>
-- **Nebraska Secretary of State**, *2026 Elections / Nebraska Secretary of State* (State government). Sources. Link: ok. <https://sos.nebraska.gov/elections>
+- **Nebraska Secretary of State**, *2026 Elections – Nebraska Secretary of State* (State government). Sources. Link: ok. <https://sos.nebraska.gov/elections>
 
 ### Nevada (`/state/nv/`): 17 sources
 
@@ -1719,7 +1719,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market analysis**
 
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IN, NE, OH, SD, TX, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IA, IN, NE, OH, SD, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Garden State Initiative**, *Governor's Budget Insufficient to Improve Business Climate, Won't Reduce Property Taxes* (Free-market analysis; Feb. 28, 2023). What taxpayer groups say. Link: ok. <https://www.gardenstateinitiative.org/press-release/gsis-egea-governors-budget-insufficient-to-improve-business-climate-wont-reduce-property-taxes/>
 - **Garden State Initiative**, *New Jersey needs a plan to slay its property tax dragon* (Free-market analysis; June 30, 2022). What taxpayer groups say, Sources. Link: ok. <https://www.gardenstateinitiative.org/op-ed/new-jersey-needs-a-plan-to-slay-its-property-tax-dragon/>
 - **Garden State Initiative**, *Rebalancing the Scales: How to Achieve a Fairer, More Transparent School Funding Formula in New Jersey* (Free-market analysis; Feb. 24, 2026). What taxpayer groups say. Link: ok. <https://www.gardenstateinitiative.org/app/uploads/2026/02/GSI-School-Funding-2.26.pdf>
@@ -1849,7 +1849,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Lincoln Institute of Land Policy**, *Lincoln Institute, assessment limits summary tables (2022)* (Research & associations). Sources. Also cited by CA, CT, FL, LA, MD, MI, SC. Link: ok. <https://www.lincolninst.edu/app/uploads/2024/12/assessment_limits_2022-3.xlsx>
 - **Lincoln Institute of Land Policy**, *Lincoln Institute, truth in taxation summary tables (2024)* (Research & associations). Sources. Also cited by DE, GA, IA, IL, KY, MD, MI, MN, MO, NC, ND, NE, NM, NV, OH, OK, OR, PA, RI, TN, TX, UT, VA, VT, WV. Link: ok. <https://www.lincolninst.edu/app/uploads/2024/10/truth_in_taxation_2024.xlsx>
 - **New York State School Boards Association**, *Voters approve 96% of school district budgets* (Research & associations). Sources. Link: ok. <https://www.nyssba.org/news/2026/05/20/press-releases/voters-approve-96-of-school-district-budgets/>
-- **Smith Moses (New York budget tracker)**, *Smith Moses budget tracker: STAR property tax relief, FY2027* (Research & associations). Sources. Link: blocked to scripts (403). <https://www.smithmoses.com/2026/budget/agency/star>
+- **Smith Moses (New York budget tracker)**, *Smith Moses budget tracker: STAR property tax relief, FY2027* (Research & associations). Sources. Link: HTTP 429. <https://www.smithmoses.com/2026/budget/agency/star>
 
 **State government**
 
@@ -2038,7 +2038,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Americans for Prosperity-Ohio**, *AFP-OH Applauds Ohio House for Overriding Property Tax Veto, Rallies Support Ahead of Senate Vote* (Free-market analysis; July 21, 2025). What taxpayer groups say. Link: ok. <https://americansforprosperity.org/press-release/afp-oh-applauds-ohio-house-for-overriding-property-tax-veto-rallies-support-ahead-of-senate-vote/>
 - **Americans for Prosperity-Ohio**, *AFP-OH Statement on House Passage of Property Tax Reform Bills HB 186 and HB 335* (Free-market analysis; Oct. 22, 2025). What taxpayer groups say. Link: ok. <https://americansforprosperity.org/press-release/afp-oh-statement-on-house-passage-of-property-tax-reform-bills-hb-186-and-hb-335/>
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IN, NE, NJ, SD, TX, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IA, IN, NE, NJ, SD, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **The Buckeye Institute**, *The Buckeye Institute Offers 10 Specific Recommendations to Lower Property Taxes* (Free-market analysis; July 23, 2025). What taxpayer groups say, Sources. Link: ok. <https://www.buckeyeinstitute.org/research/detail/the-buckeye-institute-offers-10-specific-recommendations-to-lower-property-taxes>
 - **The Buckeye Institute**, *The Buckeye Institute: Policies in Ohio HB 344 Increase Property Tax Transparency* (Free-market analysis; Feb. 6, 2024). What taxpayer groups say. Link: ok. <https://www.buckeyeinstitute.org/research/detail/the-buckeye-institute-policies-in-ohio-hb-344-increase-property-tax-transparency>
 - **The Buckeye Institute (State Policy Network affiliate)**, *Buckeye Institute Recommended Policies to Lower Property Taxes Signed into Law* (Free-market analysis; Dec. 19, 2025). What taxpayer groups say, Sources. Link: ok. <https://www.buckeyeinstitute.org/research/detail/buckeye-institute-recommended-policies-to-lower-property-taxes-signed-into-law>
@@ -2101,10 +2101,10 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market analysis**
 
-- **Oklahoma Council of Public Affairs**, *How Oklahoma can deliver property-tax relief the smart way* (Free-market analysis; November 11, 2025). What taxpayer groups say, Sources. Link: ok. <https://ocpathink.org/post/analysis/how-oklahoma-can-deliver-property-tax-relief-the-smart-way>
-- **Oklahoma Council of Public Affairs**, *Lawmakers differ on reining in inflated tax bills* (Free-market analysis; June 8, 2022). What taxpayer groups say. Link: ok. <https://ocpathink.org/post/independent-journalism/lawmakers-differ-on-reining-in-inflated-tax-bills>
-- **Oklahoma Council of Public Affairs**, *Oklahoma schools with sky-high per-student funding are sitting on millions in reserves—and aren't necessarily producing the highest academic results* (Free-market analysis; September 15, 2026). What taxpayer groups say. Link: ok. <https://ocpathink.org/post/independent-journalism/oklahoma-schools-with-sky-high-per-student-funding-are-sitting-on-millions-in-reserves-and-arent-necessarily-producing-the-highest-academic-results>
-- **Oklahoma Council of Public Affairs (State Policy Network affiliate)**, *Judges and property taxes: What Oklahoma voters should know about SQ 845 and SQ 847* (Free-market analysis; September 15, 2026). What taxpayer groups say. Link: ok. <https://ocpathink.org/post/analysis/judges-and-property-taxes-what-oklahoma-voters-should-know-about-sq-845-and-sq-847>
+- **Oklahoma Council of Public Affairs**, *How Oklahoma can deliver property-tax relief the smart way* (Free-market analysis; November 11, 2025). What taxpayer groups say, Sources. Link: blocked to scripts (403). <https://ocpathink.org/post/analysis/how-oklahoma-can-deliver-property-tax-relief-the-smart-way>
+- **Oklahoma Council of Public Affairs**, *Lawmakers differ on reining in inflated tax bills* (Free-market analysis; June 8, 2022). What taxpayer groups say. Link: blocked to scripts (403). <https://ocpathink.org/post/independent-journalism/lawmakers-differ-on-reining-in-inflated-tax-bills>
+- **Oklahoma Council of Public Affairs**, *Oklahoma schools with sky-high per-student funding are sitting on millions in reserves—and aren't necessarily producing the highest academic results* (Free-market analysis; September 15, 2026). What taxpayer groups say. Link: blocked to scripts (403). <https://ocpathink.org/post/independent-journalism/oklahoma-schools-with-sky-high-per-student-funding-are-sitting-on-millions-in-reserves-and-arent-necessarily-producing-the-highest-academic-results>
+- **Oklahoma Council of Public Affairs (State Policy Network affiliate)**, *Judges and property taxes: What Oklahoma voters should know about SQ 845 and SQ 847* (Free-market analysis; September 15, 2026). What taxpayer groups say. Link: blocked to scripts (403). <https://ocpathink.org/post/analysis/judges-and-property-taxes-what-oklahoma-voters-should-know-about-sq-845-and-sq-847>
 - **Oklahoma Senate Republicans**, *Standridge Champions Bills to Lower Property Taxes* (Free-market analysis; Jan. 27, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.oksenate.gov/press-releases/standridge-champions-bills-lower-property-taxes>
 
 **News**
@@ -2211,30 +2211,30 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Bills & legislative documents**
 
-- **Pennsylvania General Assembly**, *HB 1649 (2025-26) bill history* (Bills & legislative documents). Sources. Link: no response. <https://www.palegis.us/legislation/bills/2025/hb1649>
+- **Pennsylvania General Assembly**, *HB 1649 (2025-26) bill history* (Bills & legislative documents). Sources. Link: ok. <https://www.palegis.us/legislation/bills/2025/hb1649>
 - **Pennsylvania General Assembly**, *HB 310 (2025-26) bill history* (Bills & legislative documents). Sources. Link: ok. <https://www.palegis.us/legislation/bills/2025/hb310>
 - **Pennsylvania General Assembly**, *SB 962 (2025-26) bill history* (Bills & legislative documents). Sources. Link: ok. <https://www.palegis.us/legislation/bills/2025/sb962>
-- **Pennsylvania Independent Fiscal Office**, *IFO: Recent County Reassessment Outcomes (Sept. 2026)* (Bills & legislative documents). Sources. Link: ok. <https://www.ifo.state.pa.us/releases/963/Recent-County-Reassessment-Outcomes/>
-- **Pennsylvania Independent Fiscal Office**, *IFO: School District Property Tax Update* (Bills & legislative documents). Sources. Link: ok. <https://www.ifo.state.pa.us/releases/935/School-District-Property-Tax-Update/>
-- **Pennsylvania Local Government Commission**, *Local Government Commission* (Bills & legislative documents). Sources. Link: no response. <https://www.lgc.state.pa.us/incorpCountyCode.cfm>
+- **Pennsylvania Independent Fiscal Office**, *IFO: Recent County Reassessment Outcomes (Sept. 2026)* (Bills & legislative documents). Sources. Link: no response. <https://www.ifo.state.pa.us/releases/963/Recent-County-Reassessment-Outcomes/>
+- **Pennsylvania Independent Fiscal Office**, *IFO: School District Property Tax Update* (Bills & legislative documents). Sources. Link: no response. <https://www.ifo.state.pa.us/releases/935/School-District-Property-Tax-Update/>
+- **Pennsylvania Local Government Commission**, *Local Government Commission* (Bills & legislative documents). Sources. Link: ok. <https://www.lgc.state.pa.us/incorpCountyCode.cfm>
 
 **Constitution & statutes**
 
 - **FindLaw (Thomson Reuters)**, *16 P.S. §4980.2 (second class county reassessment limit)* (Constitution & statutes). Sources. Link: blocked to scripts (403). <https://codes.findlaw.com/pa/title-16-ps-counties/pa-st-sect-16-4980-2/>
 - **Pennsylvania General Assembly**, *53 Pa.C.S. §2962 (home rule limitations)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53&div=0&chapter=29&section=62&subsctn=0>
 - **Pennsylvania General Assembly**, *53 Pa.C.S. §8586 (homestead exclusion limits)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53&div=0&chapter=85&section=86&subsctn=0>
-- **Pennsylvania General Assembly**, *53 Pa.C.S. §8801 (scope of Consolidated County Assessment Law)* (Constitution & statutes). Sources. Link: no response. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53&div=0&chapter=88&section=1&subsctn=0>
+- **Pennsylvania General Assembly**, *53 Pa.C.S. §8801 (scope of Consolidated County Assessment Law)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53&div=0&chapter=88&section=1&subsctn=0>
 - **Pennsylvania General Assembly**, *53 Pa.C.S. §8823 (reassessment rollback)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=53&div=0&chapter=88&section=23&subsctn=0>
-- **Pennsylvania General Assembly**, *8 Pa.C.S. §1302 (borough taxes)* (Constitution & statutes). Sources. Link: no response. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=8&div=0&chapter=13&section=2&subsctn=0>
-- **Pennsylvania General Assembly**, *Act 14 of 2024 (County Code, Title 16)* (Constitution & statutes). Sources. Link: no response. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&SessInd=0&ActNum=0014>
+- **Pennsylvania General Assembly**, *8 Pa.C.S. §1302 (borough taxes)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=8&div=0&chapter=13&section=2&subsctn=0>
+- **Pennsylvania General Assembly**, *Act 14 of 2024 (County Code, Title 16)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2024&SessInd=0&ActNum=0014>
 - **Pennsylvania General Assembly**, *Act 20 of 2026* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information?ActNum=20&SessInd=0&SessYr=2026>
 - **Pennsylvania General Assembly**, *Act 67 of 2015 (Third Class City Code)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2015&SessInd=0&ActNum=0067>
-- **Pennsylvania General Assembly**, *Act 7 of 2026 (First Class Township Code, Title 73)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&SessInd=0&ActNum=0007>
+- **Pennsylvania General Assembly**, *Act 7 of 2026 (First Class Township Code, Title 73)* (Constitution & statutes). Sources. Link: no response. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2026&SessInd=0&ActNum=0007>
 - **Pennsylvania General Assembly**, *Local Tax Enabling Act (Act 511 of 1965)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1965&SessInd=0&ActNum=0511>
 - **Pennsylvania General Assembly**, *Pennsylvania Constitution, art. VIII §2* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=00&div=0&chapter=8&section=2&subsctn=0>
 - **Pennsylvania General Assembly**, *Public School Code (Act 14 of 1949)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1949&SessInd=0&ActNum=0014>
 - **Pennsylvania General Assembly**, *Second Class Township Code (Act 69 of 1933)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1933&SessInd=0&ActNum=0069>
-- **Pennsylvania General Assembly**, *Tax Reform Code of 1971 (PURTA, Article XI-A)* (Constitution & statutes). Sources. Link: no response. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1971&SessInd=0&ActNum=0002>
+- **Pennsylvania General Assembly**, *Tax Reform Code of 1971 (PURTA, Article XI-A)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=1971&SessInd=0&ActNum=0002>
 - **Pennsylvania General Assembly**, *Taxpayer Relief Act (Act 1 of 2006, Special Session 1)* (Constitution & statutes). Sources. Link: ok. <https://www.palegis.us/statutes/unconsolidated/law-information/view-statute?txtType=PDF&SessYr=2006&SessInd=1&ActNum=0001>
 
 **Federal government & data**
@@ -2292,13 +2292,13 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Bills & legislative documents**
 
-- **Rhode Island General Assembly**, *H 7047 (2026), text* (Bills & legislative documents). Sources. Link: ok. <https://webserver.rilegislature.gov/BillText26/HouseText26/H7047.htm>
+- **Rhode Island General Assembly**, *H 7047 (2026), text* (Bills & legislative documents). Sources. Link: no response. <https://webserver.rilegislature.gov/BillText26/HouseText26/H7047.htm>
 - **Rhode Island General Assembly**, *H 7299 (2026), text* (Bills & legislative documents). Sources. Link: no response. <https://webserver.rilegislature.gov/BillText26/HouseText26/H7299.htm>
 - **Rhode Island General Assembly**, *House Fiscal Advisory Staff: State Aid to Local Governments (2025)* (Bills & legislative documents). Sources. Link: ok. <https://rilegislature.gov/housefiscalreport/2020/Local%20Aid%202025%20Edition.pdf>
 
 **Constitution & statutes**
 
-- **Rhode Island General Assembly**, *R.I. Gen. Laws §44-33-9 (property tax relief credit)* (Constitution & statutes). Sources. Link: no response. <http://webserver.rilegislature.gov/Statutes/TITLE44/44-33/44-33-9.htm>
+- **Rhode Island General Assembly**, *R.I. Gen. Laws §44-33-9 (property tax relief credit)* (Constitution & statutes). Sources. Link: ok. <http://webserver.rilegislature.gov/Statutes/TITLE44/44-33/44-33-9.htm>
 - **Rhode Island General Assembly**, *R.I. Gen. Laws §44-5-11.18 (Providence classification)* (Constitution & statutes). Sources. Link: ok. <https://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-11.18.htm>
 - **Rhode Island General Assembly**, *R.I. Gen. Laws §44-5-2 (levy cap)* (Constitution & statutes). Sources. Link: ok. <http://webserver.rilegislature.gov/Statutes/TITLE44/44-5/44-5-2.htm>
 
@@ -2325,8 +2325,8 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Bloomberg Law**, *‘Taylor Swift Tax’ Draws Suit From Rhode Island Homeowners (1)* (News). Sources. Link: ok. <https://news.bloomberglaw.com/daily-tax-report/taylor-swift-tax-draws-first-suit-from-rhode-island-homeowners>
 - **Boston Globe**, *Mayor Smiley unveils proposed FY2027 Providence budget with lowest spending growth in at least five years* (News). Sources. Link: ok. <https://www.bostonglobe.com/2026/04/16/metro/providence-smiley-fy2027-budget/>
-- **Brown Daily Herald**, *Five takeaways from Providence’s PILOT agreements with local colleges and universities* (News). Sources. Link: HTTP 500. <https://www.browndailyherald.com/article/2024/11/five-takeaways-from-providences-pilot-agreements-with-local-colleges-and-universities>
-- **Brown Daily Herald**, *Lifespan, soon Brown University Health, agrees to $1.5m PILOT* (News). Sources. Link: HTTP 500. <https://www.browndailyherald.com/article/2024/10/lifespan-soon-brown-university-health-agrees-to-pay-15-million-to-city-in-lieu-of-taxes>
+- **Brown Daily Herald**, *Five takeaways from Providence’s PILOT agreements with local colleges and universities* (News). Sources. Link: ok. <https://www.browndailyherald.com/article/2024/11/five-takeaways-from-providences-pilot-agreements-with-local-colleges-and-universities>
+- **Brown Daily Herald**, *Lifespan, soon Brown University Health, agrees to $1.5m PILOT* (News). Sources. Link: ok. <https://www.browndailyherald.com/article/2024/10/lifespan-soon-brown-university-health-agrees-to-pay-15-million-to-city-in-lieu-of-taxes>
 - **Providence Business News**, *Providence City Council leaders, Smiley agree to seek 5.85% tax levy hike* (News). Sources. Link: ok. <https://pbn.com/providence-city-council-leaders-smiley-agree-to-seek-5-85-tax-levy-hike/>
 - **WPRI 12 (Providence)**, *‘Taylor Swift tax’ goes into effect in Rhode Island. Here’s how many could pay* (News). Sources. Link: ok. <https://www.wpri.com/target-12/taylor-swift-tax-goes-into-effect-in-rhode-island-heres-how-many-could-pay/amp/>
 
@@ -2396,7 +2396,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **South Carolina Department of Revenue**, *SCDOR: 2026 legislative update (IL 26-23)* (State government). Sources. Link: ok. <https://www.dor.sc.gov/sites/dor/files/policies/IL26-23.pdf>
 - **South Carolina Department of Revenue**, *SCDOR: property tax exemptions* (State government). Sources. Link: ok. <https://www.dor.sc.gov/property/property-tax-exemptions>
-- **South Carolina Revenue and Fiscal Affairs Office**, *Property Tax Reimbursement Projections / South Carolina Revenue & Fiscal Affairs Office* (State government). Sources. Link: ok. <https://www.rfa.sc.gov/resources/local-government/property-tax-reports/property-tax-reimbursement-projections>
+- **South Carolina Revenue and Fiscal Affairs Office**, *Property Tax Reimbursement Projections – South Carolina Revenue & Fiscal Affairs Office* (State government). Sources. Link: ok. <https://www.rfa.sc.gov/resources/local-government/property-tax-reports/property-tax-reimbursement-projections>
 - **South Carolina Revenue and Fiscal Affairs Office**, *RFA: Homestead Exemption Fund (Tier III) revenues and expenditures* (State government). Sources. Link: ok. <https://rfa.sc.gov/media/11411>
 - **South Carolina Revenue and Fiscal Affairs Office**, *RFA: Trust Fund for Tax Relief projections* (State government). Sources. Link: ok. <https://rfa.sc.gov/media/11413>
 
@@ -2420,7 +2420,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Americans for Prosperity-South Dakota**, *AFP-SD Issues Fresh Call for Tax Transparency Legislation on Filing Day* (Free-market analysis; April 15, 2026). What taxpayer groups say. Link: HTTP 301. <https://americansforprosperity.org/press-release/afp-sd-issues-fresh-call-for-tax-transparency-legislation-on-filing-day/>
 - **Americans for Prosperity-South Dakota**, *AFP-South Dakota Criticizes House Defeat of Senate Bill 85* (Free-market analysis; Feb. 4, 2026). What taxpayer groups say, Sources. Link: ok. <https://americansforprosperity.org/press-release/afp-south-dakota-criticizes-house-defeat-of-senate-bill-85/>
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IN, NE, NJ, OH, TX, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IA, IN, NE, NJ, OH, TX, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **South Dakota Legislature**, *Comprehensive Property Tax Task Force Announces Recommendations* (Free-market analysis; Oct. 24, 2025). What taxpayer groups say, Sources. Link: ok. <https://mylrc.sdlegislature.gov/api/Documents/PressRelease/287260.pdf>
 - **Tax Foundation**, *2026 State Tax Competitiveness Index* (Free-market analysis; Oct. 30, 2025). What taxpayer groups say, Sources. Link: ok. <https://taxfoundation.org/location/south-dakota/>
 - **Tax Foundation**, *Excise Taxes Cannot Replace Property Taxes* (Free-market analysis; Dec. 15, 2025). What taxpayer groups say, Sources. Link: ok. <https://taxfoundation.org/blog/excise-taxes-cannot-replace-property-taxes/>
@@ -2523,7 +2523,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 **Free-market analysis**
 
 - **Americans for Prosperity-Texas**, *AFP-Texas Launches Task Force of Local Officials for Property Tax Reform* (Free-market analysis; March 11, 2026). What taxpayer groups say. Link: ok. <https://americansforprosperity.org/press-release/afp-texas-launches-task-force-of-local-officials-for-property-tax-reform/>
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IN, NE, NJ, OH, SD, WY. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IA, IN, NE, NJ, OH, SD, WY. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Tax Foundation**, *2026 State Tax Competitiveness Index* (Free-market analysis; Oct. 30, 2025). What taxpayer groups say, Sources. Also cited by UT, VT. Link: ok. <https://taxfoundation.org/research/all/state/2026-state-tax-competitiveness-index/>
 - **Texas Public Policy Foundation**, *Just the Facts: Local Government Spending* (Free-market analysis; Aug. 10, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.texaspolicy.com/just-the-facts-local-government-spending/>
 - **Texas Public Policy Foundation**, *Just the Facts: Property Taxes in Texas' Most Populous Cities, Counties, and School Districts 4th Edition* (Free-market analysis; April 3, 2026). What taxpayer groups say. Link: ok. <https://www.texaspolicy.com/just-the-facts-property-taxes-in-texas-most-populous-cities-counties-and-school-districts-4th-edition/>
@@ -2682,7 +2682,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 **Free-market analysis**
 
 - **Jefferson Forum**, *Data Center Misinformation is Killing the Golden Goose* (Free-market analysis; August 15, 2026). What taxpayer groups say. Link: ok. <https://www.jeffersonforum.org/data-center-misinformation-is-killing-the-golden-goose/>
-- **Jefferson Forum**, *First They Came for the Data Centers, But Will It Stop There?* (Free-market analysis; March 1, 2026). What taxpayer groups say. Link: ok. <https://www.jeffersonforum.org/first-they-came-for-the-data-centers-but-will-it-stop-there/>
+- **Jefferson Forum**, *First They Came for the Data Centers, But Will It Stop There?* (Free-market analysis; March 1, 2026). What taxpayer groups say. Link: no response. <https://www.jeffersonforum.org/first-they-came-for-the-data-centers-but-will-it-stop-there/>
 - **Thomas Jefferson Institute for Public Policy**, *It's Car Tax Day, Let's Move Forward on Governor Gilmore's 'No Car Tax' Pledge* (Free-market analysis; October 7, 2024). What taxpayer groups say, Sources. Link: ok. <https://www.thomasjeffersoninst.org/its-car-tax-day-lets-move-forward-on-governor-gilmores-no-car-tax-pledge/>
 - **Thomas Jefferson Institute for Public Policy (merged into the Jefferson Forum in 2026)**, *Standard Deductions, Opportunity Scholarships and Car Taxes: Gov. Youngkin Proposes Three of TJI's Key Policy Priorities* (Free-market analysis; December 19, 2024). What taxpayer groups say. Link: ok. <https://www.thomasjeffersoninst.org/standard-deductions-opportunity-scholarships-and-car-taxes-gov-youngkin-proposes-three-of-tjis-key-policy-priorities/>
 - **Virginia House Republicans**, *House Republicans Roll Out Affordability Done Right Agenda to Lower Costs for Virginians* (Free-market analysis; January 19, 2026). What taxpayer groups say. Link: ok. <https://virginiahouse.gop/2026/01/19/house-republicans-roll-out-affordability-done-right-agenda-to-lower-costs-for-virginians/>
@@ -2879,10 +2879,10 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market analysis**
 
-- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IN, NE, NJ, OH, SD, TX. Link: not found (404). <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
+- **Common Sense Institute**, *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market analysis; August 6, 2026). What taxpayer groups say, Sources. Also cited by CO, GA, IA, IN, NE, NJ, OH, SD, TX. Link: ok. <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
 - **Mountain States Policy Center**, *Ballot Guide 2026: Wyoming's Initiative 1 (Property taxes)* (Free-market analysis; October 6, 2026). What taxpayer groups say. Link: ok. <https://www.mountainstatespolicy.org/post/ballot-guide-2026-wyoming-s-initiative-1>
 - **Mountain States Policy Center**, *Wyoming property tax relief law won’t stop bills from rising* (Free-market analysis; April 3, 2025). What taxpayer groups say. Link: ok. <https://www.mountainstatespolicy.org/post/wyoming-property-tax-relief-law-won-t-stop-bills-from-rising>
-- **Republican Party of Wyoming (state party)**, *Wyoming Republican Party backs property tax cut ballot initiative* (Free-market analysis; September 22, 2026). What taxpayer groups say. Link: HTTP 429. <https://www.wyomingnews.com/news/elections/wyoming-republican-party-backs-property-tax-cut-ballot-initiative/article_a8dff312-4616-467c-a20b-7c7dd3c1ea22.html>
+- **Republican Party of Wyoming (state party)**, *Wyoming Republican Party backs property tax cut ballot initiative* (Free-market analysis; September 22, 2026). What taxpayer groups say. Link: HTTP 500. <https://www.wyomingnews.com/news/elections/wyoming-republican-party-backs-property-tax-cut-ballot-initiative/article_a8dff312-4616-467c-a20b-7c7dd3c1ea22.html>
 - **Tax Foundation**, *Wyoming Voters to Consider Property Tax Changes, but Sound Property Tax Relief Is Not on the Ballot* (Free-market analysis; September 12, 2024). What taxpayer groups say. Link: ok. <https://taxfoundation.org/blog/wyoming-property-tax-ballot-measure/>
 - **Wyoming Freedom Caucus (Republican legislative caucus)**, *Wyoming Freedom Caucus calls for more tax cuts* (Free-market analysis; November 3, 2025). What taxpayer groups say. Link: ok. <https://newslj.com/wyoming-freedom-caucus-calls-more-tax-cuts>
 - **Wyoming Liberty Group**, *WY 2026 HJ 4 - Residential Property Tax Value – Constitutional Amendment* (Free-market analysis; February 11, 2026). What taxpayer groups say, Sources. Link: ok. <https://wyliberty.org/blog/political-perspectives/wy-2026-hj-4-residential-property-tax-value-constitutional-amendment>
@@ -3648,7 +3648,7 @@ Organizations, publications and official bodies the state text names, usually as
 
 ## 6a. Citations in the text without a linked document
 
-Every text field of every state (rule explanations, loopholes, reforms, notes, ballot text) was scanned for court cases (a "v." pattern), bill and resolution numbers, session laws, statute citations and ballot-measure numbers, and for named sources such as Ballotpedia, ALEC, Cato, AARP, NCSL, ITEP, polls and newspapers. Each hit was tested against that state's linked titles and addresses and its recorded authorities (section 5). The full index, matched and unmatched, is `cited_in_text.csv`: 10 court cases (8 unmatched), 328 bill or resolutions (141 unmatched), 64 session laws (20 unmatched), 67 statutes (17 unmatched), 109 ballot measures (69 unmatched), 162 named sources (34 unmatched). "Unmatched" means the number or name appears nowhere in that state's linked sources; the claim may still rest on a linked document that describes it in other words (a bill summary that gives no bill number, a news story about a measure).
+Every text field of every state (rule explanations, loopholes, reforms, notes, ballot text) was scanned for court cases (a "v." pattern), bill and resolution numbers, session laws, statute citations and ballot-measure numbers, and for named sources such as Ballotpedia, ALEC, Cato, AARP, NCSL, ITEP, polls and newspapers. Each hit was tested against that state's linked titles and addresses and its recorded authorities (section 5). The full index, matched and unmatched, is `cited_in_text.csv`: 10 court cases (9 unmatched), 328 bill or resolutions (141 unmatched), 64 session laws (20 unmatched), 67 statutes (17 unmatched), 109 ballot measures (69 unmatched), 162 named sources (33 unmatched). "Unmatched" means the number or name appears nowhere in that state's linked sources; the claim may still rest on a linked document that describes it in other words (a bill summary that gives no bill number, a news story about a measure).
 
 **Court cases named in the text**
 
@@ -3656,7 +3656,7 @@ Every text field of every state (rule explanations, loopholes, reforms, notes, b
 - *Brigham v. State*: /state/vt/ (Reforms). No linked document names it; the case is cited from the text alone.
 - *Cal. Cannabis Coalition v. City of Upland*: /state/ca/ (rule row "Supermajority"). No linked document names it; the case is cited from the text alone.
 - *LeMieux v. Evers*: /state/wi/ (rule row "Spending limit", Loopholes, Reforms). No linked document names it; the case is cited from the text alone.
-- *Legislature v. Weber*: /state/ca/ (Reforms). A linked source names it.
+- *Legislature v. Weber*: /state/ca/ (Reforms). No linked document names it; the case is cited from the text alone.
 - *Rand v. State*: /state/nh/ (rule row "Statewide property tax"). A linked source names it.
 - *Robinson v. Cahill*: /state/nj/ (Reforms). No linked document names it; the case is cited from the text alone.
 - *Tyler v. Hennepin County*: /state/ca/ (What taxpayer groups say). No linked document names it; the case is cited from the text alone.
@@ -3712,7 +3712,7 @@ Every text field of every state (rule explanations, loopholes, reforms, notes, b
 - ballot: Issue 3, SJR 15, Amendment 3, Amendment 2, Amendment 1, SB 3219, Amendment 6, Amendment 9, HB 1089, Question 847, SJR 39, SQ 844, SJR 2, Initiative 1
 - related: Prop 43, Prop 316, Question 5, Measure 1
 
-**Named sources with no linked document from the same organization**: poll (/state/ar/); poll (/state/fl/); ITEP (/state/la/); Joint Committee (/state/ma/); poll (/state/mt/); poll (/state/ne/); poll (/state/nh/); poll (/state/nc/); Department of Revenue (/state/or/); Auditor (/state/ri/); Wall Street Journal (/state/tn/); poll (/state/tn/); League of Cities (/state/ut/); AARP (/state/ut/); Department of Revenue (/state/wa/); Bloomberg (/state/wa/); Department of Revenue (/state/wy/); fiscal note (/state/ballot/); Tax Foundation (/state/defs/); ALEC (/state/defs/); Cato (/state/defs/). "Census" mentions are left out here because the Census series are listed in section 1. A "poll" entry means the text reports a poll result.
+**Named sources with no linked document from the same organization**: poll (/state/ar/); poll (/state/fl/); ITEP (/state/la/); Joint Committee (/state/ma/); poll (/state/mt/); poll (/state/ne/); poll (/state/nh/); poll (/state/nc/); Auditor (/state/ri/); Wall Street Journal (/state/tn/); poll (/state/tn/); League of Cities (/state/ut/); AARP (/state/ut/); Department of Revenue (/state/wa/); Bloomberg (/state/wa/); Department of Revenue (/state/wy/); fiscal note (/state/ballot/); Tax Foundation (/state/defs/); ALEC (/state/defs/); Cato (/state/defs/). "Census" mentions are left out here because the Census series are listed in section 1. A "poll" entry means the text reports a poll result.
 
 The home page, `/learn/`, `/ballot/` and `/compare/` were scanned the same way. They name Amendments 1 to 3, 6 and 9, Issue 3, Measure 1 and Questions 5 and 847, each a measure on a state page whose sources it matches, and the Arkansas Supreme Court (from the Arkansas page). `/research/` names the data series in section 1 and the groups in section 3.
 
@@ -3740,7 +3740,7 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
 
 ## 9. Sources off the site: consulted or removed
 
-**Searched or read in this session and not cited.** Every address below appears in the session transcript and is not on the site. "Search result" means the address was returned by a web search and was not opened; "read" means it was fetched or opened.
+**Searched or read in this session and not cited.** Every address below appears in the session transcript and is not on the site. "Search result" means the address was returned by a web search; it was not opened unless marked "opened later in the session". "Read" means it was fetched or opened.
 
 - 2026-12-13, read: Wyoming Legislature enrolled acts 2024 HB 45, 2025 SF 69 and 2026 HB 45 (wyoleg.gov/2024/Enroll/HB0045.pdf and the like), checked against the Wyoming text.
 - 2026-12-13, search "Wyoming Initiative 1 property tax results November 2026 votes against": 14 results not cited:
@@ -3785,7 +3785,7 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
   - <https://www.wyoleg.gov/Legislation/2026/HB0124>
 - 2026-12-28, search "Florida Department of Revenue Save Our Homes cap history percentage by year table": 17 results not cited:
   - Report Assessment: <https://edr.state.fl.us/Content/special-research-projects/property-tax-study/Report-Assessment.pdf>
-  - files.scpafl.org: <https://files.scpafl.org/files/Public/HISTORICALVALUES/SOHHistoryChart.pdf>
+  - files.scpafl.org: <https://files.scpafl.org/files/Public/HISTORICALVALUES/SOHHistoryChart.pdf> (opened later in the session)
   - floridarevenue.com: <https://floridarevenue.com/PROPERTY/DOCUMENTS/jat.pdf>
   - assessment caps: <https://pbcpao.gov/assessment-caps.htm>
   - SAVE OUR HOMES: <https://scpafl.org/information/exemptions/save-our-homes>
@@ -3809,9 +3809,12 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
 
 - Florida: *statutes index (App mode Display Statute)* (Constitution & statutes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/FL.py`. <http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0200/Sections/0200.065.html>
 - Idaho: *HB292-Synopsis-for-home-page-04-18.pdf* (Local government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/ID.py`. <https://adacounty.id.gov/wp-content/uploads/2023/04/HB292-Synopsis-for-home-page-04-18.pdf>
+- Colorado, Georgia, Indiana, Nebraska, New Jersey, Ohio, South Dakota, Texas, Wyoming: *Iowa Leads the Nation in Property Tax Relief: Ranking State Reforms of the Past Decade* (Free-market groups & GOP caucuses). Workbook: 50-state matrix, Analyses, Sources. No patch file names the address. <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade>
 - Georgia: *Georgia Property Owners Receive Tax Break* (Research & associations). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/GA.py`. <https://atlantarealtors.com/resources/news/detail/georgia-property-owners-receive-tax-break>
 - Ohio: *Section 1313.36 - Ohio Revised Code* (Bills & legislative documents). Workbook: 50-state matrix, Sources. No patch file names the address. <https://codes.ohio.gov/ohio-revised-code/section-1313.36>
 - Montana: *montana-supreme-court-sides-with-state-orders-counties-levy-full-statewide-school-mills* (News). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MT.py`. <https://dailymontanan.com/2023/11/28/montana-supreme-court-sides-with-state-orders-counties-levy-full-statewide-school-mills/>
+- Maryland: *Tax Rates 2026-2027 - Tax Table & Homestead Credit Caps* (State government). Workbook: 50-state matrix, Sources. No patch file names the address. <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20%26%20Homestead%20Credit%20Caps_July%202026_0926-A.pdf>
+- Florida: *truth-in-property-taxation-can-be-hard-to-come-by-3* (Free-market groups & GOP caucuses). Workbook: 50-state matrix, Analyses, Sources. No patch file names the address. <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-3>
 - Missouri: *Missouri House of Representatives FOR IMMEDIATE RELEASE:* (Bills & legislative documents). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MO.py`. <https://house.mo.gov/PressRelease.aspx?prid=89>
 - Florida: *2026 Florida Amendment Guide* (Free-market groups & GOP caucuses). Workbook: 50-state matrix, Analyses, Sources. Patch: `deliverables/audit-integration/patches/FL.py`. <https://jamesmadison.org/2026-florida-amendment-guide/>
 - Kentucky: *section-132-017* (Courts & legal codes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/KY.py`. <https://law.justia.com/codes/kentucky/chapter-132/section-132-017/>
@@ -3823,10 +3826,12 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
 - Arkansas: *Arkansas SJR16 | AN AMENDMENT TO THE ARKANSAS CONSTI…* (Courts & legal codes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/AR.py`. <https://policyrisk.com/state-bill/AR-SJR16-2025>
 - Delaware: *New Castle County Budget Archives* (News). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/DE.py`. <https://townsquaredelaware.com/tag/new-castle-county-budget/>
 - Alaska: *Anchorage Daily News* (News). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/AK.py`. <https://www.adn.com/article/20160405/anchorage-voters-support-tax-cap-initiative-and-marijuana-taxes>
+- Indiana: *STATE OF INDIANA DEPARTMENT OF LOCAL GOVERNMENT FINANCE* (State government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/IN.py`. <https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions,-Credits,-and-Exemptions.pdf>
 - Maine, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nevada, New Mexico, New York, Rhode Island, South Dakota, Washington, West Virginia, Wisconsin: *levy limits 2022.xlsx* (Research & associations). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MS.py`. <https://www.lincolninst.edu/app/uploads/2024/12/levy_limits_2022.xlsx>
 - Wisconsin: *revenue and expenditure limits 2022.xlsx* (Research & associations). Workbook: 50-state matrix, Sources. No patch file names the address. <https://www.lincolninst.edu/app/uploads/2024/12/revenue_and_expenditure_limits_2022.xlsx>
 - Oklahoma, Wisconsin: *Understanding state property tax limits* (title taken from the address). Workbook: 50-state matrix. No patch file names the address. <https://www.lincolninst.edu/publications/policy-downloads/understanding-state-property-tax-limits/>
 - Oklahoma, Wisconsin: *State requirements under truth in taxation laws property taxes* (title taken from the address). Workbook: 50-state matrix. No patch file names the address. <https://www.lincolninst.edu/publications/working-papers/state-requirements-under-truth-in-taxation-laws-property-taxes/>
+- audit files only: *Pl2005chapter2 ld1.pdf* (title taken from the address). Workbook: not in the workbook. Patch: `deliverables/audit-integration/patches/ME.py`. <https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf>
 - Maine: *2019mvrstats.pdf* (State government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/ME.py`. <https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/2019mvrstats.pdf>
 - Maine: *Dear DEAR:* (State government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/ME.py`. <https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/2024%20Municipal%20Valuation%20Return%20Statistical%20Summary%20Report.pdf>
 - Massachusetts: *Not allowed | Mass Gov (reporting-prop-2-12-election-results-and-related-fy2025-analysis)* (State government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MA.py`. <https://www.mass.gov/info-details/reporting-prop-2-12-election-results-and-related-fy2025-analysis>
@@ -3835,6 +3840,14 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
 
 ## 10. Problems found while compiling
 
-- 5 Sources titles are web-address slugs (for example "should-we-make-property-tax-hikes-easier-part-two"). The methods note says titles come from the address when a page blocks automated reading, but the hyphenated form reads as a fault on the page. They are queued for the code review (Part 4), which will give them plain titles; this list will be regenerated afterward.
-- 4 URLs are in the data but on no page: Independent Institute (CA); Steamboat Institute (CO); Maryland Public Policy Institute (MD); Mountain States Policy Center (MT). They sit in the "checked, no report since 2021" and cited-elsewhere lists, which the live state page does not render.
-- 8 URLs returned 404 or 410 on 2026-12-29. They are listed in `sources.csv` (column link_status); the code review (Part 4) will replace those that have a known successor, and this list will be regenerated afterward.
+This section was first written before the code review (Part 4). It now records what the review did with each problem.
+
+- Sources titled with a web-address slug: 0 remain. The five found earlier (one Maine, three Maryland, one Florida) now carry the headline each page shows; the Florida TaxWatch link moved to the page that holds the briefing.
+- Titles with a site name after a vertical bar (" | ") now use a dash.
+- The archived Common Sense Institute ranking (archive.commonsenseinstituteus.org), cited in nine states, returned 404. Every citation now points to the live copy already cited for Iowa.
+- Replaced with live successors: the Indiana DLGF memo of May 27, 2026 (the address without commas), the Maryland SDAT 2026-27 tax table (the July revision; the September revision cited before is gone at both spellings, and the July file carries the figures the Maryland page cites: county homestead caps from 0% in Talbot and Worcester to 10%), and P.L. 2005, ch. 2 for Maine (the Legislature's copy).
+- Two earlier "404" results were faults in the first link check, which cut addresses at commas and parentheses: the Pennsylvania $226 million release returns 200, and the Ballotpedia Arizona measure page blocks scripts (403). The second check fed full addresses.
+- The code review found data the rebuilt site had never shown: author names on 159 taxpayer-group statements, 23 items cited elsewhere in the research, 55 groups checked with nothing since 2021, truth-in-taxation outcomes for 10 states, and four Census source notes. All now appear on the state pages, and the build check covers them.
+- Every address in the data now appears on a page.
+- Still returning 404 on 2026-12-29, with no successor found (4); each stays cited, since the page records what the source said: 2026 Property Taxes Fact Sheet (AK, https://www.muni.org/Departments/Assembly/SiteAssets/Pages/FOCUS-Budget-and-Taxes/2026%20Property%20Taxes%20Fact%20Sheet.pdf); Anchorage AIM 8-2025, sales tax proposal crosswalk (AO 2024-105) (AK, https://muni.org/Departments/Assembly/Documents/AIM%208-2025.pdf); Draft Anchorage resolution on property tax escalation limits (Sulte, Feb. 25, 2025) (AK, https://muni.org/Departments/Assembly/Documents/DRAFT%20AR%20re%20Property%20Tax%20Excalation%20Limitations.pdf); Metro affordable housing bond 2025 annual report (OR, https://www.oregonmetro.gov/sites/default/files/2026-06/metro_affordable_housing_bond_2025_annual_report_05.01.2026.pdf).
+- 37 more did not answer the script or returned a server error on 2026-12-29 (mostly state legislature sites that drop automated requests). They are marked in `sources.csv` and were not treated as dead.
