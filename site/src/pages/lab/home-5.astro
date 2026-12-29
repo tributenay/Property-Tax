@@ -7,10 +7,10 @@ import { STATES, signed } from '../../lib/labhome';
 const P = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rows = STATES.map((s: any) => {
   const v = s.tf.ser.v, r = (v[v.length - 1] / v[0] - 1) * 100;
-  return { ab: s.ab, name: s.name, href: `/state/${s.ab.toLowerCase()}/`, r0: v[0], r1: v[v.length - 1], r, rk: r <= -5 ? 'fell' : r >= 5 ? 'rose' : 'held', b: s.rec.bill_real_2010_2024, bk: s.rec.bill_real_2010_2024 > 0 ? 'up' : 'down' };
+  return { ab: s.ab, name: s.name, href: `/state/${s.ab.toLowerCase()}/`, r0: v[0], r1: v[v.length - 1], r, rk: r <= -5 ? 'fell' : r >= 5 ? 'rose' : 'held', b: s.rec.bill_real_2010_2024, bk: s.rec.bill_real_2010_2024 >= 1 ? 'up' : 'down' };
 });
 const RK = [['fell', 'Rate fell 5% or more'], ['held', 'Rate held within 5%'], ['rose', 'Rate rose 5% or more']] as const;
-const BK = [['up', 'Bill rose after inflation'], ['down', 'Bill fell after inflation']] as const;
+const BK = [['up', 'Bill rose 1% or more after inflation'], ['down', 'Bill flat or fell after inflation']] as const;
 const cell = (rk: string, bk: string) => rows.filter((x: any) => x.rk === rk && x.bk === bk).sort((a: any, b: any) => b.b - a.b);
 const key = cell('fell', 'up').length;
 const pct = (v: number) => v.toFixed(2) + '%';
@@ -23,7 +23,7 @@ const pct = (v: number) => v.toFixed(2) + '%';
       <div>
         <p class="dateline">Home layout lab, 5 of 5.</p>
         <h2 class="sr-only">Rates and bills, 2010 to 2024</h2>
-        <p class="h5-lede">A bill is a rate times a home's value. From 2010 to 2024 the effective rate on homes fell in {rows.filter((x: any) => x.rk === 'fell').length} states, yet in {key} of them the median homeowner's bill still rose after inflation, because values rose faster than rates came down.</p>
+        <p class="h5-lede">A bill is a rate times a home's value. From 2010 to 2024 the effective rate on homes fell in {rows.filter((x: any) => x.rk === 'fell').length} states, yet in {key} of them the median homeowner's bill still rose after inflation. A lower rate on a higher value can still mean a larger bill.</p>
         <p class="h5-how">Each state appears once. The first figure is the effective rate in 2010 and 2024; the second is the change in the median bill after inflation.</p>
       </div>
     </div>
@@ -47,7 +47,7 @@ const pct = (v: number) => v.toFixed(2) + '%';
         </div>
       ))}
     </div>
-    <p class="h5-src">Effective rate: Tax Foundation, median real estate taxes paid divided by median home value for owner-occupied homes, from Census Bureau American Community Survey data, 2010 to 2024. Median bill: American Community Survey one-year estimates, adjusted with the BLS consumer price index. Both are survey estimates with sampling error; a change under 5% in the rate is treated as holding.</p>
+    <p class="h5-src">Effective rate: Census Bureau American Community Survey five-year estimates, total real estate taxes paid divided by total value of owner-occupied homes (the Tax Foundation's method; it reproduces the Tax Foundation's published rates), periods ending 2010 to 2024. Median bill: ACS one-year estimates, 2010 to 2024, adjusted with the BLS consumer price index. The two come from different ACS products and both carry sampling error, so the grid shows direction only: a rate change under 5% counts as holding, and a bill change under 1% as flat.</p>
     <MapTail />
   </div>
 </Layout>
