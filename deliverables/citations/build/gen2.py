@@ -42,8 +42,9 @@ A('## How the list was built and checked')
 A('')
 A(f'- **Extraction.** Every string in `site/src/data/guide.json` (the data the site is built from) was scanned for URLs, keeping the path where each was found. That gives {sum(1 for _ in rows):,} unique URLs cited {nst:,} times across the 50 states. Each URL\'s title, type and publication date come from the record that cites it (`res` for the Sources lists, `tt` for the taxpayer-group statements).')
 A('- **Publisher.** For taxpayer-group statements the publisher is the group the data names. For every other URL it comes from the web domain, mapped by hand to the organization that runs it ('+f'{sum(1 for l in open("pub.txt") if l.strip()):,}'+' domains; for state portals such as in.gov and nj.gov, the agency is taken from the first part of the path). Where a copy is hosted by a third party (Justia, FindLaw, LegiScan, a law firm), the publisher named is the host and the title names the underlying document.')
-A('- **Where it applies.** Every non-lab page of the built site (55 pages) was searched for each URL. A state\'s sources appear in the Sources chapter at the foot of its page, grouped by type; taxpayer-group statements appear in the chapter "What taxpayer groups say".')
-A('- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: all 1,427 plus fonts, atr.org and the site\'s own address), the legacy `data.json` (1,427, identical), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session\'s full transcript (Dec. 13 to Dec. 29, 2026), scanned line by line for every web address in messages, tool calls and tool results: 3 web searches returning 54 results, plus pages read with the fetch and shell tools. Every source URL found in those files appears in section 4 or section 9. Transcripts of sessions before Dec. 13 are not on this machine, so sources consulted then and never cited cannot be listed.')
+A('- **Where it applies.** Every non-lab page of the built site (55 pages) was searched for each URL. A state\'s sources appear in the Sources chapter at the foot of its page, grouped by type; taxpayer-group statements, with the items cited elsewhere in the research and the groups checked with nothing since 2021, appear in the chapter "What taxpayer groups say"; truth-in-taxation outcomes appear under "Protections when taxes go up".')
+_TN=json.load(open('transcript_new.json')); NQ=len({o['query'] for o in _TN if o['query']}); NR=sum(1 for o in _TN if o['how']=='search result')
+A(f'- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: the 1,427 source addresses the site carried before the code review, plus fonts, atr.org and the site\'s own address), the legacy `data.json` (the same 1,427; the code review then replaced five addresses and merged one duplicate, leaving {n:,} on the site, as section 10 lists), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session\'s full transcript (Dec. 13 to Dec. 29, 2026), scanned line by line for every web address in messages, tool calls and tool results: {NQ} web searches returning {NR} results not cited, plus pages read with the fetch and shell tools. Every source URL found in those files appears in section 4 or section 9. Transcripts of sessions before Dec. 13 are not on this machine, so sources consulted then and never cited cannot be listed.')
 if LC:
     from collections import Counter
     c=Counter(st(e['url']) for e in rows)
@@ -107,7 +108,8 @@ for ab in sorted(by,key=lambda a:NAME[a]):
         A(f'**{ty}**'); A('')
         for e in sorted(g[ty],key=lambda e:(e['pub'].lower(),e['title'].lower())):
             sec=[]
-            if 'tt' in e['fields']: sec.append('What taxpayer groups say')
+            if set(e['fields']) & {'tt','ttx','ttSilent'}: sec.append('What taxpayer groups say')
+            if 'tntOut' in e['fields']: sec.append('Protections when taxes go up')
             if 'res' in e['fields']: sec.append('Sources')
             if not sec: sec.append('in data only, not displayed')
             oth=sorted(e['states']-{ab})
@@ -216,7 +218,7 @@ for l in open('/root/.claude/projects/-home-user/d7305425-8ebd-53c8-839d-54107ac
             elif re.search(r'\b(curl|node (heads|req|dl|lk)\.js)\b',cmd): FET.update(re.findall(r'https?://[^\s"\'<>)]+',cmd))
 FET={u.rstrip('\\').rstrip('"') for u in FET}
 qs=collections.OrderedDict()
-for o in TN: qs.setdefault((o['date'],o['how'],o['query']),[]).append(o)
+for o in sorted(TN,key=lambda o:o['date']): qs.setdefault((o['date'],o['how'],o['query']),[]).append(o)
 for (d,how,q),L in qs.items():
     head=f'- {d}, search "{q}": {len(L)} results not cited' if q else f'- {d}, read'
     A(head+':')
@@ -260,6 +262,13 @@ A(f'- Sources titled with a web-address slug: {len(SL)} remain. The five found e
 A('- Titles with a site name after a vertical bar (" | ") now use a dash.')
 A('- The archived Common Sense Institute ranking (archive.commonsenseinstituteus.org), cited in nine states, returned 404. Every citation now points to the live copy already cited for Iowa.')
 A('- Replaced with live successors: the Indiana DLGF memo of May 27, 2026 (the address without commas), the Maryland SDAT 2026-27 tax table (the July revision; the September revision cited before is gone at both spellings, and the July file carries the figures the Maryland page cites: county homestead caps from 0% in Talbot and Worcester to 10%), and P.L. 2005, ch. 2 for Maine (the Legislature\'s copy).')
+A('- Address changes made by the review (old, then new):')
+for old,new in [('https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade','https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/'),
+ ('https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions,-Credits,-and-Exemptions.pdf','https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Exemptions.pdf'),
+ ('https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20%26%20Homestead%20Credit%20Caps_July%202026_0926-A.pdf','https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20&%20Homestead%20Credit%20Caps_July%202026_0726-A.pdf'),
+ ('https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-3','https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by/'),
+ ('https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf','https://lldc.mainelegislature.org/Open/Laws/2005/2005_PL_c002.pdf')]:
+    A(f'  - <{old}> became <{new}>')
 A('- Two earlier "404" results were faults in the first link check, which cut addresses at commas and parentheses: the Pennsylvania $226 million release returns 200, and the Ballotpedia Arizona measure page blocks scripts (403). The second check fed full addresses.')
 A('- The code review found data the rebuilt site had never shown: author names on 159 taxpayer-group statements, 23 items cited elsewhere in the research, 55 groups checked with nothing since 2021, truth-in-taxation outcomes for 10 states, and four Census source notes. All now appear on the state pages, and the build check covers them.')
 od=[e for e in rows if 'in data only' in e['where']]

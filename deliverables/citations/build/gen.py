@@ -48,7 +48,8 @@ for e in E.values():
     for ab in sorted(e['states']):
         secs=[]
         if 'res' in e['fields'] or 'sources' in e['fields']: secs.append('Sources')
-        if 'tt' in e['fields']: secs.append('What taxpayer groups say')
+        if e['fields'] & {'tt','ttx','ttSilent'}: secs.append('What taxpayer groups say')
+        if 'tntOut' in e['fields']: secs.append('Protections when taxes go up')
         pg=f'/state/{ab.lower()}/'
         if pg in pages: w.append(f"{pg} ({', '.join(secs) or 'text'})")
         else: w.append(f"{pg} (in data only: {', '.join(sorted(FIELD.get(f,f) for f in e['fields']))})")

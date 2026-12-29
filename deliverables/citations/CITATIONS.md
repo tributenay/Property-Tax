@@ -22,8 +22,8 @@ Each entry gives the author or publisher and where it applies on the site. Paths
 
 - **Extraction.** Every string in `site/src/data/guide.json` (the data the site is built from) was scanned for URLs, keeping the path where each was found. That gives 1,426 unique URLs cited 1,544 times across the 50 states. Each URL's title, type and publication date come from the record that cites it (`res` for the Sources lists, `tt` for the taxpayer-group statements).
 - **Publisher.** For taxpayer-group statements the publisher is the group the data names. For every other URL it comes from the web domain, mapped by hand to the organization that runs it (501 domains; for state portals such as in.gov and nj.gov, the agency is taken from the first part of the path). Where a copy is hosted by a third party (Justia, FindLaw, LegiScan, a law firm), the publisher named is the host and the title names the underlying document.
-- **Where it applies.** Every non-lab page of the built site (55 pages) was searched for each URL. A state's sources appear in the Sources chapter at the foot of its page, grouped by type; taxpayer-group statements appear in the chapter "What taxpayer groups say".
-- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: all 1,427 plus fonts, atr.org and the site's own address), the legacy `data.json` (1,427, identical), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session's full transcript (Dec. 13 to Dec. 29, 2026), scanned line by line for every web address in messages, tool calls and tool results: 3 web searches returning 54 results, plus pages read with the fetch and shell tools. Every source URL found in those files appears in section 4 or section 9. Transcripts of sessions before Dec. 13 are not on this machine, so sources consulted then and never cited cannot be listed.
+- **Where it applies.** Every non-lab page of the built site (55 pages) was searched for each URL. A state's sources appear in the Sources chapter at the foot of its page, grouped by type; taxpayer-group statements, with the items cited elsewhere in the research and the groups checked with nothing since 2021, appear in the chapter "What taxpayer groups say"; truth-in-taxation outcomes appear under "Protections when taxes go up".
+- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: the 1,427 source addresses the site carried before the code review, plus fonts, atr.org and the site's own address), the legacy `data.json` (the same 1,427; the code review then replaced five addresses and merged one duplicate, leaving 1,426 on the site, as section 10 lists), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session's full transcript (Dec. 13 to Dec. 29, 2026), scanned line by line for every web address in messages, tool calls and tool results: 11 web searches returning 172 results not cited, plus pages read with the fetch and shell tools. Every source URL found in those files appears in section 4 or section 9. Transcripts of sessions before Dec. 13 are not on this machine, so sources consulted then and never cited cannot be listed.
 - **Link check, 2026-12-29.** Each of the 1,426 URLs was requested once from this session. Results: 1,310 ok, 73 blocked to scripts (403), 27 no response, 4 not found (404), 4 HTTP 429, 2 HTTP 530, 2 HTTP 500, 1 HTTP 202, 1 HTTP 511, 1 HTTP 301, 1 HTTP 503. A 403 or no response usually comes from a site that refuses automated requests (many legislatures and news sites do), and such pages generally still open in a browser. The status of each URL is in its entry and in `sources.csv`.
 - **Dates.** Publication dates are given where the data records one (taxpayer-group statements). The research was frozen for the Dec. 13, 2026 build ("Research current as of December 13, 2026" on every page), and the audit integration ran a final link check that day. Retrieval dates for individual sources before Dec. 13 are not recorded in any file available to this session; the transcript from earlier sessions is not on this machine. Fetches made since Dec. 13 carry their date.
 
@@ -215,9 +215,9 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Arizona Free Enterprise Club**, *Another Month, Another Onslaught of Municipal Tax and Fee Increases* (Free-market groups & GOP caucuses; July 7, 2026). Sources. Link: ok. <https://azfree.org/blog/2026/07/07/another-month-another-onslaught-of-municipal-tax-and-fee-increases/>
-- **Arizona Free Enterprise Club**, *ARIZONA’S LOCAL TAX TRAP: How Cities are Destroying Affordability* (Free-market groups & GOP caucuses; Dec. 4, 2025). Sources. Link: ok. <https://azfree.org/blog/2025/12/04/arizonas-local-tax-trap-how-cities-are-destroying-affordability/>
-- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). Sources. Also cited by CA, CO, FL, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
+- **Arizona Free Enterprise Club**, *Another Month, Another Onslaught of Municipal Tax and Fee Increases* (Free-market groups & GOP caucuses; July 7, 2026). What taxpayer groups say, Sources. Link: ok. <https://azfree.org/blog/2026/07/07/another-month-another-onslaught-of-municipal-tax-and-fee-increases/>
+- **Arizona Free Enterprise Club**, *ARIZONA’S LOCAL TAX TRAP: How Cities are Destroying Affordability* (Free-market groups & GOP caucuses; Dec. 4, 2025). What taxpayer groups say, Sources. Link: ok. <https://azfree.org/blog/2025/12/04/arizonas-local-tax-trap-how-cities-are-destroying-affordability/>
+- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). What taxpayer groups say, Sources. Also cited by CA, CO, FL, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
 - **Tax Foundation**, *Tax Foundation, State and Local Sales Tax Rates, Midyear 2026* (Free-market groups & GOP caucuses). Sources. Also cited by AL, AR, CA, GA, IL, KS, LA, NC, NM, WA. Link: ok. <https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/>
 
 **Local government**
@@ -319,7 +319,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **California Taxpayers Association (CalTax)**, *California Voters Will See 273 Tax Increases on Local Ballots in November* (Free-market analysis; Sept. 3, 2026). What taxpayer groups say. Link: ok. <https://caltax.org/news-release/california-voters-will-see-273-tax-increases-on-local-ballots-in-november/>
 - **California Taxpayers Association (CalTax)**, *Proposition 13 Protects Property Owners From 7 Percent Tax Hike in 2023* (Free-market analysis; Jan. 6, 2023). What taxpayer groups say. Link: ok. <https://caltax.org/2023/01/06/proposition-13-protects-property-owners-from-7-percent-tax-hike-in-2023/>
 - **Howard Jarvis Taxpayers Association**, *UNDER THE DOME: THE INSIDE STORY ON THE DEAL TO SAVE PROP. 13* (Free-market analysis; Sept. 21, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.hjta.org/news-events/taxing-times/taxing-times-online-fall-2026-vol-52-issue-3/under-the-dome-the-inside-story-on-the-deal-to-save-prop-13/>
-- **Independent Institute**, *Abolish Property Taxes in California* (Free-market analysis; March 13, 2026). in data only, not displayed. Link: ok. <https://www.independent.org/article/2026/03/13/abolish-property-taxes-in-california/>
+- **Independent Institute**, *Abolish Property Taxes in California* (Free-market analysis; March 13, 2026). What taxpayer groups say. Link: ok. <https://www.independent.org/article/2026/03/13/abolish-property-taxes-in-california/>
 - **Pacific Legal Foundation**, *Pacific Legal Foundation applauds California’s move to end home equity theft loophole* (Free-market analysis; Oct. 3, 2025). What taxpayer groups say. Link: ok. <https://pacificlegal.org/press-release/pacific-legal-foundation-applauds-californias-move-to-end-home-equity-theft-loophole/>
 - **Pacific Research Institute**, *Another Tax That Backfired* (Free-market analysis; March 10, 2026). What taxpayer groups say. Link: ok. <https://www.pacificresearch.org/another-tax-that-backfired/>
 - **Pacific Research Institute**, *Spending Watch: Californians Will Pay a High Price for Tom Steyer’s “Split-Role” Proposal* (Free-market analysis; March 2, 2026). What taxpayer groups say. Link: ok. <https://www.pacificresearch.org/spending-watch-californians-will-pay-a-high-price-for-tom-steyers-split-role-proposal/>
@@ -328,10 +328,10 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **California Taxpayers Association (CalTax)**, *California Property Tax Revenue Increased $8.9 Billion in 2024, BOE Reports* (Free-market groups & GOP caucuses; April 25, 2025). Sources. Link: ok. <https://caltax.org/2025/04/25/california-property-tax-revenue-increased-8-9-billion-in-2024-boe-reports/>
-- **Howard Jarvis Taxpayers Association**, *New initiative to Save Proposition 13* (Free-market groups & GOP caucuses). Sources. Link: ok. <https://www.hjta.org/press-releases/new-initiative-to-save-proposition-13/>
-- **Pacific Research Institute**, *California cities turn to tax hikes to deal with overspending* (Free-market groups & GOP caucuses; July 21, 2026). Sources. Link: ok. <https://www.pacificresearch.org/california-cities-turn-to-tax-hikes-to-deal-with-overspending/>
-- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). Sources. Also cited by AZ, CO, FL, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
+- **California Taxpayers Association (CalTax)**, *California Property Tax Revenue Increased $8.9 Billion in 2024, BOE Reports* (Free-market groups & GOP caucuses; April 25, 2025). What taxpayer groups say, Sources. Link: ok. <https://caltax.org/2025/04/25/california-property-tax-revenue-increased-8-9-billion-in-2024-boe-reports/>
+- **Howard Jarvis Taxpayers Association**, *New initiative to Save Proposition 13* (Free-market groups & GOP caucuses). What taxpayer groups say, Sources. Link: ok. <https://www.hjta.org/press-releases/new-initiative-to-save-proposition-13/>
+- **Pacific Research Institute**, *California cities turn to tax hikes to deal with overspending* (Free-market groups & GOP caucuses; July 21, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.pacificresearch.org/california-cities-turn-to-tax-hikes-to-deal-with-overspending/>
+- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). What taxpayer groups say, Sources. Also cited by AZ, CO, FL, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
 - **Tax Foundation**, *Tax Foundation, State and Local Sales Tax Rates, Midyear 2026* (Free-market groups & GOP caucuses). Sources. Also cited by AL, AR, AZ, GA, IL, KS, LA, NC, NM, WA. Link: ok. <https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/>
 
 **Local government**
@@ -377,11 +377,11 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Common Sense Institute**, *Reining in Property Taxes: The Voters’ Choice at the 2024 November Ballot* (Free-market analysis; Aug. 13, 2024). What taxpayer groups say. Link: ok. <https://commonsenseinstituteus.org/colorado/research/taxes-and-fees/reining-in-property-taxes-the-voters-choice-at-the-2024-november-ballot/>
 - **Independence Institute**, *Leviathan by Loophole: the Growth of Colorado's State Government After TABOR* (Free-market analysis; Jan. 20, 2026). What taxpayer groups say. Link: ok. <https://i2i.org/leviathan-by-loophole-the-growth-of-colorados-state-government-after-tabor/>
 - **Independence Institute**, *Review of Colorado's Property Taxes and Model Policy* (Free-market analysis; Sept. 4, 2024). What taxpayer groups say. Link: ok. <https://i2i.org/wp-content/uploads/IP_3_2024_b.pdf>
-- **Steamboat Institute**, *(untitled)* (Free-market analysis). in data only, not displayed. Link: ok. <https://steamboatinstitute.org/update/steamboat-institute-joins-coalition-to-protect-colorados-tabor>
+- **Steamboat Institute**, *(untitled)* (Free-market analysis). What taxpayer groups say. Link: ok. <https://steamboatinstitute.org/update/steamboat-institute-joins-coalition-to-protect-colorados-tabor>
 
 **Free-market groups & GOP caucuses**
 
-- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). Sources. Also cited by AZ, CA, FL, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
+- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). What taxpayer groups say, Sources. Also cited by AZ, CA, FL, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
 
 **News**
 
@@ -464,7 +464,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **NFIB**, *Delaware 2025 special session: what you need to know (NFIB)* (Free-market groups & GOP caucuses). Sources. Link: blocked to scripts (403). <https://www.nfib.com/news/news/delaware-2025-special-session-what-you-need-to-know/>
+- **NFIB**, *Delaware 2025 special session: what you need to know (NFIB)* (Free-market groups & GOP caucuses). What taxpayer groups say, Sources. Link: blocked to scripts (403). <https://www.nfib.com/news/news/delaware-2025-special-session-what-you-need-to-know/>
 
 **Local government**
 
@@ -476,7 +476,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Delaware LIVE**, *Delaware Lawmakers Advance New Castle County Property Tax Reassessment Reforms as Debate Shifts to Long-Term Tax Policy* (News). Sources. Link: ok. <https://delawarelive.com/delaware-lawmakers-advance-new-castle-county-property-tax-reassessment-reforms-as-debate-shifts-to-long-term-tax-policy/>
 - **Delaware Public Media**, *Final day of Delaware's 153rd legislative session* (News). Sources. Link: ok. <https://www.delawarepublic.org/politics-government/2026-06-30/final-day-of-delawares-153rd-legislative-session>
-- **Delaware Public Media**, *What changes are on the table for tax relief following reassessment turmoil* (News). Sources. Link: ok. <https://www.delawarepublic.org/politics-government/2025-08-08/what-changes-are-on-the-table-for-tax-relief-following-reassessment-turmoil>
+- **Delaware Public Media**, *What changes are on the table for tax relief following reassessment turmoil* (News). Protections when taxes go up, Sources. Link: ok. <https://www.delawarepublic.org/politics-government/2025-08-08/what-changes-are-on-the-table-for-tax-relief-following-reassessment-turmoil>
 - **Newark Post**, *Bill bans school property tax increases from reassessments* (News). Sources. Link: HTTP 429. <https://www.newarkpostonline.com/news/bill-bans-school-property-tax-increases-from-reassessments/article_d90d5490-8380-5fb8-b6fd-71fbb67a9008.html>
 
 **Research & associations**
@@ -516,8 +516,8 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Florida TaxWatch**, *Truth in Property Taxation Can be Hard to Come By* (Free-market groups & GOP caucuses). Sources. Link: ok. <https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by/>
-- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). Sources. Also cited by AZ, CA, CO, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
+- **Florida TaxWatch**, *Truth in Property Taxation Can be Hard to Come By* (Free-market groups & GOP caucuses). What taxpayer groups say, Sources. Link: ok. <https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by/>
+- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). What taxpayer groups say, Sources. Also cited by AZ, CA, CO, LA, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
 
 **Local government**
 
@@ -539,7 +539,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **Florida Department of Revenue**, *2025 Taxes Levied Comparison Report* (State government). Sources. Link: ok. <https://floridarevenue.com/property/Documents/comp25.pdf>
+- **Florida Department of Revenue**, *2025 Taxes Levied Comparison Report* (State government). Protections when taxes go up, Sources. Link: ok. <https://floridarevenue.com/property/Documents/comp25.pdf>
 - **Florida Department of Revenue**, *Florida Dept. of Revenue, Bulletin PTO 26-21 (Amendment 3 implementation)* (State government). Sources. Link: ok. <https://floridarevenue.com/property/Documents/PTO_BUL_26-21.pdf>
 - **Florida Department of Revenue**, *Florida Dept. of Revenue, indexed homestead exemption amounts* (State government). Sources. Link: ok. <https://floridarevenue.com/property/Documents/cpi_homestead_exemption.pdf>
 - **Florida Division of Elections**, *Florida Division of Elections, official results for constitutional amendments (Nov. 3, 2026)* (State government). Sources. Link: ok. <https://floridaelectionwatch.gov/Amendments>
@@ -564,7 +564,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Georgia Public Policy Foundation**, *How Can We Cap Property Taxes in Georgia?* (Free-market analysis; Jan. 1, 2026). What taxpayer groups say. Link: ok. <https://www.georgiapolicy.org/news/how-can-we-cap-property-taxes-in-georgia/>
 - **Georgia Public Policy Foundation**, *What the 2025 legislative session means for Georgia taxpayers* (Free-market analysis; April 3, 2025). What taxpayer groups say, Sources. Link: ok. <https://www.georgiapolicy.org/news/what-the-2025-legislative-session-means-for-georgia-taxpayers/>
 - **Tax Foundation**, *Georgia Tax Reform 2026: Property Tax Relief & Income Tax Relief* (Free-market analysis; April 1, 2026). What taxpayer groups say. Link: ok. <https://taxfoundation.org/blog/georgia-tax-reform-income-taxes-property-taxes/>
-- **Tax Foundation**, *Localities Opt Out of Georgia's New Homestead Tax Exemption* (Free-market analysis; April 17, 2025). What taxpayer groups say, Sources. Link: ok. <https://taxfoundation.org/blog/georgia-property-tax-reform/>
+- **Tax Foundation**, *Localities Opt Out of Georgia's New Homestead Tax Exemption* (Free-market analysis; April 17, 2025). What taxpayer groups say, Protections when taxes go up, Sources. Link: ok. <https://taxfoundation.org/blog/georgia-property-tax-reform/>
 
 **Free-market groups & GOP caucuses**
 
@@ -719,9 +719,9 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Illinois Policy Institute**, *Illinois lawmakers finally pass bill to end home equity theft* (Free-market groups & GOP caucuses; July 10, 2026). Sources. Link: ok. <https://www.illinoispolicy.org/illinois-lawmakers-finally-pass-bill-to-end-home-equity-theft/>
+- **Illinois Policy Institute**, *Illinois lawmakers finally pass bill to end home equity theft* (Free-market groups & GOP caucuses; July 10, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.illinoispolicy.org/illinois-lawmakers-finally-pass-bill-to-end-home-equity-theft/>
 - **Tax Foundation**, *Tax Foundation, State and Local Sales Tax Rates, Midyear 2026* (Free-market groups & GOP caucuses). Sources. Also cited by AL, AR, AZ, CA, GA, KS, LA, NC, NM, WA. Link: ok. <https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/>
-- **The Heartland Institute**, *PRESS RELEASE: Florida Gov. Ron DeSantis Speech in Chicago Pushed for Historic Property Tax Rollback* (Free-market groups & GOP caucuses; Sept. 5, 2026). Sources. Link: ok. <https://heartland.org/opinion/press-release-florida-gov-ron-desantis-speech-in-chicago-pushed-for-historic-property-tax-rollback/>
+- **The Heartland Institute**, *PRESS RELEASE: Florida Gov. Ron DeSantis Speech in Chicago Pushed for Historic Property Tax Rollback* (Free-market groups & GOP caucuses; Sept. 5, 2026). What taxpayer groups say, Sources. Link: ok. <https://heartland.org/opinion/press-release-florida-gov-ron-desantis-speech-in-chicago-pushed-for-historic-property-tax-rollback/>
 
 **Legislators & officials**
 
@@ -848,7 +848,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Iowa Capital Dispatch**, *Gov. Kim Reynolds signs property tax law projected to save $4.2 billion over 6 years (Iowa Capital Dispatch)* (News). Sources. Link: ok. <https://iowacapitaldispatch.com/2026/05/18/gov-kim-reynolds-signs-property-tax-law-projected-to-save-4-2-billion-over-6-years/>
 - **Iowa Public Radio**, *2026 Iowa constitutional amendment election results (Iowa Public Radio)* (News). Sources. Link: ok. <https://www.iowapublicradio.org/political-news/2026-11-03/2026-iowa-constitutional-amendment-election-results>
 - **KMA Land (Shenandoah, Iowa)**, *Governor signs Iowa property tax limitation into law* (News). Sources. Link: ok. <https://www.kmaland.com/news/governor-signs-iowa-property-tax-limitation-into-law/article_6dd323c4-87fe-4a0e-9754-ba8efdb8b750.html>
-- **The Gazette (Cedar Rapids)**, *What’s in Iowa’s property tax legislation?* (News). Sources. Link: HTTP 429. <https://www.thegazette.com/news/state/what-s-in-iowa-s-property-tax-legislation/article_bccdd01a-d59f-48d6-a0eb-dddecf8fc473.html>
+- **The Gazette (Cedar Rapids)**, *What’s in Iowa’s property tax legislation?* (News). Protections when taxes go up, Sources. Link: HTTP 429. <https://www.thegazette.com/news/state/what-s-in-iowa-s-property-tax-legislation/article_bccdd01a-d59f-48d6-a0eb-dddecf8fc473.html>
 
 **Research & associations**
 
@@ -894,7 +894,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Kansas Legislature**, *Kansas Policy Institute testimony to Senate Assessment and Taxation (March 17, 2025)* (Free-market groups & GOP caucuses). Sources. Link: ok. <https://kslegislature.gov/li/b2025_26/committees/ctte_s_assess_tax_1/documents/testimony/20250317_28.pdf>
+- **Kansas Legislature**, *Kansas Policy Institute testimony to Senate Assessment and Taxation (March 17, 2025)* (Free-market groups & GOP caucuses). Protections when taxes go up, Sources. Link: ok. <https://kslegislature.gov/li/b2025_26/committees/ctte_s_assess_tax_1/documents/testimony/20250317_28.pdf>
 - **Tax Foundation**, *2026 State and Local Sales Tax Rates (January)* (Free-market groups & GOP caucuses). Sources. Also cited by LA. Link: ok. <https://taxfoundation.org/data/all/state/sales-tax-rates/>
 - **Tax Foundation**, *Tax Foundation, State and Local Sales Tax Rates, Midyear 2026* (Free-market groups & GOP caucuses). Sources. Also cited by AL, AR, AZ, CA, GA, IL, LA, NC, NM, WA. Link: ok. <https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/>
 
@@ -944,7 +944,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Kentucky General Assembly (Legislative Research Commission)**, *702 KAR 3:275, school compensating and 4% rate calculation* (Constitution & statutes). Sources. Link: ok. <https://apps.legislature.ky.gov/law/kar/titles/702/003/275/>
 - **Kentucky General Assembly (Legislative Research Commission)**, *KRS 132.017, recall of tax rates (effective July 15, 2026)* (Constitution & statutes). Sources. Link: ok. <https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=57903>
-- **Kentucky General Assembly (Legislative Research Commission)**, *KRS 160.470, school tax rate limits and recall* (Constitution & statutes). Sources. Link: ok. <https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=57653>
+- **Kentucky General Assembly (Legislative Research Commission)**, *KRS 160.470, school tax rate limits and recall* (Constitution & statutes). Protections when taxes go up, Sources. Link: ok. <https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=57653>
 
 **Federal government & data**
 
@@ -1014,7 +1014,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 **Free-market groups & GOP caucuses**
 
 - **Tax Foundation**, *2026 State and Local Sales Tax Rates (January)* (Free-market groups & GOP caucuses). Sources. Also cited by KS. Link: ok. <https://taxfoundation.org/data/all/state/sales-tax-rates/>
-- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). Sources. Also cited by AZ, CA, CO, FL, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
+- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). What taxpayer groups say, Sources. Also cited by AZ, CA, CO, FL, OH. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
 - **Tax Foundation**, *Tax Foundation, State and Local Sales Tax Rates, Midyear 2026* (Free-market groups & GOP caucuses). Sources. Also cited by AL, AR, AZ, CA, GA, IL, KS, NC, NM, WA. Link: ok. <https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/>
 
 **Local government**
@@ -1133,7 +1133,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **Committee to Control Montgomery County Spending (taxpayer ballot committee)**, *Stop the Spend Charter Amendment Fails* (Free-market analysis; Montgomery Perspective, Aug. 17, 2026). What taxpayer groups say, Sources. Link: ok. <https://montgomeryperspective.com/2026/08/17/stop-the-spend-charter-amendment-fails/>
 - **Committee to Control Montgomery County Spending (taxpayer ballot committee)**, *Stop the Spend Initiative Submits over 11,200 Signatures* (Free-market analysis; July 21, 2026). What taxpayer groups say, Sources. Link: ok. <https://montgomeryperspective.com/2026/07/22/will-stop-the-spend-get-on-the-ballot/>
-- **Maryland Public Policy Institute**, *(untitled)* (Free-market analysis). in data only, not displayed. Link: ok. <https://www.mdpolicy.org/library/doclib/2023/06/Poll-Results-Kirwan-Tax-June-2023.pdf>
+- **Maryland Public Policy Institute**, *(untitled)* (Free-market analysis). What taxpayer groups say. Link: ok. <https://www.mdpolicy.org/library/doclib/2023/06/Poll-Results-Kirwan-Tax-June-2023.pdf>
 - **Renew Baltimore (taxpayer ballot committee)**, *There will be no baby bonus and no property tax cut on Baltimore City ballot* (Free-market analysis; WYPR, Aug. 29, 2024). What taxpayer groups say. Link: ok. <https://www.wypr.org/wypr-news/2024-08-29/there-will-be-no-baby-bonus-and-no-property-tax-cut-on-baltimore-city-ballot>
 - **Tax Foundation**, *Two Virginia Income Tax Proposals Would Make the State Less Affordable* (Free-market analysis; Feb. 4, 2026). What taxpayer groups say, Sources. Link: ok. <https://taxfoundation.org/blog/virginia-income-tax-proposals-2026/>
 
@@ -1300,7 +1300,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Mackinac Center for Public Policy**, *Voters can lower their own property taxes under Michigan rules* (Free-market groups & GOP caucuses). Sources. Link: ok. <https://www.mackinac.org/blog/2026/voters-can-lower-their-own-property-taxes-under-michigan-rules>
+- **Mackinac Center for Public Policy**, *Voters can lower their own property taxes under Michigan rules* (Free-market groups & GOP caucuses). What taxpayer groups say, Sources. Link: ok. <https://www.mackinac.org/blog/2026/voters-can-lower-their-own-property-taxes-under-michigan-rules>
 
 **Local government**
 
@@ -1521,11 +1521,11 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Frontier Institute**, *Permanent Tax Relief Requires Limiting Government Budget Growth* (Free-market analysis; August 28, 2026). What taxpayer groups say, Sources. Link: ok. <https://frontierinstitute.org/permanent-tax-relief-requires-limiting-government-budget-growth/>
 - **Frontier Institute**, *The One-Way Property Tax Ratchet* (Free-market analysis; February 19, 2025). What taxpayer groups say. Link: ok. <https://frontierinstitute.org/the-one-way-property-tax-ratchet/>
 - **Montana Taxpayers Association**, *Revenue Interim Committee* (Free-market analysis; July 11, 2025). What taxpayer groups say. Link: ok. <https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/July_11_2025/4.3.MonTax%20public_comment.pdf>
-- **Mountain States Policy Center**, *(untitled)* (Free-market analysis). in data only, not displayed. Link: ok. <https://www.mountainstatespolicy.org/post/improving-the-transparency-and-competitiveness-of-montana-s-taxes>
+- **Mountain States Policy Center**, *(untitled)* (Free-market analysis). What taxpayer groups say. Link: ok. <https://www.mountainstatespolicy.org/post/improving-the-transparency-and-competitiveness-of-montana-s-taxes>
 
 **Free-market groups & GOP caucuses**
 
-- **Frontier Institute**, *The Latest Levy Report Card* (Free-market groups & GOP caucuses; May 8, 2026). Sources. Link: ok. <https://frontierinstitute.org/the-latest-levy-report-card/>
+- **Frontier Institute**, *The Latest Levy Report Card* (Free-market groups & GOP caucuses; May 8, 2026). What taxpayer groups say, Sources. Link: ok. <https://frontierinstitute.org/the-latest-levy-report-card/>
 
 **Local government**
 
@@ -1615,7 +1615,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Nebraska Auditor of Public Accounts**, *Auditor of Public Accounts: 2025 budget updates (LB 34 compliance)* (State government). Sources. Link: ok. <https://auditors.nebraska.gov/Budget_Info/B2025-2026/2025_Budget_Updates_Slides.pdf>
 - **Nebraska Department of Revenue**, *2026 Household Income Table* (State government). Sources. Link: ok. <https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/2026%20Income%20Table.pdf>
 - **Nebraska Department of Revenue**, *2026 Nebraska Legislative Changes* (State government). Sources. Link: ok. <https://revenue.nebraska.gov/about/2026-nebraska-legislative-changes>
-- **Nebraska Department of Revenue**, *Table 3A 2015 - 2025 Annual and Cumulative % Change in Nebraska's Property Valuation & Taxes Levied by Local Governments and* (State government). Sources. Link: ok. <https://revenue.nebraska.gov/sites/default/files/doc/pad/research/annual-reports/2025/annrpt2025%20table%203.pdf>
+- **Nebraska Department of Revenue**, *Table 3A 2015 - 2025 Annual and Cumulative % Change in Nebraska's Property Valuation & Taxes Levied by Local Governments and* (State government). Protections when taxes go up, Sources. Link: ok. <https://revenue.nebraska.gov/sites/default/files/doc/pad/research/annual-reports/2025/annrpt2025%20table%203.pdf>
 - **Nebraska Secretary of State**, *2026 Elections – Nebraska Secretary of State* (State government). Sources. Link: ok. <https://sos.nebraska.gov/elections>
 
 ### Nevada (`/state/nv/`): 17 sources
@@ -1728,7 +1728,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Garden State Initiative**, *GSI Opinion: Here’s Why Your New Jersey Property Taxes Will Never Go Down (Unless There’s Radical Change)* (Free-market groups & GOP caucuses; June 29, 2022). Sources. Link: ok. <https://www.gardenstateinitiative.org/op-ed/gsi-opinion-heres-why-your-new-jersey-property-taxes-will-never-go-down-unless-theres-radical-change/>
+- **Garden State Initiative**, *GSI Opinion: Here’s Why Your New Jersey Property Taxes Will Never Go Down (Unless There’s Radical Change)* (Free-market groups & GOP caucuses; June 29, 2022). What taxpayer groups say, Sources. Link: ok. <https://www.gardenstateinitiative.org/op-ed/gsi-opinion-heres-why-your-new-jersey-property-taxes-will-never-go-down-unless-theres-radical-change/>
 
 **News**
 
@@ -1853,7 +1853,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **New York State Comptroller**, *DiNapoli: Growing Number of Local Governments Reporting Plans to Override Property Tax Cap* (State government). Sources. Link: ok. <https://www.osc.ny.gov/press/releases/2026/08/dinapoli-growing-number-local-governments-reporting-plans-override-property-tax-cap>
+- **New York State Comptroller**, *DiNapoli: Growing Number of Local Governments Reporting Plans to Override Property Tax Cap* (State government). Protections when taxes go up, Sources. Link: ok. <https://www.osc.ny.gov/press/releases/2026/08/dinapoli-growing-number-local-governments-reporting-plans-override-property-tax-cap>
 - **New York State Comptroller**, *Increase in Planned Tax Cap Overrides Suggests Growing Fiscal Pressure* (State government). Sources. Link: ok. <https://www.osc.ny.gov/files/local-government/publications/pdf/planned-tax-cap-overrides.pdf>
 - **New York State Comptroller**, *Office of the State Comptroller: school tax levy limit summary* (State government). Sources. Link: ok. <https://www.osc.ny.gov/files/local-government/publications/pdf/schooltaxlevylimits.pdf>
 - **Office of the Governor of New York**, *Governor Hochul: nearly 3 million New Yorkers receive over $2 billion in STAR relief (June 2026)* (State government). Sources. Link: blocked to scripts (403). <https://www.governor.ny.gov/news/governor-hochul-announces-nearly-3-million-new-yorkers-receive-over-2-billion-tax-relief>
@@ -2045,7 +2045,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). Sources. Also cited by AZ, CA, CO, FL, LA. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
+- **Tax Foundation**, *State Tax Ballot Measures to Watch in 2026* (Free-market groups & GOP caucuses; Oct. 7, 2026). What taxpayer groups say, Sources. Also cited by AZ, CA, CO, FL, LA. Link: ok. <https://taxfoundation.org/research/state-tax/2026-state-tax-ballot-measures/>
 
 **Local government**
 
@@ -2372,7 +2372,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Palmetto Promise Institute**, *The Legislative Session is (Mostly) Over. What Got Done?* (Free-market groups & GOP caucuses; May 22, 2026). Sources. Link: ok. <https://palmettopromise.org/the-legislative-session-is-mostly-over-what-got-done/>
+- **Palmetto Promise Institute**, *The Legislative Session is (Mostly) Over. What Got Done?* (Free-market groups & GOP caucuses; May 22, 2026). What taxpayer groups say, Sources. Link: ok. <https://palmettopromise.org/the-legislative-session-is-mostly-over-what-got-done/>
 
 **Local government**
 
@@ -2427,7 +2427,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Americans for Prosperity**, *ICYMI: AFP-SD Continues Grassroots Engagement in Back-to-Back Property Tax Town Halls with Gov. Rhoden* (Free-market groups & GOP caucuses; Feb. 18, 2026). Sources. Link: ok. <https://americansforprosperity.org/press-release/icymi-afp-sd-continues-grassroots-engagement-in-back-to-back-property-tax-town-halls-with-gov-rhoden/>
+- **Americans for Prosperity**, *ICYMI: AFP-SD Continues Grassroots Engagement in Back-to-Back Property Tax Town Halls with Gov. Rhoden* (Free-market groups & GOP caucuses; Feb. 18, 2026). What taxpayer groups say, Sources. Link: ok. <https://americansforprosperity.org/press-release/icymi-afp-sd-continues-grassroots-engagement-in-back-to-back-property-tax-town-halls-with-gov-rhoden/>
 
 **News**
 
@@ -2540,7 +2540,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 - **City Cast Austin**, *Voters Defeat Prop Q in Election That Saw Big Turnout in Austin* (News). Sources. Link: ok. <https://austin.citycast.fm/local-civics/prop-q-fails-election-voting-turnout-election-austin>
 - **Community Impact**, *City Council approves Austin's trimmed budget, lower tax rate following Prop Q election* (News). Sources. Link: ok. <https://communityimpact.com/north-central-austin/government/city-council-approves-austins-trimmed-budget-lower-tax-rate-following-prop-q-election/>
-- **Excellent Thought (Substack newsletter)**, *Property Taxes Up Again in 2024 Despite Promises of Tax Relief in 2023* (News). Sources. Link: ok. <https://excellentthought.substack.com/p/property-taxes-up-again-in-2024-despite>
+- **Excellent Thought (Substack newsletter)**, *Property Taxes Up Again in 2024 Despite Promises of Tax Relief in 2023* (News). Protections when taxes go up, Sources. Link: ok. <https://excellentthought.substack.com/p/property-taxes-up-again-in-2024-despite>
 - **KTSM 9 News (El Paso)**, *Texas House approves stricter limits on cities and counties when it comes to raising property taxes* (News). Sources. Link: ok. <https://www.ktsm.com/news/national-news/texas-house-approves-stricter-limits-on-cities-and-counties-when-it-comes-to-raising-property-taxes/amp/>
 - **KWTX (Waco)**, *Texas Gov. Greg Abbott touts ‘taxpayer empowerment’ property tax plan in Bullard* (News). Sources. Link: ok. <https://www.kwtx.com/2026/06/30/texas-gov-greg-abbott-touts-taxpayer-empowerment-property-tax-plan-bullard/>
 - **The Texan**, *Texas’ Largest City Budgets Outpace Population, Inflation Growth* (News). Sources. Link: ok. <https://thetexan.news/issues/texas-taxes-spending/texas-largest-city-budgets-outpace-population-inflation-growth/article_df965de5-f3a4-4f5b-8f06-340786eafc65.html>
@@ -2595,7 +2595,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **News**
 
-- **Deseret News**, *Utah tax officials deny tax hikes from 35 cities, school districts and other entities* (News). Sources. Link: ok. <https://www.deseret.com/utah/2025/10/02/utah-tax-officials-deny-tax-hikes-from-35-cities-school-districts-and-other-entities/>
+- **Deseret News**, *Utah tax officials deny tax hikes from 35 cities, school districts and other entities* (News). Protections when taxes go up, Sources. Link: ok. <https://www.deseret.com/utah/2025/10/02/utah-tax-officials-deny-tax-hikes-from-35-cities-school-districts-and-other-entities/>
 - **KSL (Salt Lake City)**, *These Utah cities, school districts, other entities are seeking property tax hikes* (News). Sources. Link: ok. <https://www.ksl.com/article/51357666/these-utah-cities-school-districts-other-entities-are-seeking-property-tax-hikes>
 - **KSL (Salt Lake City)**, *Why are your taxes increasing? Numerous Utah cities pursue property tax hikes* (News). Sources. Link: ok. <https://www.ksl.com/article/news/politics/why-are-your-taxes-increasing-numerous-utah-cities-pursue-property-tax-hikes/51546349>
 - **KUER (Salt Lake City public radio)**, *Phase out of Utah’s circuit breaker tax relief might be a mixed bag for seniors* (News). Sources. Link: ok. <https://www.kuer.org/politics-government/2025-03-24/phase-out-of-utahs-circuit-breaker-tax-relief-might-be-a-mixed-bag-for-seniors>
@@ -2839,7 +2839,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Free-market groups & GOP caucuses**
 
-- **Badger Institute**, *Failure of tax-and-schools deal offers chance to do better* (Free-market groups & GOP caucuses; May 14, 2026). Sources. Link: ok. <https://www.badgerinstitute.org/failure-of-tax-and-schools-deal-offers-chance-to-do-better/>
+- **Badger Institute**, *Failure of tax-and-schools deal offers chance to do better* (Free-market groups & GOP caucuses; May 14, 2026). What taxpayer groups say, Sources. Link: ok. <https://www.badgerinstitute.org/failure-of-tax-and-schools-deal-offers-chance-to-do-better/>
 
 **News**
 
@@ -3783,6 +3783,17 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
   - <https://www.talbotcountymd.gov/press-releases/council-highlights-fy27-budget-introduction>
   - <https://www.talbotcountymd.gov/uploads/File/Council_2022/Resolutions/Res.%20359%20%28Res.%20to%20Amend%20Sec.%20614%20of%20Tal.%20Co.%20Charter%20-%20.01%20%29%20As%20Approved%20by%20Voters.pdf>
   - <https://www.wyoleg.gov/Legislation/2026/HB0124>
+- 2026-12-24, read:
+  - <https://www.atr.org/>
+  - <https://atr.org/wp-content/cache/flying-press/70178b5f25c4.google-font.css>
+  - <https://atr.org/wp-content/themes/atr/assets/css/styles.min.css>
+- 2026-12-25, read:
+  - <https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Spectral:ital,wght@0,400;0,500;1,400&family=Libre+Franklin:wght@400;500;600&display=swap>
+  - <https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zcZiVbJ.woff2>
+  - <https://fonts.gstatic.com/s/spectral/v15/rnCt-xNNww_2s0amA9M8onrmTNmnUHo.woff2>
+  - <https://fonts.gstatic.com/s/spectral/v15/rnCr-xNNww_2s0amA9M5knjsS_ul.woff2>
+  - <https://fonts.gstatic.com/s/spectral/v15/rnCs-xNNww_2s0amA9vKsW3BafaPWnII.woff2>
+  - <https://fonts.gstatic.com/s/zillaslab/v12/dFa5ZfeM_74wlPZtksIFYoEf6HOpW3pwfa0.woff2>
 - 2026-12-28, search "Florida Department of Revenue Save Our Homes cap history percentage by year table": 17 results not cited:
   - Report Assessment: <https://edr.state.fl.us/Content/special-research-projects/property-tax-study/Report-Assessment.pdf>
   - files.scpafl.org: <https://files.scpafl.org/files/Public/HISTORICALVALUES/SOHHistoryChart.pdf> (opened later in the session)
@@ -3803,6 +3814,151 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
   - Portability of Save Our Homes benefits: <https://www.sc-pa.com/exemptions/homestead/save-our-homesportability>
 - 2026-12-28, read:
   - <https://floridarevenue.com/property/Documents/SaveOurHomes.pdf>
+- 2026-12-29, read:
+  - <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-3>
+  - <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-5>
+  - <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20%26%20Homestead%20Credit%20Caps_July%202026_0926-A.pdf>
+  - <https://floridataxwatch.org/Research/Full-Library/ArtMID/39591/ArticleID/18689/Truth-in-Property-Taxation-Can-be-Hard-to-Come-By>
+  - <https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by>
+  - <https://muni.org/Departments/Assembly/SiteAssets/Pages/FOCUS-Budget-and-Taxes/2026%20Property%20Taxes%20Fact%20Sheet.pdf>
+  - <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20&%20Homestead%20Credit%20Caps_July%202026_0926-A.pdf>
+  - <https://dat.maryland.gov/Pages/Tax-Rates.aspx>
+  - <https://apps.web.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf>
+- 2026-12-29, search "Florida TaxWatch "Truth in Property Taxation" can be hard to come by": 17 results not cited:
+  - Truth in Property Taxation Can be Hard to Come By: <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-5> (opened later in the session)
+  - Truth in Property Taxation Can be Hard to Come By: <https://floridataxwatch.org/Research/Full-Library/ArtMID/39591/ArticleID/18689/Truth-in-Property-Taxation-Can-be-Hard-to-Come-By> (opened later in the session)
+  - truth in property taxation can be hard to come by: <https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by> (opened later in the session)
+  - Truth in Property Taxation Can be Hard to Come By: <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-3> (opened later in the session)
+  - Truth in Property Taxation Can be Hard to Come By: <https://floridataxwatch.org/Research/Full-Library/acat/1/date/13-3-2019>
+  - The TaxWatch Research Blog: <https://floridataxwatch.org/Research/Blog/truth-in-property-taxation-often-hard-to-come-by>
+  - Truth in Property Taxation Often Hard to Come By: <https://floridataxwatch.org/Research/Full-Library/ArtMID/39591/ArticleID/16371/Truth-in-Property-Taxation-Often-Hard-to-Come-By>
+  - Report TRIM Taxation: <https://edr.state.fl.us/Content/special-research-projects/property-tax-study/Report-TRIM-Taxation.pdf>
+  - floridataxwatch.org: <https://floridataxwatch.org/?p=4913>
+  - Truth in Property Taxation Often Hard to Come By: <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-often-hard-to-come-by-5>
+  - <https://www.floridataxwatch.org/ftw-document/5686/>
+  - Property Tax Information for Taxpayers: <https://floridarevenue.com/property/pages/Taxpayers.aspx>
+  - Press Releases: <https://floridataxwatch.org/?p=4914>
+  - Truth in Millage (TRIM): <https://floridarevenue.com/property/Pages/TRIM.aspx>
+  - floridarevenue.com: <https://floridarevenue.com/property/Documents/PTSDetail.pdf>
+  - You are here: <https://www.pcpao.gov/node/803>
+  - save our taxpayers property tax relief must be accomplished equitably: <https://floridataxwatch.org/Research/Full-Library/save-our-taxpayers-property-tax-relief-must-be-accomplished-equitably>
+- 2026-12-29, search "SDAT Maryland "Tax Rates 2026-2027" tax table homestead credit": 18 results not cited:
+  - dat.maryland.gov: <https://dat.maryland.gov/media/542>
+  - Tax%20Rates%202026 2027%20 %20Tax%20Table%20%26%20Homestead%20Credit%20Caps July%202026 0926 A: <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20%26%20Homestead%20Credit%20Caps_July%202026_0926-A.pdf> (opened later in the session)
+  - Tax%20Rates%202026 2027%20 %20Tax%20Table%20%26%20Homestead%20Credit%20Caps July%202026 0726 A: <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20%26%20Homestead%20Credit%20Caps_July%202026_0726-A.pdf>
+  - dat.maryland.gov: <https://dat.maryland.gov/node/136>
+  - dat.maryland.gov: <https://dat.maryland.gov/media/245>
+  - TaxRates2025 2026: <https://dat.maryland.gov/Documents/statistics/TaxRates2025-2026.pdf>
+  - 2027fy budget docs operating E50C State Department of Assessments and Taxation: <https://mgaleg.maryland.gov/pubs/budgetfiscal/2027fy-budget-docs-operating-E50C-State-Department-of-Assessments-and-Taxation.pdf>
+  - January%201%2c%202026%20Press%20Release%20and%20Report 0326 A: <https://dat.maryland.gov/Documents/Accessible%20Documents/Real%20Property%20Reports/Reassessment%20Reports/January%201%2c%202026%20Press%20Release%20and%20Report_0326-A.pdf>
+  - County Taxes - Tax Information: <https://montgomerycountymd.gov/Finance/taxes/info.html>
+  - <https://www.princegeorgescountymd.gov/sites/default/files/media-document/Tax%20Facts%202027.pdf>
+  - Press%20Release%20 %20SDAT%e2%80%99s%202026%20Reassessment%20Shows%20Property%20Value%20Growth%20at%20Slower%20Pace%2c%20Helping%20Housing%20Affordability 0426 A: <https://dat.maryland.gov/Documents/Press%20Releases%20-%20Accessible/Press%20Release%20-%20SDAT%e2%80%99s%202026%20Reassessment%20Shows%20Property%20Value%20Growth%20at%20Slower%20Pace%2c%20Helping%20Housing%20Affordability_0426-A.pdf>
+  - dat.maryland.gov: <https://dat.maryland.gov/media/628>
+  - dat.maryland.gov: <https://dat.maryland.gov/SiteAssets/Pages/Assessment-Reports/January%201%2c%202026%20Press%20Release%20and%20Report.pdf>
+  - News%20Release SDAT%e2%80%99s%202026%20Reassessment%20Shows%20Property%20Value%20Growth%20at%20Slower%20Pace%2c%20Helping%20Housing%20Affordability: <https://dat.maryland.gov/newsroom/SiteAssets/Pages/default/News%20Release_SDAT%e2%80%99s%202026%20Reassessment%20Shows%20Property%20Value%20Growth%20at%20Slower%20Pace%2c%20Helping%20Housing%20Affordability.pdf>
+  - TP2 202(10) 2025: <https://dlslibrary.state.md.us/publications/Exec/SDAT/TP2-202(10)_2025.pdf>
+  - 2026fy budget docs operating E50C State Department of Assessments and Taxation.pdf: <https://mgaleg.maryland.gov/pubs/budgetfiscal/2026fy-budget-docs-operating-E50C-State-Department-of-Assessments-and-Taxation.pdf>
+  - \u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200bWhen and How Do You Apply?: <https://dat.maryland.gov/homeowners/Pages/homestead-tax-credit.aspx>
+  - homeowners property tax credit: <https://www.princegeorgescountymd.gov/departments-offices/finance/property-tax-credits/residential/homeowners-property-tax-credit>
+- 2026-12-29, search "Shapiro administration announces $226 million property tax relief nearly 37 Pennsylvania revenue": 14 results not cited:
+  - Shapiro Administration Makes More Than $1 Billion Available for Property Tax Relief for Homeowners Across Pennsylvania: <https://www.pa.gov/governor/newsroom/2025-press-releases/shapiro-admin-more-than--1b-for-property-tax-relief-across-penns.html>
+  - Shapiro Administration Makes More Than $1 Billion Available for Property Tax Relief for Homeowners Across Pennsylvania: <https://www.pa.gov/governor/newsroom/2025-press-releases/shapiro-admin-more-than--1b-for-property-tax-relief-across-penns>
+  - shapiro administration announces  226 million headed to nearly 376%2C000 pennsylvanians through expanded property tax rent rebate program  deadline to apply extended to december 31: <https://www.pa.gov/agencies/revenue/newsroom/shapiro-administration-announces--226-million-headed-to-nearly-376%2C000-pennsylvanians-through-expanded-property-tax-rent-rebate-program--deadline-to-apply-extended-to-december-31>
+  - property tax rent rebate program delivers more than  1 1 billion under governor shapiros leadership: <https://www.pa.gov/agencies/revenue/newsroom/property-tax-rent-rebate-program-delivers-more-than--1-1-billion-under-governor-shapiros-leadership.>
+  - property tax rent rebate program delivers more than  1 1 billion under governor shapiros leadership: <https://www.pa.gov/agencies/revenue/newsroom/property-tax-rent-rebate-program-delivers-more-than--1-1-billion-under-governor-shapiros-leadership>
+  - under governor shapiro  ptrr delivers more than  1 1 billion in: <https://www.pa.gov/governor/newsroom/2026-press-releases/under-governor-shapiro--ptrr-delivers-more-than--1-1-billion-in->
+  - <https://www.governor.pa.gov/?p=6415737>
+  - shapiro administration makes record amount of state funding avai: <https://www.pa.gov/governor/newsroom/2024-press-releases/shapiro-administration-makes-record-amount-of-state-funding-avai>
+  - gov shapiro announces opening of the property tax rent rebate ap: <https://www.pa.gov/governor/newsroom/2026-press-releases/gov-shapiro-announces-opening-of-the-property-tax-rent-rebate-ap>
+  - gov shapiro announces opening 2025 property tax rent rebate appl: <https://www.pa.gov/governor/newsroom/2025-press-releases/gov-shapiro-announces-opening-2025-property-tax-rent-rebate-appl.html>
+  - governor shapiro announces opening of the property tax rent rebate application for eligible older pennsylvanians, people with disabilities: <https://www.pa.gov/agencies/revenue/newsroom/governor-shapiro-announces-opening-of-the-property-tax-rent-rebate-application-for-eligible-older-pennsylvanians,-people-with-disabilities>
+  - Lowering Costs for You: <https://www.pa.gov/en/governor/governor-shapiro-s-accomplishments/lowering-costs-for-families.html>
+  - Property tax relief coming for millions of Pennsylvanians: <https://www.cbsnews.com/amp/pittsburgh/news/property-tax-relief-coming-for-millions-of-pennsylvanians>
+  - governor shapiro and secretary browne announce  258 million headed to seniors and pennsylvanians with disabilities starting july 1st as 2024 property tax rent rebate checks go out: <https://www.pa.gov/agencies/revenue/newsroom/governor-shapiro-and-secretary-browne-announce--258-million-headed-to-seniors-and-pennsylvanians-with-disabilities-starting-july-1st-as-2024-property-tax-rent-rebate-checks-go-out>
+- 2026-12-29, search "Metro affordable housing bond 2025 annual report oregonmetro.gov": 17 results not cited:
+  - <https://www.portland.gov/phb/documents/2025-metro-housing-bond-progress-report-portland/download>
+  - 2024 Metro Housing Bond Annual Report 1: <https://www.oregonmetro.gov/sites/default/files/2025/06/05/2024-Metro-Housing-Bond-Annual-Report_1.pdf>
+  - rim.oregonmetro.gov: <https://rim.oregonmetro.gov/WebDrawer/Record/783944/File/document>
+  - affordable housing bond oversight committee meeting packet 20250514: <https://www.oregonmetro.gov/sites/default/files/metro-events/affordable-housing-bond-oversight-committee-meeting-packet-20250514.pdf>
+  - rim.oregonmetro.gov: <https://rim.oregonmetro.gov/WebDrawer/Record/781986/File/document>
+  - rim.oregonmetro.gov: <https://rim.oregonmetro.gov/WebDrawer/Record/785321/File/document>
+  - rim.oregonmetro.gov: <https://rim.oregonmetro.gov/WebDrawer/Record/781987/File/document>
+  - <https://www.portland.gov/phb/documents/2024-metro-bond-annual-progress-report/download>
+  - affordable housing bond oversight committee meeting packet 20250319: <https://oregonmetro.gov/sites/default/files/metro-events/affordable-housing-bond-oversight-committee-meeting-packet-20250319.pdf>
+  - rim.oregonmetro.gov: <https://rim.oregonmetro.gov/WebDrawer/Record/781975/File/document>
+  - <https://www.portland.gov/phb/documents/metro-housing-bond-portland-local-implementation-strategy-amended-march-2026/download>
+  - FINAL 2025 Annual Report: <https://www.nashville-mdha.org/wp-content/uploads/2026/08/FINAL-2025-Annual-Report.pdf>
+  - rim.oregonmetro.gov: <https://rim.oregonmetro.gov/WebDrawer/Record/781976/File/document>
+  - affordable housing bond oversight committee meeting packet 20250204: <https://oregonmetro.gov/sites/default/files/metro-events/affordable-housing-bond-oversight-committee-meeting-packet-20250204.pdf>
+  - <https://www.lrl.mn.gov/docs/2026/mandated/260058.pdf>
+  - <https://www.lrl.mn.gov/docs/2026/mandated/261880.pdf>
+  - 2023 Metro Housing Bond Annual Report: <https://oregonmetro.gov/sites/default/files/2024/06/25/2023-Metro-Housing-Bond-Annual-Report.pdf>
+- 2026-12-29, search "Indiana DLGF memo legislation affecting deductions credits 2026 Cockerill": 15 results not cited:
+  - 250612 Cockerill Memo Legislation Affecting Deductions, Exemptions, and Credits: <https://www.in.gov/dlgf/files/2025-memos/250612-Cockerill-Memo-Legislation-Affecting-Deductions,-Exemptions,-and-Credits.pdf>
+  - 260617 Lucas Presentation 2026 Legislative Overview 2 pm Final: <https://www.in.gov/dlgf/files/2026-presentations/260617-Lucas-Presentation-2026-Legislative-Overview-2-pm-Final.pdf>
+  - 260519 Lucas Culy Presentation Deductions and Credits: <https://www.in.gov/dlgf/files/2026-presentations/260519-Lucas-Culy-Presentation-Deductions-and-Credits.pdf>
+  - 250618 Crisler Lucas Marusarz Presentation 2025 Legislative Overview 10 am: <https://www.in.gov/dlgf/files/2025-presentations/250618-Crisler-Lucas-Marusarz-Presentation-2025-Legislative-Overview-10-am.pdf>
+  - Legislation Affecting School Funding Matters: <https://www.in.gov/dlgf/files/2026-memos/Legislation-Affecting-School-Funding-Matters.pdf>
+  - legislative synopsis 2026: <https://www.in.gov/dor/files/legislative-synopsis-2026.pdf>
+  - 250807 Cockerill Presentation Treasurer Conference: <https://www.in.gov/dlgf/files/2025-presentations/250807-Cockerill-Presentation-Treasurer-Conference.pdf>
+  - 260429 Cockerill Memo Legislation Affecting Assessment Matters: <https://www.in.gov/dlgf/files/2026-memos/260429-Cockerill-Memo-Legislation-Affecting-Assessment-Matters.pdf>
+  - 250618 FAQ Webinar Legislative Update: <https://www.in.gov/dlgf/files/2025-presentations/250618-FAQ-Webinar-Legislative-Update.pdf>
+  - Archive: 2026 | 2025 | 2024 | 2023 | 2022: <https://www.in.gov/dlgf/memos-and-presentations/memos/2025-memos>
+  - Jacoboski Memo 2025 Legislation Implementation Certified Software Vendors 2: <https://www.in.gov/dlgf/files/2025-memos/Jacoboski-Memo-2025-Legislation-Implementation-Certified-Software-Vendors-2.pdf>
+  - 240618 Shackle Memo Legislation Affecting Deductions and Exemptions: <https://in.gov/dlgf/files/2024-memos/240618-Shackle-Memo-Legislation-Affecting-Deductions-and-Exemptions.pdf>
+  - 260527 Jacoboski Memo Update to 50 IAC 26 Code Lists: <https://www.in.gov/dlgf/files/2026-memos/260527-Jacoboski-Memo-Update-to-50-IAC-26-Code-Lists.pdf>
+  - 260603 Cockerill Memo Legislation Affecting Fire Protection and Emergency Medical Service Funding Matters: <https://www.in.gov/dlgf/files/2026-memos/260603-Cockerill-Memo-Legislation-Affecting-Fire-Protection-and-Emergency-Medical-Service-Funding-Matters.pdf>
+  - legislative session 2026 news release: <https://www.in.gov/dor/files/legislative-session-2026-news-release.pdf>
+- 2026-12-29, search "Anchorage Assembly 2026 property taxes fact sheet tax cap muni.org": 15 results not cited:
+  - Joint%20Assembly%20School%20Board%20Meeting%20Presentation%20 %20Budget%20%26%20Funding%20History%20DISTRIBUTION: <https://www.muni.org/Departments/Assembly/Documents/Joint%20Assembly%20School%20Board%20Meeting%20Presentation%20-%20Budget%20%26%20Funding%20History%20DISTRIBUTION.pdf>
+  - Web 2026%20Revised%20Book: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/2026%20Revised/Web-2026%20Revised%20Book.pdf>
+  - Web 00%20 %20GG%20Introduction%202026%201Q: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/2026%20Revised/Web-00%20-%20GG%20Introduction%202026%201Q.pdf>
+  - AO%202026 043%2c%20with%20Conforming%20Amendments: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/AO%202026-043%2c%20with%20Conforming%20Amendments.pdf>
+  - 2026 0122%20MOA%20Budget%20101%20Presentation BAC: <https://www.muni.org/Departments/budget/OperatingArchive/Documents/2026/2026-0122%20MOA%20Budget%20101%20Presentation_BAC.pdf>
+  - <https://www.muni.org/Departments/Assembly/SiteAssets/Pages/FOCUS-Budget-and-Taxes/Budget%20Workshop%20Handout.pdf>
+  - AO%202026 43%20 %20General%20Government%202025%20Tax%20Rate: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/AO%202026-43%20-%20General%20Government%202025%20Tax%20Rate.pdf>
+  - muni.org: <https://muni.org/Departments/Assembly/SiteAssets/Pages/FOCUS-Budget-and-Taxes/2024%20Property%20Taxes%20Fact%20Sheet.pdf>
+  - Web%2002%20 %20Budget%20Overview: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/2026%20Approved/Web%2002%20-%20Budget%20Overview.pdf>
+  - Web 03%20 %20GG%20Taxes%202026%201Q: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/2026%20Revised/Web-03%20-%20GG%20Taxes%202026%201Q.pdf>
+  - Web 01%20 %20GG%20Assembly%20Documents%202026%201Q: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/2026%20Revised/Web-01%20-%20GG%20Assembly%20Documents%202026%201Q.pdf>
+  - muni.org: <https://muni.org/Departments/Assembly/Documents/2022%20MOA%20Property%20Taxes%20Fact%20Sheet.pdf>
+  - 2026 0106%20MOA%20Budget%20101%20Presentation FINAL: <https://www.muni.org/Departments/Assembly/SiteAssets/Pages/FOCUS-Budget-and-Taxes/2026-0106%20MOA%20Budget%20101%20Presentation_FINAL.pdf>
+  - 10.G.17.  AO%202026 44 2026%201Q%20ASD%20Tax%20Levy%20AO: <https://www.muni.org/Departments/Assembly/Documents/10.G.17.--AO%202026-44_2026%201Q%20ASD%20Tax%20Levy%20AO.pdf>
+  - Web%202026%20 %20Appendix%20G: <https://www.muni.org/Departments/budget/operatingBudget/2026%20GGOB/2026%20Approved/Web%202026%20-%20Appendix%20G.pdf>
+- 2026-12-29, search "Anchorage Assembly "AIM 8-2025" tax cap": 17 results not cited:
+  - The Tax Cap: A Post-Unification Policy that Endures: <https://www.muni.org/50/PressReleases/Pages/The-Tax-Cap-Endures.aspx>
+  - AO%202024 105%28SA%29 1 AO%20Project%20Anchorage%20Sales%20Tax DRAFT%20Feb2025.V2.1: <https://muni.org/Departments/Assembly/SiteAssets/Pages/Project-Anchorage-Sales-Tax-Proposal/AO%202024-105%28SA%29_1_AO%20Project%20Anchorage%20Sales%20Tax_DRAFT%20Feb2025.V2.1.pdf>
+  - AR%202025 265%2c%20As%20Amended: <https://www.muni.org/Departments/Assembly/SiteAssets/Pages/FOCUS-Budget-and-Taxes/AR%202025-265%2c%20As%20Amended.pdf>
+  - Joint%20Assembly%20School%20Board%20Meeting%20Presentation%20 %20Budget%20%26%20Funding%20History%20DISTRIBUTION: <https://www.muni.org/Departments/Assembly/Documents/Joint%20Assembly%20School%20Board%20Meeting%20Presentation%20-%20Budget%20%26%20Funding%20History%20DISTRIBUTION.pdf>
+  - get documents: <https://www.akleg.gov/basis/get_documents.asp?docid=5262>
+  - 10.G.11.  AO%202024 105%28S 2%29: <https://muni.org/Departments/Assembly/SiteAssets/Pages/Project-Anchorage-Sales-Tax-Proposal/10.G.11.--AO%202024-105%28S-2%29.pdf>
+  - Web 00%20 %20General%20Government%20Introduction%202025%201Q: <https://www.muni.org/Departments/budget/operatingBudget/2025%20GGOB/2025%20Revised%20Final/Web-00%20-%20General%20Government%20Introduction%202025%201Q.pdf>
+  - Web 2025%20Revised%20Book: <https://www.muni.org/Departments/budget/operatingBudget/2025%20GGOB/2025%20Revised%20Final/Web-2025%20Revised%20Book.pdf>
+  - AO%202025 46%20 %20Anchorage%20School%20District%202025%20Tax%20Rate: <https://muni.org/Departments/budget/operatingBudget/2025%20GGOB/2025%20Revised/AO%202025-46%20-%20Anchorage%20School%20District%202025%20Tax%20Rate.pdf>
+  - 10.G.10.  AO%202024 105: <https://muni.org/Departments/Assembly/Documents/10.G.10.--AO%202024-105.pdf>
+  - ao 2024 105 1 ao project anchorage v43 clean for submissiondocx: <https://s3.documentcloud.org/documents/25282562/ao_2024-105_1_ao_project_anchorage_v43_clean_for_submissiondocx.pdf>
+  - anchorage assembly rejects special election on proposed 3 sales tax: <https://www.adn.com/alaska-news/anchorage/2025/03/19/anchorage-assembly-rejects-special-election-on-proposed-3-sales-tax/>
+  - 2025 0821%20BFC%20 %20AR%202025 XXX%20FY26%20Budget%20Priorities DRAFT%20(clean): <https://www.muni.org/Departments/Assembly/SiteAssets/Pages/BudgetandFinanceCommittee-of-the-Whole/2025-0821%20BFC%20-%20AR%202025-XXX%20FY26%20Budget%20Priorities_DRAFT%20(clean).pdf>
+  - AO 2025 117 2 AM FOR AO 2025 XX BED TAX INCREASE BRAWLEY FINAL.DOCX: <https://www.muni.org/Departments/Assembly/SiteAssets/Pages/Tax-Reform-Proposals/AO_2025-117_2_AM_FOR_AO_2025-XX_BED_TAX_INCREASE_BRAWLEY_FINAL.DOCX.pdf>
+  - Web 05%20 %20School%20Documents%20and%20Tax%202025%201Q: <https://www.muni.org/Departments/budget/operatingBudget/2025%20GGOB/2025%20Revised%20Final/Web-05%20-%20School%20Documents%20and%20Tax%202025%201Q.pdf>
+  - AO%202025 97%20Worksession: <https://www.muni.org/Departments/Assembly/Documents/AO%202025-97%20Worksession.pdf>
+  - anchorage assembly approves 657 million budget for 2026: <https://www.adn.com/alaska-news/anchorage/2025/11/19/anchorage-assembly-approves-657-million-budget-for-2026/>
+- 2026-12-29, search "Maine Public Law 2005 chapter 2 LD 1 "An Act To Increase the State Share of Education Costs, Reduce Property Taxes" text": 14 results not cited:
+  - 05 LD1 TextChapter2: <https://www.maine.gov/dafs/bablo/sites/maine.gov.dafs.economist/files/pub/05-LD1-TextChapter2.pdf>
+  - PL2005Chapter2 LD1: <https://apps.web.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf> (opened later in the session)
+  - 122 LD 0001: <https://lldc.mainelegislature.org/Open/LDs/122/122-LD-0001.pdf>
+  - PUBLIC2 1: <https://legislature.maine.gov/legis/bills/bills_122nd/chapters/PUBLIC2-1.asp>
+  - LD000101 69: <https://legislature.maine.gov/legis/bills/bills_122nd/billtexts/LD000101-69.asp>
+  - MAINE STATE LEGISLATURE: <https://lldc.mainelegislature.org/Open/Sums/122/sum122-LD-0001A.pdf>
+  - PUBLIC2 1: <https://mainelegislature.org/legis/bills/bills_122nd/chapters/PUBLIC2-1.asp>
+  - LD000101 21: <https://legislature.maine.gov/legis/bills/bills_122nd/billtexts/LD000101-21.asp>
+  - LD000101 19: <https://legislature.maine.gov/legis/bills/bills_122nd/billtexts/LD000101-19.asp>
+  - LD000101 1: <https://legislature.maine.gov/legis/bills/bills_122nd/billtexts/LD000101-1.asp>
+  - Previous PageTable Of ContentsNext Page: <https://legislature.maine.gov/ros/LOM/LOM122nd/1Pub1-40/Pub1-40-01.htm>
+  - MAINE STATE LEGISLATURE: <https://lldc.mainelegislature.org/Open/Laws/2003/2003_IB_c002.pdf>
+  - LD046801 338: <https://legislature.maine.gov/legis/bills/bills_122nd/billtexts/LD046801-338.asp>
+  - lh122 LD 0001: <https://lldc.mainelegislature.org/Open/Meta/LegHist/122/lh122-LD-0001.pdf>
 - The Georgia State University Center for State and Local Finance HB 581 analysis and the Talbot County FY27 budget release (both read on 2026-12-13, listed above) were proposed by the audit and dropped because they returned 404 at the final link check.
 
 **In your original matrix or the audit files, removed from the site.** Titles and states come from the workbook's Sources sheet where it lists the address; for addresses that appear only inside a matrix cell, the state is that row and the title is the address. The audit integration (Dec. 13, 2026) replaced or dropped addresses that no longer worked and one miscited statute (Ohio R.C. 1313.36, a receivership section); where a patch file names the address exactly, it is given.
@@ -3846,6 +4002,12 @@ This section was first written before the code review (Part 4). It now records w
 - Titles with a site name after a vertical bar (" | ") now use a dash.
 - The archived Common Sense Institute ranking (archive.commonsenseinstituteus.org), cited in nine states, returned 404. Every citation now points to the live copy already cited for Iowa.
 - Replaced with live successors: the Indiana DLGF memo of May 27, 2026 (the address without commas), the Maryland SDAT 2026-27 tax table (the July revision; the September revision cited before is gone at both spellings, and the July file carries the figures the Maryland page cites: county homestead caps from 0% in Talbot and Worcester to 10%), and P.L. 2005, ch. 2 for Maine (the Legislature's copy).
+- Address changes made by the review (old, then new):
+  - <https://archive.commonsenseinstituteus.org/iowa/research/taxes-and-fees/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade> became <https://commonsenseinstituteus.org/iowa/research/iowa-leads-the-nation-in-property-tax-relief-ranking-state-reforms-of-the-past-decade/>
+  - <https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions,-Credits,-and-Exemptions.pdf> became <https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Exemptions.pdf>
+  - <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20%26%20Homestead%20Credit%20Caps_July%202026_0926-A.pdf> became <https://dat.maryland.gov/SiteAssets/Pages/Tax-Rates/Tax%20Rates%202026-2027%20-%20Tax%20Table%20&%20Homestead%20Credit%20Caps_July%202026_0726-A.pdf>
+  - <https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-3> became <https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by/>
+  - <https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf> became <https://lldc.mainelegislature.org/Open/Laws/2005/2005_PL_c002.pdf>
 - Two earlier "404" results were faults in the first link check, which cut addresses at commas and parentheses: the Pennsylvania $226 million release returns 200, and the Ballotpedia Arizona measure page blocks scripts (403). The second check fed full addresses.
 - The code review found data the rebuilt site had never shown: author names on 159 taxpayer-group statements, 23 items cited elsewhere in the research, 55 groups checked with nothing since 2021, truth-in-taxation outcomes for 10 states, and four Census source notes. All now appear on the state pages, and the build check covers them.
 - Every address in the data now appears on a page.
