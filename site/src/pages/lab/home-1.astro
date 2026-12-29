@@ -4,6 +4,7 @@ import Layout from '../../v/a/Layout.astro';
 import Torch from '../../components/labhome/Torch.astro';
 import MapTail from '../../components/labhome/MapTail.astro';
 import { ROWS, LIMITS, FIELDS, US, median, signed, ASOF_NOTE } from '../../lib/labhome';
+const chg = (v: number) => `${v >= 0 ? 'up' : 'down'} ${Math.abs(v).toFixed(1)}%`;
 const P = import.meta.env.BASE_URL.replace(/\/$/, '');
 const W = 640, H = 400, L = 52, R = 16, T = 20, B = 40;
 const ticks = [-25, 0, 25, 50, 75, 100, 125];
@@ -30,10 +31,16 @@ const charts = LIMITS.map((k) => {
     return { st, lab, cx, dots, med, n: rows.length };
   });
   const g = (st: string) => groups.find((x) => x.st === st)!;
-  const say = `With a ${FIELDS[k].short.toLowerCase()} in force (${g('Yes').n} states), the median state's property tax per person rose ${signed(g('Yes').med!)} after inflation. With none (${g('No').n} states), ${signed(g('No').med!)}.`;
+  const part = (x: any, lab: string) => x.n === 0 ? '' : x.n <= 5
+    ? `${lab}: ${x.dots.map((d: any) => `${d.name} (${chg(d.g02)})`).join(', ')}.`
+    : `${lab}: ${x.n} states, median ${chg(x.med)}.`;
+  const say = [part(g('Yes'), `${FIELDS[k].short} in force today`), part(g('Partial'), 'Partial'), part(g('No'), 'None')].filter(Boolean).join(' ');
   return { k, groups, say };
 });
 const usY = Y(US.real_pc_2002_2024);
+const cvs = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.ab);
+const cvR = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.cv);
+const caveat = `Statuses are the laws in force today. Some arrived late in the period (Georgia's floating exemption in 2024, Iowa's levy limit from FY2028) and one ended (Maine's municipal levy limit, 2005 to 2024), so the chart compares states and does not isolate any one limit's effect. Maine's latest year is FY2023. FY2024 figures for ${cvs.join(', ')} are Census sample estimates with coefficients of variation from ${Math.min(...cvR)}% to ${Math.max(...cvR)}%.`;
 const table = [...ROWS].sort((a: any, b: any) => a.g02 - b.g02);
 const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Partial' : 'None');
 ---
@@ -41,8 +48,8 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
   <div class="wrap h1x">
     <section class="h1-q" aria-labelledby="h1-ask">
     <Torch n="1">
-      <h2 id="h1-ask" class="h1-ask">Does a limit keep property taxes down?</h2>
-      <p class="h1-sub">It depends on the kind. Pick one of the four limits.</p>
+      <h2 id="h1-ask" class="sr-only">Does the kind of limit matter?</h2>
+      <p class="h1-sub">Change in property tax per person after inflation, FY2002 to FY2024, by whether a state has each limit. Pick one.</p>
       <div class="h1-pick" role="radiogroup" aria-labelledby="h1-ask">
         {LIMITS.map((k) => <label><input type="radio" name="h1k" value={k} checked={k === 'levy'} /><span>{FIELDS[k].short}</span></label>)}
       </div>
@@ -51,7 +58,7 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
       {charts.map((c) => (
         <div class="h1-chart" data-k={c.k} hidden={c.k !== 'levy'}>
           <figure class="h1-fig">
-            <figcaption>Change in property tax per person after inflation, FY2002 to FY2024. Each dot is a state; select one to open its page.</figcaption>
+            <figcaption>Each dot is a state. Select one to open its page.</figcaption>
             <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`States grouped by ${FIELDS[c.k].short.toLowerCase()} status`}>
               {ticks.map((v) => (<>
                 <line class={`gl${v === 0 ? ' z' : ''}`} x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} />
@@ -62,10 +69,11 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
               {c.groups.map((g) => (<>
                 <text class="gh" x={g.cx} y={H - 12} text-anchor="middle">{g.lab} ({g.n})</text>
                 {g.med != null && <line class="med" x1={g.cx - colW / 2 + 16} x2={g.cx + colW / 2 - 16} y1={Y(g.med)} y2={Y(g.med)} />}
-                {g.dots.map((d: any) => (
-                  <a href={`${P}${d.href}`} class="dot" aria-label={`${d.name}: ${signed(d.g02)}`}>
+                {g.dots.map((d: any, i: number) => (
+                  <a href={`${P}${d.href}`} class={`dot${i === 0 || i === g.dots.length - 1 ? ' ex' : ''}`} aria-label={`${d.name}: ${signed(d.g02)}`}>
+                    <circle class="hit" cx={d.x} cy={d.y} r="11" />
                     <circle cx={d.x} cy={d.y} r="5" />
-                    <text x={d.x + 9} y={d.y + 4}>{d.ab} {signed(d.g02)}</text>
+                    <text x={d.x < g.cx ? d.x - 9 : d.x + 9} y={d.y + 4} text-anchor={d.x < g.cx ? 'end' : 'start'}>{d.ab} {signed(d.g02)}</text>
                   </a>
                 ))}
               </>))}
@@ -74,7 +82,7 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
           </figure>
         </div>
       ))}
-      <p class="h1-src">{ASOF_NOTE} A limit in force is one the state's file counts as binding; partial means it covers only some governments or some taxes.</p>
+      <p class="h1-src">{ASOF_NOTE} In force means the state's file counts the limit as binding; partial means it covers only some governments or some taxes. {caveat}</p>
       <details class="h1-tab">
         <summary>All 50 states as a table</summary>
         <table class="agate">
@@ -93,8 +101,7 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
   }));
 </script>
 <style>
-  .h1-ask { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; max-width: 20em; }
-  .h1-sub { font-size: 1.15rem; color: var(--ink-2); margin: 8px 0 16px; }
+  .h1-sub { font: 400 1rem/1.45 var(--font-agate); color: var(--ink-2); margin: 4px 0 14px; max-width: 34em; }
   .h1-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .h1-pick label { position: relative; cursor: pointer; }
   .h1-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -112,19 +119,22 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
   .h1-fig .us { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
   .h1-fig .med { stroke: var(--accent); stroke-width: 2.5; }
   .h1-fig .dot circle { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+  .h1-fig .dot circle.hit { fill: transparent; stroke: none; }
+  .h1-fig .dot.ex text { opacity: 1; font-weight: 400; fill: var(--ink-2); }
   .h1-fig .dot text { font: 600 12px var(--font-agate); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; opacity: 0; pointer-events: none; }
-  .h1-fig .dot:hover circle, .h1-fig .dot:focus-visible circle { fill: var(--accent); }
+  .h1-fig .dot:hover circle:not(.hit), .h1-fig .dot:focus-visible circle:not(.hit) { fill: var(--accent); }
+  .h1-fig .dot:hover text, .h1-fig .dot:focus-visible text { font-weight: 600; fill: var(--ink); }
   .h1-fig .dot:hover text, .h1-fig .dot:focus-visible text { opacity: 1; }
   .h1-fig .dot:focus-visible { outline: none; }
-  .h1-fig .dot:focus-visible circle { stroke: var(--focus); stroke-width: 3; }
+  .h1-fig .dot:focus-visible circle:not(.hit) { stroke: var(--focus); stroke-width: 3; }
   .h1-key { font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-top: 4px; display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; }
   .h1-key span { display: inline-block; width: 20px; margin-right: -12px; }
   .k-med { border-top: 2.5px solid var(--accent); } .k-us { border-top: 1.5px dashed var(--ink-2); }
   .h1-src { font: 400 0.8125rem var(--font-agate); color: var(--muted); max-width: 52em; margin-top: 12px; }
   @media (max-width: 600px) {
-    .h1-fig .ax, .h1-fig .us-t { font-size: 17px; } .h1-fig .gh { font-size: 18px; }
-    .h1-fig .dot circle { r: 6px; }
-    .h1-fig .dot text { font-size: 18px; }
+    .h1-fig .ax, .h1-fig .us-t { font-size: 20px; } .h1-fig .gh { font-size: 21px; }
+    .h1-fig .dot circle:not(.hit) { r: 7px; }
+    .h1-fig .dot text { font-size: 20px; }
   }
   .h1-tab { margin: 16px 0 8px; } .h1-tab summary { cursor: pointer; font: 600 0.9375rem var(--font-agate); }
   .h1-tab summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

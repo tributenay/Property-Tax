@@ -45,3 +45,4 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 - Question + computed answer + one control (pick a limit) on the first screen. Strip plot: each state a dot by status of that limit, y = change in per-person tax after inflation FY2002-24, accent median per group, dashed U.S. line. Table of all 50 below.
 - Finding it surfaces: levy limits in force median +21.4% vs +30.8% without; rate caps make no difference (+25.5% vs +24.5%).
 - Words desk 96, phone 56.
+- Revision after advisor: no display question (it echoed the headline the user removed and the state-layout header); the control and a computed dek-size sentence lead. Groups of five or fewer name their states instead of a median (spending: AZ, NJ, CO, CA). "In force today" plus a caveat that statuses are current, Georgia/Iowa/Maine timing, Maine FY2023 and six sample estimates. Extreme dot in each group labelled; 22px hit circles; phone text ~11px.
