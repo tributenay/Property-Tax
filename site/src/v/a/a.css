@@ -189,6 +189,9 @@ button, input, select { font: inherit; color: inherit; }
 .ch-body > * { break-inside: avoid; }
 .ch-body :is(h3, h4) { font: 700 1rem var(--font-display); margin: 0 0 4px; }
 .ch-body li span.tt-by { display: inline; font-size: inherit; color: var(--ink-2); }
+.tt-more { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); } .tt-silent li { font-size: 0.875rem; color: var(--ink-2); }
+.ch-src, .tnt-out .src { font: 0.8125rem var(--font-agate); color: var(--muted); }
+.tnt-out { margin: 12px 0 0; padding: 12px 16px; background: var(--sheet); border-left: 3px solid var(--ink); } .tnt-out h3 { font-size: 1.05rem; margin-bottom: 4px; } .tnt-out p { margin: 0 0 4px; font-size: 0.96875rem; }
 .ch-body ul { list-style: none; padding: 0; margin: 0 0 12px; }
 .ch-body li { margin-bottom: 8px; text-align: left; }
 .ch-body li span { display: block; font-size: 0.8125rem; color: var(--muted); }

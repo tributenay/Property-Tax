@@ -1,0 +1,19 @@
+---
+// One statement from a taxpayer group: the group, then author or context and the title in quotation marks, then the gist.
+// Same join as the original single-page guide: "Author, “Title”"; with no title, the context line and a Read it link.
+interface Props { t: any }
+const { t } = Astro.props;
+const sep = t.pre && / in$/.test(t.pre) ? ' ' : ', ';
+/* The title sits in double quotation marks, so quotation marks inside it become single */
+const ti = (t.ti || '').replace(/"([^"]*)"/g, '‘$1’').replace(/“/g, '‘').replace(/”/g, '’');
+---
+<li>
+  <h3>{t.o}</h3>
+  <p>
+    {t.pre && <span class="tt-by">{t.pre}{ti ? sep : ''}</span>}
+    {ti && <>“{t.u ? <a href={t.u}>{ti}</a> : ti}”</>}
+    {!ti && t.u && <> <a href={t.u}>Read it</a></>}
+    {t.d && <span>{t.d}</span>}
+  </p>
+  {t.post && <p class="tt-p">{t.post}</p>}
+</li>

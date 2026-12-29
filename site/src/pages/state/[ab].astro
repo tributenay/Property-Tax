@@ -13,6 +13,7 @@ const m = stateModel(s);
 const base = import.meta.env.BASE_URL.replace(/\/$/, ''), P = base;
 const yEnd = m.xs[m.xs.length - 1] || 2024;
 const other = s.ab === 'AZ' ? 'WY' : 'AZ';
+const tntOut: [string, string][] = []; for (let i = 0; i < (s.tntOut || []).length; i += 2) tntOut.push([s.tntOut[i], s.tntOut[i + 1]]);
 /* Caveats on the per-person record: a shortened series, a sample estimate, a verdict set by judgment */
 const recNotes = [m.rec?.note, m.rec?.cv && !m.rec?.note ? `The Census FY2024 figure for ${s.name} is a sample estimate with a ${m.rec.cv}% coefficient of variation, so single-year changes are uncertain.` : '', s.vnote].filter(Boolean);
 ---
@@ -54,6 +55,12 @@ const recNotes = [m.rec?.note, m.rec?.cv && !m.rec?.note ? `The Census FY2024 fi
         <h2 class="part-h" id="protections">Protections when taxes go up</h2>
         <p class="part-d">{m.inForce(PROTECTIONS)} of {PROTECTIONS.length} in force. Notice, votes and rollbacks before a government can collect more.</p>
         {PROTECTIONS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
+        {tntOut.length > 0 && (
+          <div class="tnt-out">
+            <h3>What happened when governments raised taxes</h3>
+            {tntOut.map(([t, u]: any) => <p>{t}{u && <> <a class="src" href={u}>{new URL(u).hostname.replace(/^www\./, '')}</a></>}</p>)}
+          </div>
+        )}
 
         <h2 class="part-h" id="relief">Relief and the state's role</h2>
         <p class="part-d">Who the limits cover, breaks for homeowners, and state money that pays local bills.</p>

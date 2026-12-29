@@ -2,7 +2,13 @@
 // The full research file for one state, one closed topic at a time. Same content in every direction.
 interface Props { m: any; cls?: string }
 const { m, cls = 'chapter' } = Astro.props;
+import TtItem from './TtItem.astro';
 const s = m.s;
+const ttx = s.ttx || [], silent = s.ttSilent || [];
+const g = new Set(m.tt.map((t: any) => t.o)).size;
+const ttLine = m.tt.length
+  ? `${m.tt.length} ${m.tt.length === 1 ? 'statement' : 'statements'} from ${g} ${g === 1 ? 'group' : 'groups'}`
+  : ttx.length ? `${ttx.length} ${ttx.length === 1 ? 'item' : 'items'} cited in the research` : `${silent.length} ${silent.length === 1 ? 'group' : 'groups'} checked`;
 ---
 {m.loop.length > 0 && (
   <details class={cls}>
@@ -22,13 +28,18 @@ const s = m.s;
     <div class="ch-body">
       <dl class="govs">{m.govRows.map(([l, v]: any) => <div><dt>{l}</dt><dd class="num">{v.toLocaleString('en-US')}</dd></div>)}</dl>
       <p>{s.juris}</p>{s.jnote && <p class="note">{s.jnote}</p>}
+      <p class="ch-src">Source: U.S. Census Bureau, 2022 Census of Governments{s.jsrc ? `; ${s.jsrc}` : ''}.</p>
     </div>
   </details>
 )}
-{m.tt.length > 0 && (
+{(m.tt.length > 0 || ttx.length > 0 || silent.length > 0) && (
   <details class={cls}>
-    <summary><span class="ch-t">What taxpayer groups say</span><span class="ch-s">{(() => { const g = new Set(m.tt.map((t: any) => t.o)).size; return `${m.tt.length} ${m.tt.length === 1 ? 'statement' : 'statements'} from ${g} ${g === 1 ? 'group' : 'groups'}`; })()}</span></summary>
-    <div class="ch-body"><ul class="tt">{m.tt.map((t: any) => <li><h3>{t.o}</h3><p>{t.ti && t.pre && <span class="tt-by">{t.pre}: </span>}{t.u ? <a href={t.u}>{t.ti || t.pre}</a> : (t.ti || t.pre)}{t.d && <span>{t.d}</span>}</p>{t.post && <p class="tt-p">{t.post}</p>}</li>)}</ul></div>
+    <summary><span class="ch-t">What taxpayer groups say</span><span class="ch-s">{ttLine}</span></summary>
+    <div class="ch-body">
+      {m.tt.length > 0 && <ul class="tt">{m.tt.map((t: any) => <TtItem t={t} />)}</ul>}
+      {ttx.length > 0 && <div class="tt-more"><h3>Also cited in this guide's research ({ttx.length})</h3><ul class="tt">{ttx.map((t: any) => <TtItem t={t} />)}</ul></div>}
+      {silent.length > 0 && <div class="tt-more"><h3>Also checked, with no property tax work since 2021 ({silent.length})</h3><ul class="tt-silent">{silent.map((x: any) => <li>{x.t}{x.u && <> <a href={x.u}>Link</a></>}</li>)}</ul></div>}
+    </div>
   </details>
 )}
 {(s.res || []).length > 0 && (

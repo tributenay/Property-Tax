@@ -6,6 +6,8 @@ def txt(p):
     h=open(p).read(); h=re.sub(r'<script.*?</script>','',h,flags=re.S); h=re.sub(r'<style.*?</style>','',h,flags=re.S)
     return html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',h)))
 norm=lambda s:re.sub(r'\s+',' ',s).strip()
+# Quotation marks are compared loosely: a quoted title inside quotation marks is set with single quotes
+qn=lambda s:re.sub('["“”‘’\']',"'",s)
 P=json.load(open('scripts/protected.json'))
 home=txt(f'dist/{PRE}index.html'); miss=0
 for where,sv in P:
@@ -25,11 +27,15 @@ for s in D['states']:
         if s.get(k): items+=[(k,p) for p in s[k].split('\n')]
     items+=[('worked',p) for p in s['worked'].split('\n')[1:]]
     items+=[('tt',t['ti']) for t in s.get('tt',[])]+[('res',r['t']) for r in s.get('res',[])]
+    items+=[('tt/pre',t['pre']) for t in s.get('tt',[])+s.get('ttx',[]) if t.get('pre')]+[('tt/post',t['post']) for t in s.get('tt',[])+s.get('ttx',[]) if t.get('post')]
+    items+=[('ttx',t['ti']) for t in s.get('ttx',[])]+[('ttSilent',t['t']) for t in s.get('ttSilent',[])]
+    items+=[('tntOut',t) for t in (s.get('tntOut') or [])[0::2]]+[(k,s[k]) for k in ('jnote','jsrc','vnote') if s.get(k)]
+    if s.get('rec') and s['rec'].get('note'): items.append(('rec/note',s['rec']['note']))
     for k,p in items:
         p=norm(lab.sub('',p)) if k in('loop','reforms','worked') else norm(p)
         if not p: continue
         tot+=1
-        if p not in T: lost.append((s['ab'],k,p[:70]))
+        if p not in T and qn(p) not in qn(T): lost.append((s['ab'],k,p[:70]))
 print('state strings',tot,'not found',len(lost))
 for l in lost[:12]: print(' ',l)
 print(collections.Counter(k for _,k,_ in lost))
