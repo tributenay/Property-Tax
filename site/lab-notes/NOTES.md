@@ -49,3 +49,6 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 ## H-2 The ledger
 - All 50 ranked by dollars per resident above the inflation-only path (FY2024 per-person tax minus the base year's level grown with CPI). One control: since FY2002 / since FY2019. Sentence computed per period (45 of 50 and +$439 U.S.; since FY2019, 25 states and −$24 U.S.). Maine marked "to FY2023"; sample-estimate rows marked.
 - Words desk 106, phone 69. No chart library: rows with bars on a shared zero.
+## H-3 Fifty bills
+- Different structure: a sticky left rail (torch, one sentence, sort control, key, source) beside a wall of 50 small charts. Measure switched to the median homeowner bill (ACS one-year, 2010-2024), each line the change since 2010 after inflation on one shared scale, dashed U.S. line in every tile, 2024 bill and change in text. Sort: A to Z (find your state), fastest rise, largest bill; sorting moves the DOM so tab order follows.
+- Words desk 161 (rail + first tiles), phone 98.

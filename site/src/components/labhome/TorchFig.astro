@@ -1,0 +1,15 @@
+---
+// The torch on its own, for home layouts that place it themselves. No headline sits on it (the user's decision).
+interface Props { h?: number }
+const { h = 300 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<figure class="lh-fig" style={`--h:${h}px`}>
+  <video autoplay muted loop playsinline poster={`${base}/hero-flame-paper.jpg`} width="600" height="1020" aria-hidden="true">
+    <source src={`${base}/hero-flame-paper.mp4`} type="video/mp4" />
+  </video>
+</figure>
+<style>
+  .lh-fig { margin: 0; }
+  .lh-fig video { display: block; width: 100%; height: var(--h); object-fit: contain; filter: var(--torch); }
+</style>
