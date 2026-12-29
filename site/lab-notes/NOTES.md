@@ -70,3 +70,13 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 ## H-5 Then and now
 - A bill is rate times value. 3 x 2 grid of state names (effective rate fell 5%+ / held / rose 5%+, by median bill up or down after inflation, 2010-2024), each with rate 2010 to 2024 and bill change. Key cell: rate fell, bill rose (15 states). Effective rate = Tax Foundation series (tf.ser; its 2024 value is the rate the live state page shows). No control: the grid is the lead.
 - Words desk 224 (lede + first cell), phone 106.
+
+## Part 2 summary (first-screen words desk/phone; live home for comparison is the torch + dek + search)
+| # | Idea | Measure | Lead element | Control | Words |
+|---|---|---|---|---|---|
+| H-1 | Does the kind of limit matter | Per-person tax, after inflation, FY2002-24 | Computed sentence + dot chart by limit status | Pick a limit | 96/56 |
+| H-2 | The ledger | Dollars per resident above the inflation path | Ranked rows of 50 | Since FY2002 / FY2019 | 106/69 |
+| H-3 | Fifty bills | Median homeowner bill, 2010-2024 | Wall of 50 small charts, sticky rail | Sort A-Z / rise / bill | 161/98 |
+| H-4 | Who sends the bill | Local governments, 2022 Census | Almanac table | Sortable columns | 177/105 |
+| H-5 | Then and now | Effective rate vs bill, 2010-2024 | 3x2 grid of state names | None | 224/106 |
+Every layout keeps the torch with no headline and ends with the live map (protected strings present in all five). None carries the live home's search, four-limit cards, verdict lists or ballot table; those stay on the live home unless a layout replaces it.
