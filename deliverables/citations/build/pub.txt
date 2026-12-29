@@ -1,0 +1,501 @@
+3newsnow.com|KMTV 3 News Now (Omaha)
+710keel.com|710 KEEL (Shreveport radio)
+aarp.org|AARP
+abc11.com|ABC11 WTVD (Raleigh-Durham)
+achdidaho.org|Ada County Highway District (Idaho)
+admin.ks.gov|Kansas Department of Administration
+adn.com|Anchorage Daily News
+aimindiana.org|Accelerate Indiana Municipalities
+ajc.com|Atlanta Journal-Constitution
+akleg.gov|Alaska State Legislature
+alabar.org|Alabama State Bar
+alaskapublic.org|Alaska Public Media
+alaskasnewssource.com|Alaska's News Source (KTUU)
+alison.legislature.state.al.us|Alabama Legislature (ALISON bill system)
+alreporter.com|Alabama Political Reporter
+app.enhancedvoting.com|Enhanced Voting (results host for Arizona counties)
+app.leg.wa.gov|Washington State Legislature
+appealally.com|Appeal Ally (property tax appeal firm)
+apps.azsos.gov|Arizona Secretary of State
+apps.legislature.ky.gov|Kentucky General Assembly (Legislative Research Commission)
+apps.lincolninst.edu|Lincoln Institute of Land Policy
+apps.montgomerycountymd.gov|Montgomery County, Maryland
+apps.oregonlegislature.gov|Oregon State Legislature
+aps.edu|Albuquerque Public Schools
+archive.leg.state.nv.us|Nevada Legislature (archive)
+archive.legmt.gov|Montana Legislature (archive)
+arcounties.org|Association of Arkansas Counties
+arkleg.state.ar.us|Arkansas General Assembly
+atlanta.opengeorgia.org|Open Georgia (Atlanta City Council meeting records)
+auditor.ashtabulacounty.gov|Ashtabula County Auditor (Ohio)
+auditor.delaware.gov|Delaware Office of Auditor of Accounts
+auditor.mo.gov|Missouri State Auditor
+auditors.nebraska.gov|Nebraska Auditor of Public Accounts
+audits.ga.gov|Georgia Department of Audits and Accounts
+austin.citycast.fm|City Cast Austin
+axios.com|Axios
+azauditor.gov|Arizona Auditor General
+azjlbc.gov|Arizona Joint Legislative Budget Committee
+azleg.gov|Arizona State Legislature
+azmed.org|Arizona Medical Association
+ballotpedia.org|Ballotpedia (Lucy Burns Institute)
+bgr.org|Bureau of Governmental Research (New Orleans)
+bills.wvlegislature.gov|West Virginia Legislature
+billstatus.ls.state.ms.us|Mississippi Legislature
+billtracker.gacities.com|Georgia Municipal Association
+biztimes.com|BizTimes Milwaukee
+boe.ca.gov|California State Board of Equalization
+boonecountyil.gov|Boone County, Illinois
+boston.com|Boston.com
+boston.gov|City of Boston
+bostonglobe.com|Boston Globe
+bpw.maryland.gov|Maryland Board of Public Works
+brb.texas.gov|Texas Bond Review Board
+bridgemi.com|Bridge Michigan
+bridgeportct.gov|City of Bridgeport, Connecticut
+broward.org|Broward County, Florida
+browndailyherald.com|Brown Daily Herald
+budget.columbiasc.gov|City of Columbia, South Carolina
+budget.lis.virginia.gov|Virginia General Assembly (budget system)
+calmatters.org|CalMatters
+cambridgeday.com|Cambridge Day
+cambridgema.gov|City of Cambridge, Massachusetts
+capitol-beat.org|Capitol Beat News Service (Georgia)
+capitol.texas.gov|Texas Legislature Online
+caribbeannationalweekly.com|Caribbean National Weekly
+carolinajournal.com|Carolina Journal (John Locke Foundation)
+cavanaghlaw.com|The Cavanagh Law Firm (Phoenix)
+cbs2iowa.com|CBS 2 Iowa (KGAN)
+cbsnews.com|CBS News
+cdapress.com|Coeur d'Alene Press
+census.gov|U.S. Census Bureau
+cga.ct.gov|Connecticut General Assembly
+chalkbeat.org|Chalkbeat
+charlestoncounty.gov|Charleston County, South Carolina
+ci.missoula.mt.us|City of Missoula, Montana
+civicatlanta.org|Civic Atlanta
+civicfed.org|Civic Federation (Chicago)
+clackamas.us|Clackamas County, Oregon
+clickorlando.com|WKMG News 6 (Orlando)
+cltg.org|Citizens for Limited Taxation (Massachusetts)
+code.wvlegislature.gov|West Virginia Legislature (code)
+codes.findlaw.com|FindLaw (Thomson Reuters)
+codes.ohio.gov|Ohio Legislative Service Commission (Ohio Laws)
+coloradopolitics.com|Colorado Politics
+commerce.alaska.gov|Alaska Department of Commerce, Community and Economic Development
+commercialobserver.com|Commercial Observer
+commonsenseinstituteus.org|Common Sense Institute
+commonwealthbeacon.org|CommonWealth Beacon
+communityimpact.com|Community Impact
+communitypreservation.org|Community Preservation Coalition (Massachusetts)
+comptroller.nyc.gov|New York City Comptroller
+comptroller.texas.gov|Texas Comptroller of Public Accounts
+comptroller.tn.gov|Tennessee Comptroller of the Treasury
+concordmonitor.com|Concord Monitor
+concordnh.gov|City of Concord, New Hampshire
+conduitstreet.mdcounties.org|Maryland Association of Counties (Conduit Street)
+content.govdelivery.com|GovDelivery (government email bulletins; issuing agency named in title)
+content.leg.colorado.gov|Colorado General Assembly
+cookcountytreasurer.com|Cook County Treasurer
+councildocs.dsm.city|City of Des Moines
+courthousenews.com|Courthouse News Service
+cowboystatedaily.com|Cowboy State Daily
+ctas.tennessee.edu|University of Tennessee County Technical Assistance Service
+dailymontanan.com|Daily Montanan
+dakotanewsnow.com|Dakota News Now
+dam.ldr.la.gov|Louisiana Department of Revenue
+dat.maryland.gov|Maryland State Department of Assessments and Taxation
+data.capitol.hawaii.gov|Hawaii State Legislature
+daviscountyutah.gov|Davis County, Utah
+dconc.gov|Durham County, North Carolina
+delawarelive.com|Delaware LIVE
+delawarepublic.org|Delaware Public Media
+delcode.delaware.gov|Delaware Code (Delaware Legislative Council)
+delcopa.gov|Delaware County, Pennsylvania
+deseret.com|Deseret News
+dfa.arkansas.gov|Arkansas Department of Finance and Administration
+digital-release.koin.com|KOIN 6 (Portland)
+digital-release.ksn.com|KSN (Wichita)
+dls.maryland.gov|Maryland Department of Legislative Services
+docs.legis.wisconsin.gov|Wisconsin State Legislature
+dor.georgia.gov|Georgia Department of Revenue
+dor.ms.gov|Mississippi Department of Revenue
+dor.sc.gov|South Carolina Department of Revenue
+dor.sd.gov|South Dakota Department of Revenue
+download.fargond.gov|City of Fargo
+dpi.nc.gov|North Carolina Department of Public Instruction
+ebudget.ca.gov|California Department of Finance (eBudget)
+edgarcountyillinois.com|Edgar County, Illinois
+edlawcenter.org|Education Law Center
+education.vermont.gov|Vermont Agency of Education
+elect.ky.gov|Kentucky State Board of Elections
+electionresults.ri.gov|Rhode Island Board of Elections
+electionresults.sd.gov|South Dakota Secretary of State
+elections.hawaii.gov|Hawaii Office of Elections
+elections.maryland.gov|Maryland State Board of Elections
+elections.ny.gov|New York State Board of Elections
+elections.virginia.gov|Virginia Department of Elections
+encyclopediaofarkansas.net|CALS Encyclopedia of Arkansas
+evesun.com|Evening Sun (Norwich, N.Y.)
+excellentthought.substack.com|Excellent Thought (Substack newsletter)
+ezel.ai|Ezel (copy of an Arkansas Attorney General opinion)
+fairfaxcounty.gov|Fairfax County, Virginia
+fayetteville-ar.gov|City of Fayetteville, Arkansas
+fbtgibbons.com|Frost Brown Todd (law firm)
+fcps.net|Fayette County Public Schools (Kentucky)
+files.amlegal.com|American Legal Publishing (Honolulu ordinances)
+files.floridados.gov|Florida Department of State
+files.hawaii.gov|State of Hawaii
+files.tax.utah.gov|Utah State Tax Commission
+finance.lacity.gov|City of Los Angeles Office of Finance
+flcities.com|Florida League of Cities
+floridaelectionwatch.gov|Florida Division of Elections
+floridapolicy.org|Florida Policy Institute
+floridarevenue.com|Florida Department of Revenue
+flsenate.gov|Florida Senate
+fox10tv.com|FOX10 News (Mobile)
+fox19.com|FOX19 NOW (Cincinnati)
+fox32chicago.com|FOX 32 Chicago
+fox5vegas.com|FOX5 Las Vegas
+gaar.com|Greater Albuquerque Association of Realtors
+gacities.com|Georgia Municipal Association
+gazette.com|The Gazette (Colorado Springs)
+gc.nh.gov|New Hampshire General Court
+geaugamapleleaf.com|Geauga County Maple Leaf
+georgiarecorder.com|Georgia Recorder
+gigafact.org|Gigafact
+gov.ca.gov|Office of the Governor of California
+gov.georgia.gov|Office of the Governor of Georgia
+governing.com|Governing
+governor.mo.gov|Office of the Governor of Missouri
+governor.ny.gov|Office of the Governor of New York
+governors.rutgers.edu|Rutgers Center on the American Governor
+graingercountytrustee.com|Grainger County Trustee (Tennessee)
+gtlaw.com|Greenberg Traurig (law firm)
+guilfordcountync.gov|Guilford County, North Carolina
+hartford.civicweb.net|City of Hartford, Connecticut
+hawaiipropertytax.com|Hawaii County Real Property Tax Office
+hawaiipublicradio.org|Hawaii Public Radio
+hoodline.com|Hoodline
+hppr.org|High Plains Public Radio
+hsc.unm.edu|University of New Mexico Health Sciences
+house.louisiana.gov|Louisiana House of Representatives
+house.mn.gov|Minnesota House of Representatives
+house.mo.gov|Missouri House of Representatives
+housedems.delaware.gov|Delaware House Democratic Caucus
+iasb.com|Illinois Association of School Boards
+idahonews.com|Idaho News (KBOI 2, Boise)
+ifo.state.pa.us|Pennsylvania Independent Fiscal Office
+iga.in.gov|Indiana General Assembly
+ilga.gov|Illinois General Assembly
+ilhousedems.com|Illinois House Democrats
+in.gov|State of Indiana
+indepthnh.org|InDepthNH
+indianacapitalchronicle.com|Indiana Capital Chronicle
+insidernj.com|InsiderNJ
+iowacapitaldispatch.com|Iowa Capital Dispatch
+iowaleague.org|Iowa League of Cities
+iowapublicradio.org|Iowa Public Radio
+isba-ind.org|Indiana School Boards Association
+isbe.net|Illinois State Board of Education
+jeffersonpva.ky.gov|Jefferson County Property Valuation Administrator (Kentucky)
+johnsoncountypost.com|Johnson County Post
+journalgazette.net|Journal Gazette (Fort Wayne)
+juddocumentservice.mt.gov|Montana Judicial Branch
+kansasreflector.com|Kansas Reflector
+kanw.org|KANW (Albuquerque public radio)
+kctv5.com|KCTV5 (Kansas City)
+kennebunkmaine.us|Town of Kennebunk, Maine
+kentucky.gov|Commonwealth of Kentucky
+kfyrtv.com|KFYR-TV (Bismarck)
+khon2.com|KHON2 (Honolulu)
+kiowacountypress.net|Kiowa County Press
+kivitv.com|Idaho News 6 (KIVI)
+kjrh.com|KJRH 2 News (Tulsa)
+kjzz.org|KJZZ (Phoenix public radio)
+kla.org|Kansas Livestock Association
+kmaland.com|KMA Land (Shenandoah, Iowa)
+komonews.com|KOMO News (Seattle)
+kotatv.com|KOTA Territory News (Rapid City)
+ksl.com|KSL (Salt Lake City)
+kslegislature.gov|Kansas Legislature
+ksmu.org|KSMU Ozarks Public Radio
+ksnt.com|KSNT 27 News (Topeka)
+ksrevenue.gov|Kansas Department of Revenue
+ksrevisor.gov|Kansas Office of Revisor of Statutes
+ktsm.com|KTSM 9 News (El Paso)
+kuer.org|KUER (Salt Lake City public radio)
+kutv.com|KUTV 2 (Salt Lake City)
+kwch.com|KWCH 12 (Wichita)
+kwtx.com|KWTX (Waco)
+lafayetteassessor.com|Lafayette Parish Assessor (Louisiana)
+lailluminator.com|Louisiana Illuminator
+lao.ca.gov|California Legislative Analyst's Office
+law.justia.com|Justia (copies of state codes)
+law.lis.virginia.gov|Virginia General Assembly (Code of Virginia)
+lawfilesext.leg.wa.gov|Washington State Legislature
+lawrencekstimes.com|Lawrence Times (Kansas)
+lbb.texas.gov|Texas Legislative Budget Board
+le.utah.gov|Utah State Legislature
+leg.colorado.gov|Colorado General Assembly
+leg.state.fl.us|Florida Legislature (Online Sunshine)
+leg.state.nv.us|Nevada Legislature
+leginfo.legislature.ca.gov|California Legislature (California Legislative Information)
+legis.ga.gov|Georgia General Assembly
+legis.iowa.gov|Iowa Legislature
+legis.la.gov|Louisiana State Legislature
+legis.maine.gov|Maine Legislature
+legiscan.com|LegiScan
+legislature.idaho.gov|Idaho Legislature
+legislature.maine.gov|Maine Legislature
+legislature.mi.gov|Michigan Legislature
+legislature.vermont.gov|Vermont General Assembly
+lewistownsentinel.com|Lewistown Sentinel (Pennsylvania)
+lgc.state.pa.us|Pennsylvania Local Government Commission
+lincolninst.edu|Lincoln Institute of Land Policy
+liskow.com|Liskow & Lewis (law firm)
+live5news.com|Live 5 News WCSC (Charleston)
+ljfo.vermont.gov|Vermont Joint Fiscal Office
+lldc.mainelegislature.org|Maine State Law and Legislative Reference Library
+loraincountyauditor.gov|Lorain County Auditor (Ohio)
+loudoun.gov|Loudoun County, Virginia
+lrs.sog.unc.edu|UNC School of Government (Legislative Reporting Service)
+maine.gov|State of Maine
+mainemorningstar.com|Maine Morning Star
+malegislature.gov|Massachusetts General Court
+marbleheadindependent.com|Marblehead Independent
+marbleheadma.gov|Town of Marblehead, Massachusetts
+masc.sc|Municipal Association of South Carolina
+mass.gov|Commonwealth of Massachusetts
+matsugov.us|Matanuska-Susitna Borough (Alaska)
+mauirealestate.com|Maui real estate brokerage (mauirealestate.com)
+maynardnexsen.com|Maynard Nexsen (law firm)
+mdcourts.gov|Maryland Judiciary
+mdpolicy.org|Maryland Public Policy Institute
+mgaleg.maryland.gov|Maryland General Assembly
+michigan.gov|State of Michigan
+michiganpublic.org|Michigan Public
+missouriindependent.com|Missouri Independent
+mma.org|Massachusetts Municipal Association
+mml.org|Michigan Municipal League
+mohave.gov|Mohave County, Arizona
+montanafreepress.org|Montana Free Press
+montgomerycountymd.gov|Montgomery County, Maryland
+montgomeryperspective.com|Montgomery Perspective (Adam Pagnucco blog)
+morrisfocus.com|Morris Focus (New Jersey)
+mountainstatespolicy.org|Mountain States Policy Center
+muni.org|Municipality of Anchorage
+municipalfinance.ri.gov|Rhode Island Division of Municipal Finance
+my.aarpfoundation.org|AARP Foundation
+myarklamiss.com|MyArkLaMiss (KARD/KTVE)
+mylrc.sdlegislature.gov|South Dakota Legislature
+mymcmedia.org|Montgomery Community Media
+nbcchicago.com|NBC Chicago
+ncdor.gov|North Carolina Department of Revenue
+ncleg.gov|North Carolina General Assembly
+ncsbe.gov|North Carolina State Board of Elections
+ndlegis.gov|North Dakota Legislative Branch
+nebraskaexaminer.com|Nebraska Examiner
+nebraskalegislature.gov|Nebraska Legislature
+newarkpostonline.com|Newark Post
+newburyportnews.com|Daily News of Newburyport
+newcastlede.gov|New Castle County, Delaware
+news.ballotpedia.org|Ballotpedia News
+news.bloomberglaw.com|Bloomberg Law
+news.bloombergtax.com|Bloomberg Tax
+news.mecknc.gov|Mecklenburg County, North Carolina
+news.wttw.com|WTTW News (Chicago)
+news3lv.com|News 3 Las Vegas (KSNV)
+news4jax.com|News4JAX (Jacksonville)
+news5cleveland.com|News 5 Cleveland (WEWS)
+newsfromthestates.com|States Newsroom (News From The States)
+newstribune.com|News Tribune (Jefferson City)
+nhbr.com|New Hampshire Business Review
+nhpr.org|New Hampshire Public Radio
+nj.gov|State of New Jersey
+njbiz.com|NJBIZ
+nmlegis.gov|New Mexico Legislature
+nmsba.org|New Mexico School Boards Association
+nondoc.com|NonDoc (Oklahoma)
+northdakotamonitor.com|North Dakota Monitor
+nprillinois.org|NPR Illinois
+nvsos.gov|Nevada Secretary of State
+nysfocus.com|New York Focus
+nyssba.org|New York State School Boards Association
+ohiocapitaljournal.com|Ohio Capital Journal
+ohioschoolboards.org|Ohio School Boards Association
+oklahoma.gov|State of Oklahoma
+oklahomavoice.com|Oklahoma Voice
+oklegislature.gov|Oklahoma Legislature
+okpolicy.org|Oklahoma Policy Institute
+olis.oregonlegislature.gov|Oregon State Legislature (OLIS)
+omb.nd.gov|North Dakota Office of Management and Budget
+opb.org|Oregon Public Broadcasting
+opportunitylouisiana.gov|Louisiana Economic Development
+oregon.gov|State of Oregon
+oregonlegislature.gov|Oregon State Legislature
+oregonmetro.gov|Metro (Portland regional government)
+oregonrealtors.org|Oregon Realtors
+osc.ny.gov|New York State Comptroller
+ossba.org|Oklahoma State School Boards Association
+ownwell.com|Ownwell (property tax appeal firm)
+pa.gov|Commonwealth of Pennsylvania
+palegis.us|Pennsylvania General Assembly
+parsonsbehle.com|Parsons Behle & Latimer (law firm)
+patreasury.gov|Pennsylvania Treasury
+pbn.com|Providence Business News
+phila.gov|City of Philadelphia
+pierceatwood.com|Pierce Atwood (law firm)
+portal.ct.gov|State of Connecticut
+portland.gov|City of Portland, Oregon
+portlandschools.org|Portland Public Schools (Maine)
+portlandtribune.com|Portland Tribune
+potomaclocal.com|Potomac Local News
+preflight.houstontx.gov|City of Houston
+presqueisletwp.org|Presque Isle Township (Michigan)
+princegeorgescountymd.gov|Prince George's County, Maryland
+providenceri.gov|City of Providence
+pub.njleg.gov|New Jersey Legislature
+pub.njleg.state.nj.us|New Jersey Legislature
+pullcom.com|Pullman & Comley (law firm)
+rapidcitypost.com|Rapid City Post
+realproperty.honolulu.gov|City and County of Honolulu Real Property Assessment Division
+realpropertyhonolulu.com|City and County of Honolulu Real Property Assessment Division
+regfollower.com|RegFollower (regulatory news service)
+repo.njstatelib.org|New Jersey State Library
+revenue.alabama.gov|Alabama Department of Revenue
+revenue.iowa.gov|Iowa Department of Revenue
+revenue.ky.gov|Kentucky Department of Revenue
+revenue.mt.gov|Montana Department of Revenue
+revenue.nebraska.gov|Nebraska Department of Revenue
+revenue.nh.gov|New Hampshire Department of Revenue Administration
+revenue.state.mn.us|Minnesota Department of Revenue
+revenue.wi.gov|Wisconsin Department of Revenue
+revisor.mn.gov|Minnesota Office of the Revisor of Statutes
+revisor.mo.gov|Missouri Revisor of Statutes
+rfa.sc.gov|South Carolina Revenue and Fiscal Affairs Office
+rilegislature.gov|Rhode Island General Assembly
+rules.sos.ri.gov|Rhode Island Department of State (regulations)
+s3.amazonaws.com|North Carolina State Board of Elections (file hosted on Amazon S3)
+scstatehouse.gov|South Carolina Legislature
+sdganh.org|sdganh.org (New Hampshire school-district results compilation; publisher not named on the page title)
+sdlegislature.gov|South Dakota Legislature
+sdpb.org|South Dakota Public Broadcasting
+sdsos.gov|South Dakota Secretary of State
+search-prod.lis.state.oh.us|Ohio General Assembly (Legislative Information Systems)
+sec.state.ma.us|Secretary of the Commonwealth of Massachusetts
+sedgwickcounty.org|Sedgwick County, Kansas
+senatedemocrats.wa.gov|Washington State Senate Democrats
+services.austintexas.gov|City of Austin
+smithmoses.com|Smith Moses (New York budget tracker)
+sog.unc.edu|UNC School of Government
+sos.ga.gov|Georgia Secretary of State
+sos.mo.gov|Missouri Secretary of State
+sos.ms.gov|Mississippi Secretary of State
+sos.nd.gov|North Dakota Secretary of State
+sos.nebraska.gov|Nebraska Secretary of State
+sos.nh.gov|New Hampshire Secretary of State
+sos.nm.gov|New Mexico Secretary of State
+sos.ok.gov|Oklahoma Secretary of State
+sos.tn.gov|Tennessee Secretary of State
+sos.wyo.gov|Wyoming Secretary of State
+sosmt.gov|Montana Secretary of State
+sourcenm.com|Source NM
+speaker.maine.gov|Office of the Speaker, Maine House
+spectrumlocalnews.com|Spectrum News
+spectrumnews1.com|Spectrum News 1
+spectrumvote.com|SpectrumVote (Arkansas election results host)
+staffordlaw.com|Stafford Rosenbaum (law firm)
+statenews.org|Statehouse News Bureau (Ohio)
+steamboatinstitute.org|Steamboat Institute
+stlpr.org|St. Louis Public Radio
+storage.pardot.com|Lincoln Institute of Land Policy (PDF on Pardot storage)
+stpao.org|St. Tammany Parish Assessor (copy of a Louisiana Tax Commission report)
+taxfoundation.org|Tax Foundation
+taxnews.ey.com|EY Tax News
+tcss.legis.texas.gov|Texas Legislative Council
+texas.public.law|Public.Law (copy of Texas statutes)
+thealaskacurrent.com|The Alaska Current
+theballotbrief.com|The Ballot Brief
+thebeaconnews.org|The Beacon (Kansas City)
+thecentersquare.com|The Center Square
+thegazette.com|The Gazette (Cedar Rapids)
+thelensnola.org|The Lens (New Orleans)
+thenevadaindependent.com|The Nevada Independent
+thetexan.news|The Texan
+thewatongarepublican.com|Watonga Republican
+tmj4.com|TMJ4 (Milwaukee)
+tnfarmbureau.org|Tennessee Farm Bureau
+tonkon.com|Tonkon Torp (law firm)
+tulsaflyer.org|Tulsa Flyer
+tuscco.com|Tuscaloosa County, Alabama
+uaex.uada.edu|University of Arkansas Cooperative Extension Service
+update.legislature.ne.gov|Nebraska Legislature
+utahnewsdispatch.com|Utah News Dispatch
+vermontbiz.com|Vermont Business Magazine
+vindy.com|The Vindicator (Youngstown)
+virginiamercury.com|Virginia Mercury
+vnews.com|Valley News (New Hampshire/Vermont)
+vote.phila.gov|Philadelphia City Commissioners
+votehamiltoncountyohio.gov|Hamilton County Board of Elections (Ohio)
+vpm.org|VPM (Virginia public media)
+wake.gov|Wake County, North Carolina
+wamc.org|WAMC Northeast Public Radio
+wapp.capitol.tn.gov|Tennessee General Assembly
+washingtonstatestandard.com|Washington State Standard
+wave3.com|WAVE 3 (Louisville)
+wbko.com|WBKO (Bowling Green)
+wbur.org|WBUR (Boston)
+wchstv.com|WCHS (Charleston, W.Va.)
+wcpo.com|WCPO 9 (Cincinnati)
+webapps.broward.org|Broward County, Florida
+webiis08.mondaq.com|Mondaq (law-firm article syndication)
+webserver.rilegislature.gov|Rhode Island General Assembly
+websterparishjournal.com|Webster Parish Journal
+wesanews.org|WESA (Pittsburgh)
+westernmassnews.com|Western Mass News
+wgbh.org|GBH (Boston)
+wglt.org|WGLT (Bloomington-Normal)
+wilmingtoncitycouncil.com|Wilmington City Council (Delaware)
+wisconsinexaminer.com|Wisconsin Examiner
+wistv.com|WIS (Columbia, S.C.)
+wjtv.com|WJTV 12 (Jackson)
+wkyt.com|WKYT (Lexington)
+wmra.org|WMRA (Harrisonburg public radio)
+wosu.org|WOSU (Columbus)
+wowt.com|WOWT 6 News (Omaha)
+wpln.org|WPLN (Nashville)
+wpri.com|WPRI 12 (Providence)
+wshu.org|WSHU (Fairfield public radio)
+wsmv.com|WSMV 4 (Nashville)
+wtnh.com|WTNH News 8 (New Haven)
+wtop.com|WTOP (Washington)
+wusf.org|WUSF (Tampa)
+wvlegislature.gov|West Virginia Legislature
+wvmetronews.com|WV MetroNews
+wvpolicy.org|West Virginia Center on Budget and Policy
+wwno.org|WWNO (New Orleans)
+www2.census.gov|U.S. Census Bureau
+wxpr.org|WXPR (Rhinelander)
+wyandottenewsdaily.com|Wyandotte Daily News
+wyofile.com|WyoFile
+wyoleg.gov|Wyoming Legislature
+wyomingnews.com|Wyoming Tribune Eagle
+wyso.org|WYSO (Yellow Springs)
+wysu.org|WYSU (Youngstown)
+yadkincountync.gov|Yadkin County, North Carolina
+yahoo.com|Yahoo News (syndicated)
+yakimaherald.com|Yakima Herald-Republic
+yellowscene.com|Yellow Scene Magazine
+yellowstonecountymt.gov|Yellowstone County, Montana
+yourarlington.com|YourArlington
+prdext3.cga.ct.gov|Connecticut General Assembly
+tax.hawaii.gov|Hawaii Department of Taxation
+tax.idaho.gov|Idaho State Tax Commission
+tax.illinois.gov|Illinois Department of Revenue
+tax.nd.gov|North Dakota Office of State Tax Commissioner
+tax.nv.gov|Nevada Department of Taxation
+tax.ri.gov|Rhode Island Division of Taxation
+tax.utah.gov|Utah State Tax Commission
+tax.vermont.gov|Vermont Department of Taxes
+tax.wv.gov|West Virginia Tax Division
