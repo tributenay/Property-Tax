@@ -1,0 +1,10 @@
+---
+// The live map section, kept with its wording unchanged (protected strings), at the foot of each home layout.
+import MapExplorer from '../MapExplorer';
+import { mapProps, MAP_H, MAP_CAP } from '../../lib/model';
+const P = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="sec" aria-labelledby="map-h">
+  <div class="sec-h"><h2 id="map-h">{MAP_H}</h2><p>{MAP_CAP}</p></div>
+  <MapExplorer client:visible {...mapProps(P)} />
+</section>

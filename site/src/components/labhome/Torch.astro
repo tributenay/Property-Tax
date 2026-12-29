@@ -1,0 +1,29 @@
+---
+// The torch stands alone beside each home layout's opening question, with no headline on it (the user's decision for the home page).
+interface Props { n: string }
+const { n } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<h1 class="sr-only">ATR Property Tax Guide</h1>
+<div class="lh-top">
+  <div class="lh-body">
+    <p class="dateline">Home layout lab, {n} of 5.</p>
+    <slot />
+  </div>
+  <figure class="lh-torch">
+    <video autoplay muted loop playsinline poster={`${base}/hero-flame-paper.jpg`} width="600" height="1020" aria-hidden="true">
+      <source src={`${base}/hero-flame-paper.mp4`} type="video/mp4" />
+    </video>
+  </figure>
+</div>
+<style>
+  .lh-top { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 48px; align-items: start; padding-top: 8px; }
+  .lh-body { min-width: 0; }
+  .lh-torch { margin: 0; }
+  .lh-torch video { display: block; width: 100%; height: 400px; object-fit: contain; filter: var(--torch); }
+  @media (max-width: 860px) {
+    .lh-top { grid-template-columns: minmax(0, 1fr); }
+    .lh-torch { order: -1; }
+    .lh-torch video { height: 200px; }
+  }
+</style>

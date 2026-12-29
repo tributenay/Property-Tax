@@ -1,0 +1,132 @@
+---
+// Home layout 1: does the kind of limit matter? Every state as a dot, grouped by whether the chosen limit is in force.
+import Layout from '../../v/a/Layout.astro';
+import Torch from '../../components/labhome/Torch.astro';
+import MapTail from '../../components/labhome/MapTail.astro';
+import { ROWS, LIMITS, FIELDS, US, median, signed, ASOF_NOTE } from '../../lib/labhome';
+const P = import.meta.env.BASE_URL.replace(/\/$/, '');
+const W = 640, H = 400, L = 52, R = 16, T = 20, B = 40;
+const ticks = [-25, 0, 25, 50, 75, 100, 125];
+const Y = (v: number) => T + (1 - (v - ticks[0]) / (ticks[ticks.length - 1] - ticks[0])) * (H - T - B);
+const G = [['Yes', 'In force'], ['Partial', 'Partial'], ['No', 'None']] as const;
+const colW = (W - L - R) / 3;
+const charts = LIMITS.map((k) => {
+  const groups = G.map(([st, lab], gi) => {
+    const rows = ROWS.filter((r: any) => r.f[k].s === st).sort((a: any, b: any) => a.g02 - b.g02);
+    const cx = L + colW * gi + colW / 2;
+    // Simple beeswarm: a dot that would overlap one already placed moves sideways.
+    const placed: { x: number; y: number }[] = [];
+    const dots = rows.map((r: any) => {
+      const y = Y(r.g02); let x = cx;
+      for (let i = 0; i < 40; i++) {
+        const off = i === 0 ? 0 : Math.ceil(i / 2) * 11 * (i % 2 ? 1 : -1);
+        x = cx + off;
+        if (!placed.some((p) => Math.hypot(p.x - x, p.y - y) < 11)) break;
+      }
+      placed.push({ x, y });
+      return { ...r, x, y };
+    });
+    const med = rows.length ? median(rows.map((r: any) => r.g02)) : null;
+    return { st, lab, cx, dots, med, n: rows.length };
+  });
+  const g = (st: string) => groups.find((x) => x.st === st)!;
+  const say = `With a ${FIELDS[k].short.toLowerCase()} in force (${g('Yes').n} states), the median state's property tax per person rose ${signed(g('Yes').med!)} after inflation. With none (${g('No').n} states), ${signed(g('No').med!)}.`;
+  return { k, groups, say };
+});
+const usY = Y(US.real_pc_2002_2024);
+const table = [...ROWS].sort((a: any, b: any) => a.g02 - b.g02);
+const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Partial' : 'None');
+---
+<Layout title="Home layout 1: does the kind of limit matter? | ATR Property Tax Guide" current="home">
+  <div class="wrap h1x">
+    <section class="h1-q" aria-labelledby="h1-ask">
+    <Torch n="1">
+      <h2 id="h1-ask" class="h1-ask">Does a limit keep property taxes down?</h2>
+      <p class="h1-sub">It depends on the kind. Pick one of the four limits.</p>
+      <div class="h1-pick" role="radiogroup" aria-labelledby="h1-ask">
+        {LIMITS.map((k) => <label><input type="radio" name="h1k" value={k} checked={k === 'levy'} /><span>{FIELDS[k].short}</span></label>)}
+      </div>
+      {charts.map((c) => <p class="h1-say" data-k={c.k} hidden={c.k !== 'levy'}>{c.say}</p>)}
+    </Torch>
+      {charts.map((c) => (
+        <div class="h1-chart" data-k={c.k} hidden={c.k !== 'levy'}>
+          <figure class="h1-fig">
+            <figcaption>Change in property tax per person after inflation, FY2002 to FY2024. Each dot is a state; select one to open its page.</figcaption>
+            <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`States grouped by ${FIELDS[c.k].short.toLowerCase()} status`}>
+              {ticks.map((v) => (<>
+                <line class={`gl${v === 0 ? ' z' : ''}`} x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} />
+                <text class="ax" x={L - 8} y={Y(v) + 4} text-anchor="end">{v > 0 ? '+' : v < 0 ? '−' : ''}{Math.abs(v)}%</text>
+              </>))}
+              <line class="us" x1={L} x2={W - R} y1={usY} y2={usY} />
+              <text class="us-t" x={L + 6} y={usY - 6}>U.S. {signed(US.real_pc_2002_2024)}</text>
+              {c.groups.map((g) => (<>
+                <text class="gh" x={g.cx} y={H - 12} text-anchor="middle">{g.lab} ({g.n})</text>
+                {g.med != null && <line class="med" x1={g.cx - colW / 2 + 16} x2={g.cx + colW / 2 - 16} y1={Y(g.med)} y2={Y(g.med)} />}
+                {g.dots.map((d: any) => (
+                  <a href={`${P}${d.href}`} class="dot" aria-label={`${d.name}: ${signed(d.g02)}`}>
+                    <circle cx={d.x} cy={d.y} r="5" />
+                    <text x={d.x + 9} y={d.y + 4}>{d.ab} {signed(d.g02)}</text>
+                  </a>
+                ))}
+              </>))}
+            </svg>
+            <p class="h1-key"><span class="k-med"></span>Median of the group <span class="k-us"></span>United States</p>
+          </figure>
+        </div>
+      ))}
+      <p class="h1-src">{ASOF_NOTE} A limit in force is one the state's file counts as binding; partial means it covers only some governments or some taxes.</p>
+      <details class="h1-tab">
+        <summary>All 50 states as a table</summary>
+        <table class="agate">
+          <thead><tr><th>State</th><th class="r">Change</th>{LIMITS.map((k) => <th>{FIELDS[k].short}</th>)}</tr></thead>
+          <tbody>{table.map((r: any) => <tr><td><a href={`${P}${r.href}`}>{r.name}</a></td><td class="r num">{signed(r.g02)}</td>{LIMITS.map((k) => <td>{word(r.f[k].s)}</td>)}</tr>)}</tbody>
+        </table>
+      </details>
+    </section>
+    <MapTail />
+  </div>
+</Layout>
+<script>
+  const root = document.querySelector('.h1x')!;
+  root.querySelectorAll<HTMLInputElement>('input[name=h1k]').forEach((r) => r.addEventListener('change', () => {
+    root.querySelectorAll<HTMLElement>('.h1-chart, .h1-say').forEach((c) => { c.hidden = c.dataset.k !== r.value; });
+  }));
+</script>
+<style>
+  .h1-ask { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; max-width: 20em; }
+  .h1-sub { font-size: 1.15rem; color: var(--ink-2); margin: 8px 0 16px; }
+  .h1-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .h1-pick label { position: relative; cursor: pointer; }
+  .h1-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .h1-pick span { display: block; padding: 8px 16px; border: 1px solid var(--rule-2); font: 600 0.9375rem var(--font-agate); color: var(--ink-2); background: var(--paper); transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
+  .h1-pick label:hover input:not(:checked) + span { border-color: var(--ink); color: var(--ink); }
+  .h1-pick input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .h1-pick input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .h1-say { font: 400 1.3rem/1.4 var(--font-body); max-width: 34em; margin-bottom: 20px; }
+  .h1-fig { margin: 0; max-width: 820px; }
+  .h1-fig figcaption { font: 400 0.875rem var(--font-agate); color: var(--muted); margin-bottom: 6px; }
+  .h1-fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .h1-fig .gl { stroke: var(--rule); stroke-width: 1; } .h1-fig .gl.z { stroke: var(--ink-2); }
+  .h1-fig .ax, .h1-fig .gh, .h1-fig .us-t { font: 400 12px var(--font-agate); fill: var(--muted); }
+  .h1-fig .gh { font-weight: 600; fill: var(--ink); font-size: 13px; }
+  .h1-fig .us { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .h1-fig .med { stroke: var(--accent); stroke-width: 2.5; }
+  .h1-fig .dot circle { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+  .h1-fig .dot text { font: 600 12px var(--font-agate); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; opacity: 0; pointer-events: none; }
+  .h1-fig .dot:hover circle, .h1-fig .dot:focus-visible circle { fill: var(--accent); }
+  .h1-fig .dot:hover text, .h1-fig .dot:focus-visible text { opacity: 1; }
+  .h1-fig .dot:focus-visible { outline: none; }
+  .h1-fig .dot:focus-visible circle { stroke: var(--focus); stroke-width: 3; }
+  .h1-key { font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-top: 4px; display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; }
+  .h1-key span { display: inline-block; width: 20px; margin-right: -12px; }
+  .k-med { border-top: 2.5px solid var(--accent); } .k-us { border-top: 1.5px dashed var(--ink-2); }
+  .h1-src { font: 400 0.8125rem var(--font-agate); color: var(--muted); max-width: 52em; margin-top: 12px; }
+  @media (max-width: 600px) {
+    .h1-fig .ax, .h1-fig .us-t { font-size: 17px; } .h1-fig .gh { font-size: 18px; }
+    .h1-fig .dot circle { r: 6px; }
+    .h1-fig .dot text { font-size: 18px; }
+  }
+  .h1-tab { margin: 16px 0 8px; } .h1-tab summary { cursor: pointer; font: 600 0.9375rem var(--font-agate); }
+  .h1-tab summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .h1-tab table { margin-top: 12px; }
+</style>

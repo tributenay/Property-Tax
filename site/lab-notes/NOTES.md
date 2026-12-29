@@ -38,3 +38,10 @@ Baseline /state/fl/: desk 282 words, phone 99.
 | 5 | The path of a tax increase (gates, scenarios) | Lawmaker; curious owner | 120/79 | Teaches (scenario lights the rules) | Low: result logic is authored once over the 14 statuses; checked for 50 |
 
 Recommendation: combine. Header = question + one-line answer + "The record since FY2002" tag (2-5). Optional opener = layout 4's guess (one row, skippable). Rules index = layout 5's two-row path. Depth = layout 2's question chapters with layout 3's authority column in the levers table. Layout 1's calculator stays a Florida-only extra.
+
+# Home page lab (Part 2)
+Assumptions: "zero inspiration from the first" read both ways: no mechanic from the five state layouts and no lead element from the current home (dek + search, map, four-limit cards, verdict lists, ballot table). Kept by decision: the torch alone with no headline (user's call), placed beside each layout's opening question; the map section at the foot of each layout, unchanged, because its heading and caption are the user's wording (scripts/protected.json).
+## H-1 Does the kind of limit matter?
+- Question + computed answer + one control (pick a limit) on the first screen. Strip plot: each state a dot by status of that limit, y = change in per-person tax after inflation FY2002-24, accent median per group, dashed U.S. line. Table of all 50 below.
+- Finding it surfaces: levy limits in force median +21.4% vs +30.8% without; rate caps make no difference (+25.5% vs +24.5%).
+- Words desk 96, phone 56.
