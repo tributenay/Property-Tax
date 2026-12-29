@@ -40,7 +40,7 @@ const charts = LIMITS.map((k) => {
 const usY = Y(US.real_pc_2002_2024);
 const cvs = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.ab);
 const cvR = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.cv);
-const caveat = `Statuses are the laws in force today. Some arrived late in the period (Georgia's floating exemption in 2024, Iowa's levy limit from FY2028) and one ended (Maine's municipal levy limit, 2005 to 2024), so the chart compares states and does not isolate any one limit's effect. Maine's latest year is FY2023. FY2024 figures for ${cvs.join(', ')} are Census sample estimates with coefficients of variation from ${Math.min(...cvR)}% to ${Math.max(...cvR)}%.`;
+const caveat = `Statuses are the laws in force today. Some arrived late in the period (Georgia's floating exemption in 2024, Iowa's 2% levy formula from FY2028) and one ended (Maine's municipal levy limit, 2005 to 2024), so the chart compares states and does not isolate any one limit's effect. Maine's latest year is FY2023. FY2024 figures for ${cvs.join(', ')} are Census sample estimates with coefficients of variation from ${Math.min(...cvR)}% to ${Math.max(...cvR)}%.`;
 const table = [...ROWS].sort((a: any, b: any) => a.g02 - b.g02);
 const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Partial' : 'None');
 ---
@@ -65,7 +65,6 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
                 <text class="ax" x={L - 8} y={Y(v) + 4} text-anchor="end">{v > 0 ? '+' : v < 0 ? '−' : ''}{Math.abs(v)}%</text>
               </>))}
               <line class="us" x1={L} x2={W - R} y1={usY} y2={usY} />
-              <text class="us-t" x={L + 6} y={usY - 6}>U.S. {signed(US.real_pc_2002_2024)}</text>
               {c.groups.map((g) => (<>
                 <text class="gh" x={g.cx} y={H - 12} text-anchor="middle">{g.lab} ({g.n})</text>
                 {g.med != null && <line class="med" x1={g.cx - colW / 2 + 16} x2={g.cx + colW / 2 - 16} y1={Y(g.med)} y2={Y(g.med)} />}
@@ -73,12 +72,12 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
                   <a href={`${P}${d.href}`} class={`dot${i === 0 || i === g.dots.length - 1 ? ' ex' : ''}`} aria-label={`${d.name}: ${signed(d.g02)}`}>
                     <circle class="hit" cx={d.x} cy={d.y} r="11" />
                     <circle cx={d.x} cy={d.y} r="5" />
-                    <text x={d.x < g.cx ? d.x - 9 : d.x + 9} y={d.y + 4} text-anchor={d.x < g.cx ? 'end' : 'start'}>{d.ab} {signed(d.g02)}</text>
+                    <text x={d.x} y={i === 0 && g.dots.length > 1 ? d.y + 22 : d.y - 11} text-anchor="middle">{d.ab} {signed(d.g02)}</text>
                   </a>
                 ))}
               </>))}
             </svg>
-            <p class="h1-key"><span class="k-med"></span>Median of the group <span class="k-us"></span>United States</p>
+            <p class="h1-key"><span class="k-med"></span>Median of the group <span class="k-us"></span>United States, {signed(US.real_pc_2002_2024)}</p>
           </figure>
         </div>
       ))}

@@ -15,14 +15,13 @@ const periods = [2002, 2019].map((from) => {
   const rows = ROWS.map((r: any) => ({ ...r, v: above(r.ser, from), y1: r.ser.y[r.ser.y.length - 1] })).sort((a: any, b: any) => b.v - a.v);
   const up = rows.filter((r: any) => r.v > 0).length, us = above(US.ser, from);
   const say = from === 2002
-    ? `Property tax per person outgrew inflation in ${up} of 50 states from FY2002 to FY2024. Across the country, each resident now pays ${usd(us)} a year more than if it had only kept pace.`
-    : `Since FY2019 the picture splits: ${up} states still outgrew inflation, but across the country each resident pays ${usd(Math.abs(us))} a year ${us < 0 ? 'less' : 'more'} than the FY2019 level grown with inflation.`;
-  return { from, rows, up, us, say };
+    ? `Property tax per person outgrew inflation in ${up} of 50 states from FY2002 to FY2024. Across the country, collections per resident are ${usd(us)} a year higher than if they had only kept pace.`
+    : `Since FY2019 the picture splits: ${up} states still outgrew inflation, but across the country collections per resident are ${usd(Math.abs(us))} a year ${us < 0 ? 'lower' : 'higher'} than the FY2019 level grown with inflation.`;
+  const hi = Math.max(...rows.map((r: any) => r.v), 0), lo = Math.min(...rows.map((r: any) => r.v), 0);
+  return { from, rows, up, us, say, hi, lo, zero: (-lo / (hi - lo)) * 100 };
 });
-const max = Math.max(...periods.flatMap((p) => p.rows.map((r: any) => Math.abs(r.v))));
-const lo = Math.min(0, ...periods.flatMap((p) => p.rows.map((r: any) => r.v)));
-const zero = (-lo / (max - lo)) * 100;
-const W = (v: number) => (Math.abs(v) / (max - lo)) * 100;
+const W = (p: any, v: number) => (Math.abs(v) / (p.hi - p.lo)) * 100;
+const cvs = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.cv);
 ---
 <Layout title="Home layout 2: the ledger | ATR Property Tax Guide" current="home">
   <div class="wrap h2x">
@@ -34,21 +33,21 @@ const W = (v: number) => (Math.abs(v) / (max - lo)) * 100;
           <label><input type="radio" name="h2p" value="2019" /><span>Since FY2019</span></label>
         </div>
         {periods.map((p) => <p class="h2-say" data-p={p.from} hidden={p.from !== 2002}>{p.say}</p>)}
-        <p class="h2-how">Each row is property tax per resident in FY2024 minus the chosen year's level grown with consumer prices. Rows open the state's page.</p>
+        <p class="h2-how">Each row is all property tax collected per resident in FY2024, homes and businesses alike, minus the chosen year's level grown with consumer prices. Rows open the state's page.</p>
       </Torch>
       {periods.map((p) => (
-        <ol class="h2-list" data-p={p.from} hidden={p.from !== 2002} style={`--z:${zero}%`}>
+        <ol class="h2-list" data-p={p.from} hidden={p.from !== 2002} style={`--z:${p.zero}%`}>
           {p.rows.map((r: any, i: number) => (
             <li>
               <span class="h2-rk num">{i + 1}</span>
               <a href={`${P}${r.href}`}>{r.name}</a>
-              <span class="h2-bar" aria-hidden="true"><i class={r.v < 0 ? 'neg' : ''} style={`width:${W(r.v)}%;${r.v < 0 ? `right:${100 - zero}%` : `left:${zero}%`}`}></i></span>
+              <span class="h2-bar" aria-hidden="true"><i class={r.v < 0 ? 'neg' : ''} style={`width:${W(p, r.v)}%;${r.v < 0 ? `right:${100 - p.zero}%` : `left:${p.zero}%`}`}></i></span>
               <span class="h2-v num">{money(r.v)}{r.y1 !== 2024 && <small> to FY{r.y1}</small>}{r.cv && !r.note && <small> estimate</small>}</span>
             </li>
           ))}
         </ol>
       ))}
-      <p class="h2-src">{ASOF_NOTE} Maine ends in FY2023, the last year its Census figure is reliable. Rows marked estimate rest on FY2024 Census sample figures with coefficients of variation of 12% to 24%.</p>
+      <p class="h2-src">{ASOF_NOTE} Maine ends in FY2023, the last year its Census figure is reliable. Rows marked estimate rest on FY2024 Census sample figures with coefficients of variation of {Math.min(...cvs)}% to {Math.max(...cvs)}%.</p>
     </section>
     <MapTail />
   </div>
@@ -84,6 +83,8 @@ const W = (v: number) => (Math.abs(v) / (max - lo)) * 100;
   @media (max-width: 600px) {
     .h2-list li { grid-template-columns: 24px minmax(0, 1fr) 96px; row-gap: 2px; padding: 6px 0; }
     .h2-bar { grid-column: 2 / span 2; grid-row: 2; height: 8px; }
+    .h2-bar::before { top: 0; bottom: 0; }
+    .h2-v small { display: block; }
     .h2-say { font-size: 1.15rem; }
   }
 </style>
