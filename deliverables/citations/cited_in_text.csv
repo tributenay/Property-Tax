@@ -1,0 +1,741 @@
+state_or_section,kind,citation as written,text fields,matches a linked source or recorded authority for that state
+CA,court case,Cal. Cannabis Coalition v. City of Upland,f.supermajority.more f.supermajority.t,no
+CA,court case,Legislature v. Weber,reforms,yes
+CA,court case,Tyler v. Hennepin County,tt.post,no
+IL,court case,Tyler v. Hennepin County,reforms,no
+MI,court case,Bolt v. City of Lansing,loop,no
+NH,court case,Rand v. State,f.statewide.more f.statewide.t,yes
+NJ,court case,Robinson v. Cahill,reforms,no
+NM,court case,Zhao v. Montoya,f.assessment.more f.assessment.t,no
+VT,court case,Brigham v. State,reforms,no
+WI,court case,LeMieux v. Evers,f.spending.more f.spending.t loop reforms,no
+AL,session law,Act 2024-344,f.assessment.t,yes
+AL,statute,§269,f.supermajority.t,yes
+AL,statute,§269.01,f.supermajority.t,yes
+AL,statute,§217,f.supermajority.t,yes
+AL,session law,Act 2025-257,f.schools.t,no
+AL,session law,Act 2026-598,f.homestead.t,yes
+AL,bill or resolution,HB 155,f.homestead.t,yes
+AL,bill or resolution,HB 310,f.homestead.t,yes
+AL,bill or resolution,HB 543,f.subsidies.t,yes
+AL,statute,§260,f.statewide.t,no
+AL,ballot measure,Amendment 373,worked,yes
+AL,bill or resolution,HB 73,reforms,yes
+AL,bill or resolution,HB 167,reforms,yes
+AL,bill or resolution,SB 271,reforms,no
+AL,bill or resolution,HB 380,reforms,no
+AL,bill or resolution,HB 511,reforms,no
+AL,bill or resolution,SB 5,reforms,no
+AL,session law,Act 2025-344,tt.post,no
+AK,bill or resolution,HB 13,f.assessment.t,yes
+AK,ballot measure,Proposition 8,loop,no
+AK,bill or resolution,HB 381,reforms,no
+AK,bill or resolution,SB 2001,reforms,no
+AK,bill or resolution,SB 200,reforms,yes
+AK,ballot measure,Prop 8,reforms,no
+AK,bill or resolution,HB 169,reforms,yes
+AK,bill or resolution,SB 259,reforms,yes
+AK,ballot measure,Measure 2,reforms,no
+AK,ballot measure,Measure 3,reforms,no
+AK,ballot measure,Measure 1,reforms,no
+AK,bill or resolution,SB 77,tt.post,no
+AZ,ballot measure,Prop 101,f.levy.t,yes
+AZ,statute,§15-1461.01,f.tnt.t,yes
+AZ,statute,§15-905.01,f.tnt.t,yes
+AZ,statute,§15-992,f.rollback.t,no
+AZ,ballot measure,Prop 117,loop,yes
+AZ,ballot measure,Prop 495,loop,no
+AZ,statute,§18-19,worked,no
+AZ,bill or resolution,HCR 2039,reforms,yes
+AZ,bill or resolution,HCR 2065,reforms,no
+AZ,bill or resolution,SCR 1041,reforms,yes
+AZ,bill or resolution,SCR 1042,reforms,yes
+AZ,ballot measure,Prop 312,reforms,yes
+AZ,bill or resolution,HB 2289,reforms,no
+AZ,bill or resolution,HB 2261,reforms,no
+AZ,bill or resolution,SB 1224,reforms,no
+AZ,bill or resolution,SB 1122,reforms,no
+AZ,bill or resolution,SB 1700,reforms,no
+AZ,ballot measure,Prop 316,reforms,no
+AZ,bill or resolution,HCR 2021,reforms,no
+AZ,ballot measure,Prop 141,reforms,no
+AZ,ballot measure,Proposition 409,tt.ti,yes
+AZ,bill or resolution,HB 2822,tt.ti,yes
+AR,session law,Act 139 of 2023,f.levy.t,no
+AR,session law,Act 410 of 2025,f.assessment.t,yes
+AR,bill or resolution,SB 131,f.assessment.t,no
+AR,ballot measure,Amendment 32,f.rate.t,no
+AR,session law,Act 503 of 2025,f.november.t,no
+AR,ballot measure,Amendment 79,f.schools.t,yes
+AR,session law,Act 330 of 2025,f.credits.t,yes
+AR,bill or resolution,HB 1103,f.credits.t,yes
+AR,session law,Act 174 of 2026,f.credits.t,yes
+AR,ballot measure,Amendment 74,f.statewide.t,yes
+AR,ballot measure,Issue 3,loop,yes
+AR,ballot measure,Amendment 59,worked,yes
+AR,bill or resolution,SB 263,reforms,no
+AR,session law,Act 407,reforms,no
+AR,session law,Act 877,reforms,no
+AR,session law,Act 410,reforms,yes
+AR,session law,Act 139,reforms,no
+AR,session law,Act 174,reforms,yes
+AR,session law,Act 503,reforms,no
+AR,bill or resolution,SJR 15,reforms,no
+AR,bill or resolution,SJR 16,reforms,yes
+AR,bill or resolution,HJR 1015,reforms,no
+CA,ballot measure,Prop 4,f.spending.t,yes
+CA,ballot measure,Prop 111,f.spending.t,yes
+CA,bill or resolution,AB 8,f.levy.t,no
+CA,ballot measure,Prop 8,f.assessment.t,no
+CA,ballot measure,Prop 19,f.assessment.t,yes
+CA,ballot measure,Prop 39,f.rate.t,yes
+CA,ballot measure,Prop 13,f.supermajority.t,yes
+CA,ballot measure,Prop 26,f.supermajority.t,no
+CA,ballot measure,Prop 43,f.supermajority.t,yes
+CA,ballot measure,Prop 218,f.use_restrictions.t,yes
+CA,ballot measure,Prop 98,f.schools.t,no
+CA,bill or resolution,SB 296,f.homestead.t,yes
+CA,ballot measure,Proposition 98,f.subsidies.t,no
+CA,ballot measure,Prop 1A,f.statewide.t,no
+CA,ballot measure,Prop 22,f.statewide.t,no
+CA,ballot measure,Prop 15,reforms,no
+CA,ballot measure,Prop 5,reforms,no
+CA,ballot measure,Proposition 13,reforms,yes
+CA,ballot measure,Prop 41,reforms,no
+CA,ballot measure,Prop 40,reforms,no
+CA,ballot measure,Prop 1,reforms,yes
+CA,ballot measure,Prop 2,reforms,yes
+CA,ballot measure,Prop 3,reforms,yes
+CA,ballot measure,Prop 42,reforms,no
+CA,bill or resolution,AB 736,tt.post,no
+CA,bill or resolution,AB 418,tt.post,no
+CA,ballot measure,Proposition 5,tt.ti,yes
+CO,bill or resolution,SB24,f.levy.t,yes
+CO,bill or resolution,HB24B,f.levy.t,yes
+CO,bill or resolution,HB21,f.rate.t,yes
+CO,bill or resolution,SB25,f.credits.t,yes
+CO,bill or resolution,SB26,f.subsidies.t,yes
+CO,ballot measure,Initiative 50,notes,no
+CO,ballot measure,Issue 2B,loop,no
+CO,statute,§20,worked,yes
+CO,bill or resolution,HCR25,reforms,yes
+CO,bill or resolution,HB26,reforms,yes
+CO,ballot measure,Amendment 87,reforms,no
+CO,ballot measure,Prop 136,reforms,no
+CO,ballot measure,Initiative 108,tt.post,no
+CT,session law,PA 15-244,f.spending.t,yes
+CT,statute,§207,f.spending.t,yes
+CT,session law,PA 25-3,f.spending.t,yes
+CT,bill or resolution,SB 1553,f.spending.t,yes
+CT,bill or resolution,SB 1,f.spending.t,yes
+CT,session law,PA 26-68,f.homestead.t,yes
+CT,session law,PA 26-130,loop,no
+CT,session law,PA 26-76,loop,no
+CT,statute,§25,loop,yes
+CT,statute,§12-71,worked,yes
+CT,statute,§4-66,worked,yes
+CT,session law,PA 22-118,reforms,yes
+DE,bill or resolution,HB 62,f.assessment.t,yes
+DE,statute,§1902,f.rate.t,yes
+DE,statute,§602,f.rate.t,yes
+DE,statute,§1105,f.tnt.t,yes
+DE,bill or resolution,HB 242,f.schools.t,no
+DE,bill or resolution,HB 462,f.schools.t,no
+DE,bill or resolution,HB 159,f.homestead.t,yes
+DE,bill or resolution,HB 241,f.credits.t,no
+DE,statute,§1914,loop,yes
+DE,bill or resolution,HB 461,loop,no
+DE,statute,§8002,worked,yes
+DE,bill or resolution,SB 203,reforms,no
+DE,bill or resolution,SB 204,reforms,no
+DE,bill or resolution,HB 240,reforms,no
+DE,bill or resolution,SCR 122,reforms,no
+DE,bill or resolution,SB 228,reforms,no
+DE,bill or resolution,HB 460,reforms,no
+DE,bill or resolution,SB 322,tt.ti,yes
+DE,bill or resolution,HB 73,tt.post,no
+DE,bill or resolution,HB 245,tt.post,no
+DE,bill or resolution,HB 246,tt.post,no
+DE,statute,§1916,tt.post,yes
+FL,bill or resolution,HB 1B,f.levy.t,no
+FL,bill or resolution,SB 4-F,f.levy.t,yes
+FL,ballot measure,Amendment 5,f.supermajority.t,no
+FL,statute,Fla. Stat. §200.081,f.november.t,no
+FL,ballot measure,Amendment 3,f.use_restrictions.t,yes
+FL,ballot measure,Amendment 1,f.subsidies.t,yes
+FL,statute,Fla. Stat. §197.3632,loop,no
+FL,bill or resolution,HB 1329,loop,no
+FL,statute,Fla. Stat. §200.065,worked,yes
+FL,ballot measure,Amendment 2,reforms,yes
+FL,bill or resolution,HJR 1-F,reforms,no
+GA,bill or resolution,HB 1116,f.spending.t,yes
+GA,bill or resolution,SB 33,f.spending.t,yes
+GA,bill or resolution,HB 581,f.assessment.t,yes
+GA,ballot measure,Amendment 1,f.assessment.t,no
+GA,bill or resolution,HB 92,reforms,yes
+GA,bill or resolution,HR 32,reforms,yes
+GA,bill or resolution,HR 1022,tt.post,no
+HI,session law,Act 1,f.subsidies.t,yes
+HI,bill or resolution,SB 3219,loop,yes
+HI,session law,Act 31 of 2026,loop,no
+HI,session law,Act 31,reforms,yes
+HI,bill or resolution,SB 3218,reforms,yes
+ID,bill or resolution,HB 959,f.levy.t,yes
+ID,bill or resolution,HB 292,f.november.t,yes
+ID,bill or resolution,HB 304,f.subsidies.t,yes
+ID,bill or resolution,HB 389,loop,yes
+ID,statute,Idaho Code §63-802,worked,yes
+ID,bill or resolution,HB 521,reforms,no
+ID,bill or resolution,HB 329,reforms,yes
+ID,bill or resolution,HB 722,reforms,no
+ID,bill or resolution,HB 369,reforms,yes
+ID,bill or resolution,HB 842,reforms,yes
+ID,bill or resolution,HB 670,reforms,yes
+ID,bill or resolution,HB 886,reforms,no
+ID,bill or resolution,HB 885,reforms,no
+ID,bill or resolution,HB 843,reforms,yes
+ID,bill or resolution,HJR 4,reforms,no
+ID,bill or resolution,HJR 6,reforms,no
+ID,ballot measure,Proposition 1,reforms,no
+IL,session law,Public Act 104-0452,f.assessment.t,yes
+IL,bill or resolution,SB 642,f.assessment.t,no
+IL,bill or resolution,HB 910,loop,no
+IL,bill or resolution,HB 958,loop,yes
+IL,bill or resolution,HB 4537,reforms,no
+IL,bill or resolution,HB 9,reforms,yes
+IL,bill or resolution,HB 1323,reforms,no
+IA,bill or resolution,SF 2472,f.spending.t,yes
+IA,statute,§444.25,f.levy.t,yes
+IA,bill or resolution,HF 718,f.levy.t,yes
+IA,bill or resolution,SF 634,f.tnt.t,no
+IA,bill or resolution,SF 619,reforms,no
+IA,bill or resolution,SF 2442,reforms,yes
+IA,ballot measure,Amendment 1,reforms,no
+IA,bill or resolution,HB 1176,tt.post,no
+IA,bill or resolution,HF 1,tt.post,no
+IA,ballot measure,Proposition 13,tt.post,no
+KS,bill or resolution,SB 270,f.levy.t,no
+KS,bill or resolution,SB 13,f.levy.t,yes
+KS,bill or resolution,SB 35,f.rate.t,yes
+KS,bill or resolution,HB 2745,f.supermajority.t,yes
+KS,bill or resolution,HB 2043,f.supermajority.t,yes
+KS,bill or resolution,SB 1,f.homestead.t,yes
+KS,bill or resolution,SB 536,reforms,no
+KS,bill or resolution,SCR 1611,reforms,no
+KS,bill or resolution,HB 2396,reforms,no
+KS,bill or resolution,SCR 1616,reforms,no
+KS,bill or resolution,SCR 1603,reforms,no
+KY,bill or resolution,HB 44,f.levy.t,no
+KY,bill or resolution,SB 51,f.assessment.t,yes
+KY,bill or resolution,SB 41,loop,yes
+KY,statute,KRS 132.017,reforms,yes
+KY,bill or resolution,HB 233,reforms,yes
+KY,ballot measure,Amendment 1,reforms,no
+LA,ballot measure,Amendment 6,f.assessment.t,yes
+LA,ballot measure,Amendment 9,f.assessment.t,no
+LA,session law,Act 274 of 2026,f.homestead.t,no
+LA,ballot measure,Amendment 1,f.homestead.t,no
+LA,bill or resolution,HB 314,f.subsidies.t,yes
+LA,session law,Act 905,f.subsidies.t,yes
+LA,ballot measure,Amendment 2,loop,yes
+LA,statute,§23,worked,yes
+LA,ballot measure,Amendment 4,reforms,yes
+LA,ballot measure,Amendment 10,reforms,yes
+ME,bill or resolution,LD 1,f.spending.t,yes
+ME,bill or resolution,LD 2102,f.levy.t,yes
+ME,bill or resolution,LD 542,f.levy.t,yes
+ME,statute,§507,f.rollback.t,no
+ME,statute,§683,f.homestead.t,yes
+ME,bill or resolution,LD 140,reforms,yes
+ME,bill or resolution,LR 2740,tt.post,no
+ME,bill or resolution,LD 290,tt.post,yes
+MD,bill or resolution,SB 114,f.tnt.t,yes
+MD,session law,Chapter 531 of 2023,f.tnt.t,no
+MD,bill or resolution,HB 133,f.tnt.t,yes
+MD,bill or resolution,SB 183,f.tnt.t,yes
+MD,bill or resolution,SB 848,reforms,yes
+MD,session law,Ch. 531,reforms,yes
+MD,bill or resolution,HB 2,reforms,yes
+MD,session law,Ch. 277,reforms,yes
+MD,bill or resolution,HB 154,reforms,no
+MD,bill or resolution,SB 286,reforms,no
+MD,bill or resolution,SB 283,reforms,yes
+MD,bill or resolution,HB 287,reforms,yes
+MD,bill or resolution,HB 352,reforms,no
+MD,session law,Ch. 604,reforms,no
+MD,bill or resolution,SB 204,reforms,yes
+MD,bill or resolution,HB 910,reforms,yes
+MD,bill or resolution,SB 911,reforms,yes
+MD,bill or resolution,HB 416,reforms,no
+MD,bill or resolution,HB 1330,reforms,yes
+MD,bill or resolution,HB 1611,reforms,yes
+MD,bill or resolution,HB 842,reforms,no
+MD,bill or resolution,HB 1096,reforms,yes
+MD,bill or resolution,HB 1224,reforms,no
+MA,statute,§21,f.levy.t,yes
+MA,session law,Chapter 70,f.schools.t,no
+MA,statute,G.L. c. 59,f.homestead.t,yes
+MA,ballot measure,Question 2,reforms,no
+MA,session law,Chapter 50,reforms,yes
+MA,ballot measure,Question 5,reforms,no
+MA,ballot measure,Question 6,reforms,no
+MA,ballot measure,Question 7,reforms,no
+MA,ballot measure,Proposition 2,tt.ti,yes
+MA,ballot measure,Prop 2,tt.ti,yes
+MI,bill or resolution,HB 5872,f.assessment.t,yes
+MI,session law,PA 150,f.homestead.t,no
+MI,session law,PA 179,f.credits.t,yes
+MI,bill or resolution,HB 5873,f.statewide.t,yes
+MI,bill or resolution,SB 1039,f.statewide.t,yes
+MI,session law,PA 40-42,reforms,yes
+MI,bill or resolution,SB 1084,reforms,no
+MI,bill or resolution,HB 5874,reforms,no
+MI,bill or resolution,HB 5878,reforms,yes
+MI,bill or resolution,HB 5879,reforms,no
+MI,bill or resolution,HB 5880,reforms,yes
+MI,bill or resolution,SB 423,reforms,no
+MN,bill or resolution,SF 4608,f.levy.t,yes
+MN,bill or resolution,SF 4756,f.levy.t,yes
+MN,bill or resolution,HF 4906,reforms,no
+MN,bill or resolution,HF 2438,reforms,no
+MS,statute,§27-39-320,f.levy.t,no
+MS,bill or resolution,HB 4130,f.rate.t,yes
+MS,bill or resolution,SB 3328,loop,yes
+MS,bill or resolution,HB 1677,loop,no
+MS,bill or resolution,HB 1378,reforms,no
+MS,bill or resolution,HB 1,reforms,yes
+MS,bill or resolution,HB 812,reforms,no
+MS,bill or resolution,HB 1850,reforms,no
+MS,bill or resolution,SB 2992,reforms,no
+MS,bill or resolution,HB 420,reforms,yes
+MS,bill or resolution,HB 4044,reforms,yes
+MS,bill or resolution,HB 830,reforms,no
+MS,bill or resolution,SB 3162,reforms,no
+MO,bill or resolution,SB 3,f.assessment.t,yes
+MO,statute,§11,f.schools.t,yes
+MO,bill or resolution,SB 190,f.homestead.t,yes
+MO,bill or resolution,HB 594,f.credits.t,no
+MO,ballot measure,Amendment 2,loop,no
+MO,bill or resolution,HJR 78,reforms,yes
+MO,bill or resolution,SB 1066,reforms,no
+MO,bill or resolution,HJR 169,reforms,no
+MO,ballot measure,Amendment 5,reforms,no
+MO,bill or resolution,HJR 173,reforms,no
+MO,ballot measure,Amendment 7,reforms,no
+MO,bill or resolution,SJR 95,reforms,no
+MO,ballot measure,Proposition 13,tt.post,no
+MO,bill or resolution,SJR 111,tt.post,yes
+MT,bill or resolution,HB 20,f.levy.t,yes
+MT,bill or resolution,HB 222,f.credits.t,yes
+MT,bill or resolution,HB 816,f.credits.t,no
+MT,bill or resolution,HB 231,f.subsidies.t,yes
+MT,bill or resolution,SB 542,f.subsidies.t,yes
+MT,bill or resolution,SB 204,tt.post,no
+MT,bill or resolution,SB 205,tt.post,no
+NE,bill or resolution,LB 34,f.levy.t,yes
+NE,bill or resolution,LB 243,f.levy.t,yes
+NE,bill or resolution,LB 1114,f.rate.t,no
+NE,bill or resolution,LB 644,f.tnt.t,yes
+NE,bill or resolution,LB 803,f.tnt.t,yes
+NE,statute,§77-1632,f.rollback.t,yes
+NE,bill or resolution,LB 647,f.november.t,yes
+NE,bill or resolution,LB 834,f.use_restrictions.t,yes
+NE,bill or resolution,LB 1107,f.credits.t,no
+NE,ballot measure,Measure 301,f.statewide.t,no
+NE,bill or resolution,LB 1256,loop,no
+NE,bill or resolution,LB 1059,reforms,yes
+NE,bill or resolution,LB 299,reforms,yes
+NE,bill or resolution,LB 583,reforms,no
+NE,bill or resolution,LB 818,reforms,no
+NE,bill or resolution,LB 123,reforms,no
+NE,bill or resolution,SF 2472,tt.post,no
+NE,bill or resolution,SB 1,tt.post,no
+NE,bill or resolution,SB24,tt.post,no
+NE,bill or resolution,LB 575,tt.post,no
+NV,bill or resolution,AB 377,f.assessment.t,yes
+NV,statute,NRS 387.3288,f.rate.t,no
+NV,statute,NRS 450.760,f.rate.t,no
+NV,statute,§18,f.supermajority.t,no
+NV,bill or resolution,SB 451,loop,yes
+NV,statute,NRS 361.4726,loop,no
+NV,ballot measure,Prop 13,reforms,no
+NV,bill or resolution,AB 489,reforms,yes
+NV,bill or resolution,SB 543,reforms,no
+NV,bill or resolution,SB 96,reforms,yes
+NV,ballot measure,Question 6,reforms,no
+NV,ballot measure,Question 7,reforms,no
+NV,bill or resolution,AB 362,tt.post,no
+NH,bill or resolution,SB 2,f.spending.t,no
+NH,statute,RSA 32:5,f.spending.t,yes
+NH,bill or resolution,HB 1300,f.spending.t,yes
+NH,statute,RSA 198:40,f.statewide.t,no
+NH,ballot measure,Proposition 2,tt.post,no
+NH,bill or resolution,SB 383,tt.post,no
+NJ,statute,N.J.S.A. 43:16,worked,no
+NJ,statute,N.J.S.A. 40A:4-45.45,reforms,yes
+NM,bill or resolution,HB 103,f.assessment.t,yes
+NM,bill or resolution,HB 98,f.november.t,yes
+NM,ballot measure,Amendment 2,f.november.t,no
+NM,bill or resolution,HB 47,f.homestead.t,yes
+NM,statute,NMSA 1978,worked,yes
+NM,statute,§7-37-7.1,worked,yes
+NM,bill or resolution,SJR 5,reforms,yes
+NC,bill or resolution,HB 1089,f.levy.t,yes
+NC,bill or resolution,SB 889,f.assessment.t,yes
+NC,bill or resolution,SB 474,f.assessment.t,yes
+NC,bill or resolution,HB 1042,reforms,yes
+ND,bill or resolution,HB 1176,f.levy.t,yes
+ND,statute,§40-24-10,f.levy.t,no
+ND,statute,§40-05-19,f.levy.t,no
+ND,bill or resolution,HB 1158,f.credits.t,yes
+ND,ballot measure,Measure 4,loop,yes
+ND,ballot measure,Measure 1,reforms,no
+ND,bill or resolution,HCR 3003,reforms,no
+ND,ballot measure,Measure 2,reforms,no
+ND,bill or resolution,HB 1168,tt.post,no
+ND,bill or resolution,HB 1575,tt.post,no
+OH,bill or resolution,H.B. 920,f.levy.t,no
+OH,bill or resolution,HB 335,f.levy.t,yes
+OH,bill or resolution,HB 186,f.levy.t,yes
+OH,bill or resolution,HB 309,f.levy.t,yes
+OH,bill or resolution,HB 129,f.use_restrictions.t,yes
+OH,bill or resolution,HB 479,f.credits.t,yes
+OH,bill or resolution,HB 96,f.subsidies.t,yes
+OH,bill or resolution,HB 344,tt.ti,yes
+OK,bill or resolution,SQ 676,f.assessment.t,yes
+OK,bill or resolution,SQ 758,f.assessment.t,yes
+OK,bill or resolution,SQ 847,f.assessment.t,yes
+OK,statute,§2890,f.homestead.t,yes
+OK,bill or resolution,SQ 588,f.subsidies.t,no
+OK,bill or resolution,SQ 844,f.subsidies.t,yes
+OK,bill or resolution,SQ 675,reforms,yes
+OK,bill or resolution,SQ 677,reforms,yes
+OK,bill or resolution,SQ 714,reforms,yes
+OK,bill or resolution,SQ 715,reforms,yes
+OK,bill or resolution,SQ 770,reforms,yes
+OK,bill or resolution,SQ 771,reforms,yes
+OK,bill or resolution,SQ 833,reforms,yes
+OK,bill or resolution,SB 577,reforms,no
+OK,bill or resolution,SB 688,reforms,no
+OK,statute,§2902,reforms,yes
+OK,bill or resolution,SQ 843,reforms,no
+OK,bill or resolution,HJR 1087,reforms,yes
+OK,bill or resolution,SJR 39,reforms,yes
+OK,bill or resolution,SB 227,reforms,yes
+OK,bill or resolution,SB 2000,reforms,yes
+OK,bill or resolution,SB 1993,reforms,yes
+OK,bill or resolution,SQ 845,tt.ti,yes
+OR,ballot measure,Measure 50,f.levy.t,yes
+OR,ballot measure,Measure 47,f.levy.t,no
+OR,ballot measure,Measure 5,f.levy.t,yes
+OR,statute,ORS 308.159,f.assessment.t,no
+OR,bill or resolution,H.J.R. 15,f.supermajority.t,yes
+OR,ballot measure,Measure 56,f.supermajority.t,no
+OR,bill or resolution,HB 4084,loop,no
+OR,bill or resolution,H.J.R. 85,reforms,yes
+OR,ballot measure,Measure 1,reforms,no
+OR,bill or resolution,H.J.R. 13,reforms,yes
+OR,bill or resolution,H.J.R. 201,reforms,no
+OR,bill or resolution,HB 2321,reforms,yes
+OR,bill or resolution,SJR 3,reforms,yes
+OR,bill or resolution,HB 2089,tt.ti,yes
+OR,bill or resolution,SB 712,tt.ti,yes
+OR,ballot measure,Measure 26,tt.ti,yes
+PA,session law,Act 1 of 2006,f.spending.t,yes
+PA,session law,Act 25 of 2011,f.levy.t,yes
+PA,session law,Act 72 of 2004,f.levy.t,no
+PA,session law,Act 20 of 2026,f.levy.t,yes
+PA,statute,§4980.2,f.rollback.t,yes
+PA,session law,Act 1,f.rollback.t,yes
+PA,statute,§327,f.rollback.t,yes
+PA,statute,§672,f.schools.t,yes
+PA,session law,Act 7 of 2023,f.credits.t,yes
+PA,session law,Act 511,loop,yes
+PA,bill or resolution,HB 39,reforms,no
+PA,session law,Act 93,reforms,no
+PA,session law,Act 25,reforms,yes
+PA,session law,Act 156,reforms,yes
+PA,statute,§8823,reforms,yes
+PA,session law,Act 7,reforms,yes
+PA,session law,Act 14,reforms,yes
+PA,statute,§14970,reforms,yes
+PA,statute,§2599.6,reforms,yes
+PA,bill or resolution,SB 962,reforms,yes
+PA,bill or resolution,HB 1649,reforms,yes
+PA,bill or resolution,HB 310,reforms,yes
+PA,statute,§4908,reforms,yes
+PA,bill or resolution,HB 13,tt.post,yes
+RI,statute,§44-5-11.18,reforms,yes
+SC,session law,Act 388,f.spending.t,yes
+SC,statute,§12-37-3135,f.assessment.t,yes
+SC,session law,Act 388 of 2006,f.subsidies.t,yes
+SD,bill or resolution,SB 216,f.assessment.t,yes
+SD,bill or resolution,HB 1051,f.rate.t,yes
+SD,bill or resolution,HB 1258,f.tnt.t,yes
+SD,bill or resolution,SB 85,f.schools.t,yes
+SD,bill or resolution,SB 96,f.credits.t,yes
+SD,bill or resolution,SB 21,f.credits.t,yes
+SD,bill or resolution,SB 245,f.subsidies.t,yes
+SD,bill or resolution,HB 1323,loop,yes
+SD,bill or resolution,SB 154,reforms,no
+SD,bill or resolution,HB 1193,reforms,no
+SD,bill or resolution,HB 1264,reforms,no
+SD,bill or resolution,HB 1253,reforms,no
+TN,bill or resolution,HB 2607,loop,yes
+TN,bill or resolution,SB 2002,loop,no
+TN,statute,§67-5-1701,worked,yes
+TN,session law,Chapter 1049,reforms,yes
+TN,bill or resolution,SB 198,reforms,no
+TN,bill or resolution,HB 162,reforms,yes
+TN,bill or resolution,HJR 81,reforms,yes
+TN,bill or resolution,SJR 1,reforms,yes
+TN,bill or resolution,SB 2064,tt.post,no
+TN,bill or resolution,HB 1873,tt.post,no
+TN,ballot measure,Amendment 2,tt.ti,yes
+TX,bill or resolution,SB 2,f.levy.t,yes
+TX,bill or resolution,SB 10,f.levy.t,yes
+TX,statute,§44.004,f.supermajority.t,yes
+TX,ballot measure,Proposition 13,f.homestead.t,yes
+TX,ballot measure,Proposition 11,f.homestead.t,yes
+TX,bill or resolution,HB 3,f.subsidies.t,no
+TX,bill or resolution,SB 4,f.subsidies.t,yes
+TX,bill or resolution,SB 23,f.subsidies.t,yes
+TX,bill or resolution,HB 9,f.subsidies.t,no
+TX,ballot measure,Proposition 1,loop,no
+TX,ballot measure,Proposition 4,reforms,no
+UT,bill or resolution,SB 29,f.tnt.t,yes
+UT,bill or resolution,SB 202,f.tnt.t,yes
+UT,bill or resolution,HB 236,f.tnt.t,yes
+UT,bill or resolution,SB 238,f.tnt.t,yes
+UT,bill or resolution,SJR 2,f.supermajority.t,no
+UT,bill or resolution,SB 197,f.credits.t,no
+UT,bill or resolution,SB 78,f.subsidies.t,yes
+UT,bill or resolution,HB 425,loop,no
+UT,statute,Utah Code §59-2-919,worked,yes
+UT,bill or resolution,HB 170,reforms,no
+UT,bill or resolution,SB 25,tt.post,no
+VT,session law,Act 73,f.spending.t,yes
+VT,session law,Act 169,f.spending.t,yes
+VT,session law,Act 170,f.spending.t,yes
+VT,session law,Act 169 of 2026,f.credits.t,yes
+VT,session law,Act 60 of 1997,f.statewide.t,no
+VT,session law,Act 68 of 2003,f.statewide.t,no
+VT,session law,Act 60,reforms,yes
+VT,session law,Act 68,reforms,yes
+VA,statute,Va. Code §58.1-3321,worked,yes
+VA,statute,§58.1-3321,reforms,yes
+WA,ballot measure,Initiative 747,f.levy.t,no
+WA,bill or resolution,HB 2049,f.levy.t,yes
+WA,bill or resolution,SB 5798,f.levy.t,yes
+WA,statute,RCW 84.55.010,worked,yes
+WA,ballot measure,Initiative 645,reforms,no
+WA,bill or resolution,HB 1488,tt.post,no
+WA,bill or resolution,HB 1334,tt.post,yes
+WA,bill or resolution,SB 5313,tt.post,no
+WA,bill or resolution,HB 2242,tt.post,no
+WA,bill or resolution,SB 5570,tt.post,no
+WV,statute,§11-1C-8,f.levy.t,no
+WV,bill or resolution,SB 167,f.levy.t,yes
+WV,ballot measure,Amendment 2,loop,yes
+WV,statute,W. Va. Code §11-8-6,worked,yes
+WV,bill or resolution,SB 724,reforms,yes
+WV,bill or resolution,SB 144,reforms,yes
+WV,statute,§11-8-6,reforms,yes
+WV,bill or resolution,HB 2526,tt.post,yes
+WV,bill or resolution,SB 424,tt.post,no
+WV,bill or resolution,HJR 3,tt.post,no
+WI,session law,Act 12,f.subsidies.t,yes
+WI,statute,Wis. Stat. §66.0602,worked,yes
+WI,ballot measure,Question 1,reforms,no
+WI,session law,Act 10,tt.ti,yes
+WY,bill or resolution,HB 45,f.assessment.t,yes
+WY,session law,Act 54,f.assessment.t,yes
+WY,bill or resolution,SF 69,f.assessment.t,yes
+WY,session law,Act 60,f.assessment.t,yes
+WY,ballot measure,Initiative 1,f.homestead.t,yes
+WY,bill or resolution,HB 279,f.credits.t,no
+WY,bill or resolution,SF 89,f.subsidies.t,yes
+WY,session law,Act 23,reforms,yes
+WY,bill or resolution,SF 78,reforms,no
+WY,ballot measure,Prop 1,tt.ti,yes
+WY,bill or resolution,SF 39,tt.ti,yes
+ballot,ballot measure,Issue 3,title,no
+ballot,bill or resolution,SJR 15,note,no
+ballot,ballot measure,Amendment 3,title,no
+ballot,ballot measure,Amendment 2,title,no
+ballot,ballot measure,Amendment 1,title,no
+ballot,bill or resolution,SB 3219,note,no
+ballot,ballot measure,Amendment 6,what,no
+ballot,ballot measure,Amendment 9,what,no
+ballot,bill or resolution,HB 1089,note,no
+ballot,ballot measure,Question 847,title,no
+ballot,bill or resolution,SJR 39,note,no
+ballot,bill or resolution,SQ 844,note,no
+ballot,bill or resolution,SJR 2,note,no
+ballot,ballot measure,Initiative 1,title,no
+related,ballot measure,Prop 43,text,no
+related,ballot measure,Prop 316,text,no
+related,ballot measure,Question 5,text,no
+related,ballot measure,Measure 1,text,no
+AL,named source,Census,f.statewide.more f.statewide.t jnote juris loop,yes
+AL,named source,Tax Foundation,tt.o,yes
+AK,named source,Municipal League,f.subsidies.more f.subsidies.t,yes
+AK,named source,Census,f.statewide.more f.statewide.t jnote juris loop notes,no
+AK,named source,Tax Foundation,tt.o tt.post,yes
+AZ,named source,Census,juris loop,no
+AZ,named source,Tax Foundation,ttx.o,yes
+AR,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+AR,named source,poll,reforms,no
+AR,named source,Tax Foundation,tt.o,yes
+CA,named source,Census,juris loop,no
+CA,named source,Lincoln Institute,loop,yes
+CA,named source,Tax Foundation,loop ttx.o,yes
+CA,named source,Taxpayers Association,loop reforms tt.o ttx.o ttx.post,yes
+CA,named source,Reason Foundation,tt.o,yes
+CO,named source,Census,juris,no
+CO,named source,Tax Foundation,ttx.o,yes
+CT,named source,Census,juris loop tt.post,no
+CT,named source,Tax Foundation,tt.post,yes
+CT,named source,Reason Foundation,tt.o,yes
+DE,named source,Census,juris loop,no
+DE,named source,Auditor,tt.post,yes
+FL,named source,Census,juris,no
+FL,named source,poll,tt.post,no
+FL,named source,Tax Foundation,tt.o ttx.o,yes
+GA,named source,Department of Revenue,f.assessment.t,yes
+GA,named source,Census,juris,no
+GA,named source,Tax Foundation,loop tt.o,yes
+HI,named source,Census,juris,no
+HI,named source,Tax Foundation,tt.o,yes
+ID,named source,Census,juris loop,no
+IL,named source,Department of Revenue,f.subsidies.more f.subsidies.t loop,yes
+IL,named source,Census,juris tt.post,no
+IL,named source,Tax Foundation,loop,yes
+IN,named source,Census,juris,no
+IN,named source,Tax Foundation,loop tt.o,yes
+IN,named source,fiscal note,loop reforms,yes
+IN,named source,School Boards Association,loop,yes
+IN,named source,Farm Bureau,tt.o,yes
+IA,named source,Department of Revenue,f.assessment.more f.assessment.t,yes
+IA,named source,Census,f.statewide.sum f.statewide.t juris loop,yes
+IA,named source,Tax Foundation,loop tt.o,yes
+IA,named source,fiscal note,reforms,yes
+KS,named source,Department of Revenue,f.credits.sum f.credits.t loop,yes
+KS,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+KS,named source,Tax Foundation,tt.o,yes
+KS,named source,ALEC,tt.post,yes
+KY,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+KY,named source,Tax Foundation,tt.o,yes
+LA,named source,Census,juris loop,yes
+LA,named source,ITEP,loop reforms tt.post,no
+LA,named source,Tax Foundation,loop tt.o ttx.o,yes
+ME,named source,Census,f.statewide.more f.statewide.t juris loop worked,yes
+ME,named source,Tax Foundation,loop,yes
+ME,named source,fiscal note,tt.post,yes
+MD,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+MD,named source,Tax Foundation,loop tt.o,yes
+MD,named source,poll,ttSilent.t,yes
+MA,named source,Census,juris loop,yes
+MA,named source,Tax Foundation,loop tt.o,yes
+MA,named source,Pioneer Institute,reforms tt.o,yes
+MA,named source,Joint Committee,tt.post,no
+MI,named source,Census,f.statewide.more f.statewide.t jnote juris loop,yes
+MI,named source,Lincoln Institute,loop tt.post,yes
+MI,named source,Tax Foundation,loop,yes
+MI,named source,Municipal League,loop,yes
+MN,named source,Department of Revenue,f.credits.sum f.credits.t f.schools.more f.schools.t loop reforms,yes
+MN,named source,Census,juris loop,yes
+MN,named source,Tax Foundation,loop,yes
+MN,named source,poll,tt.post tt.ti,yes
+MS,named source,Department of Revenue,f.tnt.more f.tnt.t reforms tt.post,yes
+MS,named source,Census,juris loop,yes
+MS,named source,Tax Foundation,loop tt.o,yes
+MS,named source,Auditor,tt.o,yes
+MO,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+MT,named source,Department of Revenue,f.assessment.more f.assessment.syn f.assessment.t f.statewide.more f.statewide.t f.subsidies.more f.subsidies.t tt.post,yes
+MT,named source,poll,f.schools.sum f.schools.t f.supermajority.sum f.supermajority.t,no
+MT,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+MT,named source,Taxpayers Association,tt.o,yes
+NE,named source,Department of Revenue,f.credits.more f.credits.t f.tnt.more f.tnt.t,yes
+NE,named source,Census,juris loop,yes
+NE,named source,Tax Foundation,loop,yes
+NE,named source,poll,tt.post,no
+NV,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+NV,named source,Tax Foundation,loop loopSum,yes
+NV,named source,Taxpayers Association,tt.o,yes
+NH,named source,Census,f.statewide.more f.statewide.t juris loop tt.post,yes
+NH,named source,Tax Foundation,loop tt.post,yes
+NH,named source,poll,tt.post,no
+NJ,named source,Census,juris loop reforms worked,yes
+NJ,named source,Tax Foundation,loop loopSum worked,yes
+NJ,named source,Bloomberg,reforms,yes
+NM,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+NM,named source,Tax Foundation,loop,yes
+NY,named source,Census,juris loop tt.post,yes
+NY,named source,Comptroller,loop reforms,yes
+NY,named source,poll,tt.post,yes
+NC,named source,Census,juris loop,yes
+NC,named source,Tax Foundation,loop tt.o,yes
+NC,named source,Department of Revenue,jsrc loop,yes
+NC,named source,fiscal note,reforms,yes
+NC,named source,poll,tt.post,no
+ND,named source,Census,juris loop,yes
+ND,named source,Tax Foundation,loop tt.o,yes
+OH,named source,Census,f.statewide.sum f.statewide.t juris loop,yes
+OH,named source,Tax Foundation,loop ttx.o ttx.post,yes
+OH,named source,Auditor,loop,yes
+OH,named source,Joint Committee,reforms,yes
+OK,named source,Census,juris loop,yes
+OK,named source,Tax Foundation,loop,yes
+OR,named source,Department of Revenue,f.credits.more f.credits.t f.levy.more f.levy.t jsrc juris loop,no
+OR,named source,Census,juris loop,yes
+OR,named source,Tax Foundation,loop,yes
+OR,named source,Taxpayers Association,tt.o,yes
+PA,named source,Fiscal Office,f.assessment.more f.assessment.t f.rollback.more f.rollback.t loop tt.post tt.ti,yes
+PA,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+PA,named source,Department of Revenue,f.statewide.sum f.statewide.t,yes
+PA,named source,Tax Foundation,loop,yes
+RI,named source,Auditor,f.levy.more f.levy.t,no
+RI,named source,Census,f.schools.sum f.schools.t juris loop,yes
+RI,named source,Tax Foundation,loop tt.o tt.post,yes
+RI,named source,Bloomberg,reforms,yes
+SC,named source,Census,juris loop,yes
+SC,named source,Tax Foundation,tt.o tt.post,yes
+SD,named source,Census,juris loop,yes
+SD,named source,Tax Foundation,loop tt.o,yes
+TN,named source,Census,juris loop,yes
+TN,named source,Tax Foundation,loop tt.o,yes
+TN,named source,Wall Street Journal,tt.post,no
+TN,named source,poll,tt.post,no
+TX,named source,Census,juris loop,yes
+TX,named source,Tax Foundation,loop tt.o,yes
+TX,named source,Comptroller,loop,yes
+UT,named source,ALEC,f.tnt.more f.tnt.t loop,yes
+UT,named source,Taxpayers Association,f.tnt.more f.tnt.t loop reforms tt.o tt.post tt.pre,yes
+UT,named source,fiscal note,f.subsidies.more f.subsidies.t,yes
+UT,named source,Census,juris loop,yes
+UT,named source,Tax Foundation,loop tt.o tt.post,yes
+UT,named source,League of Cities,reforms,no
+UT,named source,AARP,tt.pre,no
+UT,named source,American Legislative Exchange Council,tt.o,yes
+VT,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+VT,named source,poll,tt.post tt.ti,yes
+VT,named source,Tax Foundation,tt.o tt.post,yes
+VA,named source,Census,f.schools.sum f.schools.t juris loop,yes
+WA,named source,Department of Revenue,f.statewide.more f.statewide.t f.subsidies.sum f.subsidies.t,no
+WA,named source,Census,f.statewide.more f.statewide.t juris loop,yes
+WA,named source,Bloomberg,loop,no
+WV,named source,Census,f.statewide.sum f.statewide.t juris loop,yes
+WV,named source,Center on Budget,loop,yes
+WV,named source,Tax Foundation,tt.o,yes
+WI,named source,Census,juris loop,yes
+WY,named source,Census,f.statewide.more f.statewide.t juris loop tt.post,yes
+WY,named source,fiscal note,reforms,yes
+WY,named source,Department of Revenue,tt.post,no
+WY,named source,Taxpayers Association,tt.o tt.ti,yes
+WY,named source,Tax Foundation,tt.o tt.post,yes
+ballot,named source,fiscal note,what,no
+defs,named source,Census,d,no
+defs,named source,Tax Foundation,d t,no
+defs,named source,ALEC,d,no
+defs,named source,Cato,d,no

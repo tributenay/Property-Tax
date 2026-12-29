@@ -2,7 +2,7 @@
 
 Compiled 2026-12-29 from the files that build the site. It lists every source the guide cites or draws on: the 1,427 documents linked from the state pages, the data series behind every figure, the legal authorities recorded for each rule, the organizations the text names as sources, the material you supplied, the sources used only in the layout lab, the design assets, and the sources that were consulted or removed and are not on the site.
 
-Each entry gives the author or publisher and where it applies on the site. Paths are site paths on https://propertytaxes.netlify.app (for example `/state/fl/`). The CSV files beside this one hold the same records in sortable form: `sources.csv` (one row per URL), `legal_authorities.csv` (one row per state and rule) and `named_in_text.csv`.
+Each entry gives the author or publisher and where it applies on the site. Paths are site paths on https://propertytaxes.netlify.app (for example `/state/fl/`). The CSV files beside this one hold the same records in sortable form: `sources.csv` (one row per URL), `legal_authorities.csv` (one row per state and rule), `named_in_text.csv` (organizations) and `cited_in_text.csv` (court cases, bills, session laws, statutes and ballot measures the text cites).
 
 ## Contents
 - How the list was built and checked
@@ -12,6 +12,7 @@ Each entry gives the author or publisher and where it applies on the site. Paths
 - 4. Sources by state
 - 5. Legal authorities by state and rule
 - 6. Organizations named in the text
+- 6a. Citations in the text without a linked document
 - 7. Layout-lab sources
 - 8. Design assets and services
 - 9. Sources off the site: consulted or removed
@@ -20,9 +21,9 @@ Each entry gives the author or publisher and where it applies on the site. Paths
 ## How the list was built and checked
 
 - **Extraction.** Every string in `site/src/data/guide.json` (the data the site is built from) was scanned for URLs, keeping the path where each was found. That gives 1,427 unique URLs cited 1,544 times across the 50 states. Each URL's title, type and publication date come from the record that cites it (`res` for the Sources lists, `tt` for the taxpayer-group statements).
-- **Publisher.** For taxpayer-group statements the publisher is the group the data names. For every other URL it comes from the web domain, mapped by hand to the organization that runs it (498 domains). Where a copy is hosted by a third party (Justia, FindLaw, LegiScan, a law firm), the publisher named is the host and the title names the underlying document.
+- **Publisher.** For taxpayer-group statements the publisher is the group the data names. For every other URL it comes from the web domain, mapped by hand to the organization that runs it (501 domains; for state portals such as in.gov and nj.gov, the agency is taken from the first part of the path). Where a copy is hosted by a third party (Justia, FindLaw, LegiScan, a law firm), the publisher named is the host and the title names the underlying document.
 - **Where it applies.** Every non-lab page of the built site (55 pages) was searched for each URL. A state's sources appear in the Sources chapter at the foot of its page, grouped by type; taxpayer-group statements appear in the chapter "What taxpayer groups say".
-- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: all 1,427 plus fonts, atr.org and the site's own address), the legacy `data.json` (1,427, identical), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session's transcript (Dec. 13 to Dec. 29, 2026: 3 web searches and 28 fetched addresses). Every URL found in those files appears in section 4 or section 9.
+- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: all 1,427 plus fonts, atr.org and the site's own address), the legacy `data.json` (1,427, identical), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session's full transcript (Dec. 13 to Dec. 29, 2026), scanned line by line for every web address in messages, tool calls and tool results: 3 web searches returning 54 results, plus pages read with the fetch and shell tools. Every source URL found in those files appears in section 4 or section 9. Transcripts of sessions before Dec. 13 are not on this machine, so sources consulted then and never cited cannot be listed.
 - **Link check, 2026-12-29.** Each of the 1,427 URLs was requested once from this session. Results: 1,304 ok, 73 blocked to scripts (403), 29 no response, 8 not found (404), 4 HTTP 429, 3 HTTP 500, 2 HTTP 530, 1 HTTP 202, 1 HTTP 511, 1 HTTP 301, 1 HTTP 503. A 403 or no response usually comes from a site that refuses automated requests (many legislatures and news sites do), and such pages generally still open in a browser. The status of each URL is in its entry and in `sources.csv`.
 - **Dates.** Publication dates are given where the data records one (taxpayer-group statements). The research was frozen for the Dec. 13, 2026 build ("Research current as of December 13, 2026" on every page), and the audit integration ran a final link check that day. Retrieval dates for individual sources before Dec. 13 are not recorded in any file available to this session; the transcript from earlier sessions is not on this machine. Fetches made since Dec. 13 carry their date.
 
@@ -35,15 +36,15 @@ Each entry gives the author or publisher and where it applies on the site. Paths
 | Consumer Price Index for All Urban Consumers (CPI-U), annual average | U.S. Bureau of Labor Statistics | Inflation adjustment for every "after inflation" figure and the inflation line on the record charts | 2002 to 2024 | Every state page; `/research/`; `/compare/`; home map; lab layouts |
 | State personal income | U.S. Bureau of Economic Analysis | Property tax as a share of personal income (`rec.ser.pi`) | 2002 to 2024 | Described on `/research/` (The record); stored in the data; not charted on the current live pages |
 | Price index for state and local government consumption expenditures and gross investment | U.S. Bureau of Economic Analysis | Cited for Nebraska's levy-limit inflation measure | as cited | `/state/ne/` text |
-| American Community Survey one-year estimates: median real estate taxes paid, owner-occupied homes (table B25103) | U.S. Census Bureau | The median homeowner bill and its change after inflation | 2010 to 2024 (no standard 2020 release; 2005 to 2009 medians not comparable) | Described on `/research/`; cited in the CO, GA and KS text; charted in lab layouts H-3 and H-5 (U.S. median $3,211 in 2024) |
+| American Community Survey one-year estimates: median real estate taxes paid by owner-occupied homes (the site names the survey; the table number is not recorded in its files) | U.S. Census Bureau | The median homeowner bill and its change after inflation | 2010 to 2024 (no standard 2020 release; 2005 to 2009 medians not comparable) | Described on `/research/`; cited in the CO, GA and KS text; charted in lab layouts H-3 and H-5 (U.S. median $3,211 in 2024) |
 | American Community Survey five-year estimates: aggregate real estate taxes paid (B25090) and aggregate value (B25082), owner-occupied homes | U.S. Census Bureau, computed by the guide with the Tax Foundation's method | Effective property tax rate on homes, each year (`tf.ser`) | five-year periods ending 2010 to 2024 | Described on `/research/` (Effective rate, 2010 to 2024); lab layout H-5; not charted on the current live pages |
 | Property Taxes by State and County, 2026 | Tax Foundation | Each state's effective rate on owner-occupied homes and its rank (1 = lowest) | 2026 edition (2020 to 2024 ACS) | Every state page, key figures ("Effective rate on homes … Tax Foundation 2026"); the home map's state card; `/research/` definitions |
 | 2026 State Tax Competitiveness Index (property tax component) | Tax Foundation | Ranks quoted in state text | 2026 | Text of `/state/` pages for CT, IA, IN, MA, MD, ME, MI, MN, MS, NC, ND, NE, NH, NJ, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT |
 | State and Local Sales Tax Rates, Midyear 2026 | Tax Foundation | Combined sales tax rates quoted in state text | midyear 2026 | State text and Sources lists (AL, AR, AZ, CA, GA, IL, KS, LA, NC, NM, WA) |
 | 2022 Census of Governments: organization tables (counts of local governments by type) | U.S. Census Bureau | Number of counties, municipalities, towns, school districts and special districts | 2022 | Every state page ("Local governments that tax"); `/research/` definitions; lab layout H-4 |
 | 2022 State and Local Government Finances (Table 1) | U.S. Census Bureau | Revenue mix: property tax share of local taxes, current charges share of local own-source revenue | FY2022 | State text ("Loopholes, workarounds & has it worked?"); `/research/` definitions |
-| Significant Features of the Property Tax: summary tables on levy, rate, assessment, revenue-and-expenditure and truth-in-taxation limits | Lincoln Institute of Land Policy (with the George Washington Institute of Public Policy) | Cross-check of each state's limits | 2022 tables; 2024 truth-in-taxation tables | Sources lists of most state pages (Research & associations) |
-| 50-State Property Tax Comparison Study, 2024 | Lincoln Institute of Land Policy and Minnesota Center for Fiscal Excellence | Large-city effective rates, as quoted by other sources | 2024 | `/state/mi/` (via the Mackinac Center) and `/state/ca/` (via the Tax Foundation) |
+| Significant Features of the Property Tax: summary tables on levy, rate, assessment, revenue-and-expenditure and truth-in-taxation limits | Lincoln Institute of Land Policy | Cross-check of each state's limits | 2022 tables; 2024 truth-in-taxation tables | Sources lists of most state pages (Research & associations) |
+| The Lincoln Institute's 2024 comparison of large-city effective rates, as the text names it (full title and any co-author not recorded in the site's files) | Lincoln Institute of Land Policy | Large-city effective rates, as quoted by other sources | 2024 | `/state/mi/` (via the Mackinac Center) and `/state/ca/` (via the Tax Foundation) |
 | Save Our Homes assessment cap, yearly percentages | Florida Department of Revenue | The capped growth of a homestead's assessed value each year | 1995 to 2026 | Lab layout FL-1 (calculator) only |
 
 Verdict rule (the guide's own method, stated on `/research/`): Worked = property tax per person up 5% or less after inflation, FY2002 to FY2024; Partly = more than 5% but less than the U.S. (+25.9%); Failed = as much as the U.S. or more.
@@ -52,7 +53,7 @@ Verdict rule (the guide's own method, stated on `/research/`): Worked = property
 
 | Material | Author | Where it applies |
 |---|---|---|
-| `50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, the 50-state matrix (rules, definitions, sources, analyses) | You and ATR | The basis of every state page and the definitions on `/research/`; 1,201 of its 1,228 source URLs are on the site, and the 27 that are not are listed in section 9 |
+| `50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, the 50-state matrix (rules, definitions, sources, analyses) | Supplied by you (the file's author field is blank; created 2026-06-01) | The basis of every state page and the definitions on `/research/`; 1,201 of its 1,228 source URLs are on the site, and the rest are listed in section 9 |
 | ChatGPT 50-state audit | Produced with ChatGPT at your request and supplied to this project | Integrated Dec. 13, 2026 (Property-Tax commit d8d53a3). Each proposal applied or declined is recorded in `deliverables/audit-integration/decisions.md` and the per-state patch files. Its corrections run through the text of all 50 state pages |
 | Wording you wrote or edited (state text from the site editor, the guide title, the home map heading and caption, protected strings for KS, MO, NH, OR and WY) | You | Pages named in `site/scripts/protected.json`; the home page map heading ("Interactive 50-State Map") and caption |
 | Torch hero video and still (`hero-flame.mp4`, `.webm`, `.jpg`) | Supplied with your repository (committed Oct. 19, 2026); the original maker is not recorded in the repository | Home page; every lab home layout |
@@ -438,8 +439,8 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **State of Connecticut**, *Governor Lamont Announces Town-By-Town Increase in State Funding Included in the FY 2027 State Budget* (State government). Sources. Link: ok. <https://portal.ct.gov/governor/news/press-releases/2026/05-2026/governor-lamont-announces-town-by-town-increase-in-state-funding>
-- **State of Connecticut**, *OPM municipal spending cap letter, FY2024* (State government). Sources. Link: ok. <https://portal.ct.gov/-/media/opm/igpp/munfinsr/ucoa/ceo-cfo-spending-cap-letter-fy24.pdf>
+- **Connecticut Office of Policy and Management**, *OPM municipal spending cap letter, FY2024* (State government). Sources. Link: ok. <https://portal.ct.gov/-/media/opm/igpp/munfinsr/ucoa/ceo-cfo-spending-cap-letter-fy24.pdf>
+- **Connecticut Office of the Governor**, *Governor Lamont Announces Town-By-Town Increase in State Funding Included in the FY 2027 State Budget* (State government). Sources. Link: ok. <https://portal.ct.gov/governor/news/press-releases/2026/05-2026/governor-lamont-announces-town-by-town-increase-in-state-funding>
 
 ### Delaware (`/state/de/`): 20 sources
 
@@ -641,9 +642,9 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
+- **Hawaii Department of Business, Economic Development and Tourism**, *Table 21.15-- HOME EXEMPTIONS CLAIMED: 2019 TO 2025 [Fiscal year ending June 30]* (State government). Sources. Link: ok. <https://files.hawaii.gov/dbedt/economic/databook/2024-individual/21/211524.pdf>
 - **Hawaii Department of Taxation**, *Hawaii Dept. of Taxation, county surcharge on general excise tax* (State government). Sources. Link: ok. <https://tax.hawaii.gov/geninfo/countysurcharge/>
 - **Hawaii Office of Elections**, *Hawaii Office of Elections, certified statewide results (Nov. 3, 2026)* (State government). Sources. Link: ok. <https://elections.hawaii.gov/wp-content/results/2026%20General/histatewide.pdf>
-- **State of Hawaii**, *Table 21.15-- HOME EXEMPTIONS CLAIMED: 2019 TO 2025 [Fiscal year ending June 30]* (State government). Sources. Link: ok. <https://files.hawaii.gov/dbedt/economic/databook/2024-individual/21/211524.pdf>
 
 ### Idaho (`/state/id/`): 26 sources
 
@@ -789,16 +790,16 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **State of Indiana**, *DLGF, county option circuit breaker tax credit (July 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250728-Cockerill-Memo-County-Option-Circuit-Breaker-Tax-Credit.pdf>
-- **State of Indiana**, *DLGF, Indianapolis Public Education Corporation operating referendum determination* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/referendum-documentation2/2026-november-referendum-documents/26-029-Indianapolis-Public-Education-Corporation-Operating-Determination.pdf>
-- **State of Indiana**, *DLGF, legislation affecting deductions, credits and exemptions (May 27, 2026)* (State government). Sources. Link: not found (404). <https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions,-Credits,-and-Exemptions.pdf>
-- **State of Indiana**, *DLGF, legislation affecting local budgeting matters (2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Legislation-Affecting-Local-Budgeting-Matters.pdf>
-- **State of Indiana**, *DLGF, legislative changes to property tax referenda and controlled projects (June 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250610-Cockerill-Memo-Legislative-Changes-to-Property-Tax-Referenda-and-Controlled-Projects.pdf>
-- **State of Indiana**, *DLGF, veterans deductions FAQ (Aug. 12, 2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Veterans-Deductions-FAQ_DLGF_08122026-1.pdf>
-- **State of Indiana**, *DLGF: Legislation Affecting Local Income Taxes (2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Legislation-Affecting-Local-Income-Taxes.pdf>
-- **State of Indiana**, *DLGF: Referendum Information* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/referendum-information/>
-- **State of Indiana**, *State Budget Agency, maximum levy growth quotient for 2026 (July 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250702-State-Budget-Agency-Memo-Maximum-Levy-Growth-Quotient.pdf>
-- **State of Indiana**, *State Budget Agency, maximum levy growth quotient for 2027 (July 2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/260701-State-Budget-Agency-Memo-Maximum-Levy-Growth-Quotient.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF, county option circuit breaker tax credit (July 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250728-Cockerill-Memo-County-Option-Circuit-Breaker-Tax-Credit.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF, Indianapolis Public Education Corporation operating referendum determination* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/referendum-documentation2/2026-november-referendum-documents/26-029-Indianapolis-Public-Education-Corporation-Operating-Determination.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF, legislation affecting deductions, credits and exemptions (May 27, 2026)* (State government). Sources. Link: not found (404). <https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions,-Credits,-and-Exemptions.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF, legislation affecting local budgeting matters (2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Legislation-Affecting-Local-Budgeting-Matters.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF, legislative changes to property tax referenda and controlled projects (June 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250610-Cockerill-Memo-Legislative-Changes-to-Property-Tax-Referenda-and-Controlled-Projects.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF, veterans deductions FAQ (Aug. 12, 2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Veterans-Deductions-FAQ_DLGF_08122026-1.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF: Legislation Affecting Local Income Taxes (2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/Legislation-Affecting-Local-Income-Taxes.pdf>
+- **Indiana Department of Local Government Finance**, *DLGF: Referendum Information* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/referendum-information/>
+- **Indiana Department of Local Government Finance**, *State Budget Agency, maximum levy growth quotient for 2026 (July 2025)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2025-memos/250702-State-Budget-Agency-Memo-Maximum-Levy-Growth-Quotient.pdf>
+- **Indiana Department of Local Government Finance**, *State Budget Agency, maximum levy growth quotient for 2027 (July 2026)* (State government). Sources. Link: ok. <https://www.in.gov/dlgf/files/2026-memos/260701-State-Budget-Agency-Memo-Maximum-Levy-Growth-Quotient.pdf>
 
 ### Iowa (`/state/ia/`): 34 sources
 
@@ -974,10 +975,10 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **Commonwealth of Kentucky**, *Finance and Administration Cabinet, 2026 state real property tax rate* (State government). Sources. Link: ok. <https://www.kentucky.gov/Pages/Activity-stream.aspx?n=FinanceandAdministrationCabinet&prId=386>
 - **Kentucky Department of Revenue**, *2025 State Real Property Tax Rate Drops to 10.6 cents* (State government). Sources. Link: ok. <https://revenue.ky.gov/Property/Pages/2025-State-Real-Property-Tax-Rate-Drops-to-10.6-cents.aspx>
 - **Kentucky Department of Revenue**, *DOR Sets 2025-2026 Homestead Exemption* (State government). Sources. Link: ok. <https://revenue.ky.gov/News/Pages/DOR-Sets-2025-2026-Homestead-Exemption.aspx>
 - **Kentucky Department of Revenue**, *Kentucky Dept. of Revenue, inventory tax credit* (State government). Sources. Link: ok. <https://revenue.ky.gov/Business/pages/inventory-tax-credit.aspx>
+- **Kentucky Finance and Administration Cabinet**, *Finance and Administration Cabinet, 2026 state real property tax rate* (State government). Sources. Link: ok. <https://www.kentucky.gov/Pages/Activity-stream.aspx?n=FinanceandAdministrationCabinet&prId=386>
 - **Kentucky State Board of Elections**, *Kentucky State Board of Elections, 2026 results* (State government). Sources. Link: ok. <https://elect.ky.gov/results/2020-2029/Pages/2026.aspx>
 
 ### Louisiana (`/state/la/`): 32 sources
@@ -1048,6 +1049,7 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **Bills & legislative documents**
 
+- **Maine Department of Education**, *P.L. 2005, ch. 2 (LD 1)* (Bills & legislative documents). Sources. Link: not found (404). <https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf>
 - **Maine Legislature**, *LD 140 (2025-26) bill status* (Bills & legislative documents). Sources. Link: ok. <https://legislature.maine.gov/LawMakerWeb/summary.asp?LD=140&SessionID=16>
 - **Maine Legislature**, *LD 140 fiscal note* (Bills & legislative documents). Sources. Link: ok. <https://legislature.maine.gov/legis/bills/bills_132nd/fiscalnotes/FN014002.htm>
 - **Maine Legislature**, *LD 290 engrossed fiscal note (2022 stabilization program)* (Bills & legislative documents). Sources. Link: ok. <https://legislature.maine.gov/legis/bills/bills_130th/fiscalnotes/FN029005.htm>
@@ -1055,7 +1057,6 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 - **Maine State Law and Legislative Reference Library**, *LD 2102 (2024) legislative history* (Bills & legislative documents). Sources. Link: ok. <https://lldc.mainelegislature.org/Open/Meta/LegHist/131/lh131-LD-2102.pdf>
 - **Maine State Law and Legislative Reference Library**, *P.L. 2023, ch. 603 (LD 2102), levy limit repeal* (Bills & legislative documents). Sources. Link: ok. <https://lldc.mainelegislature.org/Open/Laws/2023/2023_PL_c603.pdf>
 - **Office of the Speaker, Maine House**, *MRS municipal commitment series (task force exhibit)* (Bills & legislative documents). Sources. Link: no response. <https://speaker.maine.gov/doc/12789>
-- **State of Maine**, *P.L. 2005, ch. 2 (LD 1)* (Bills & legislative documents). Sources. Link: not found (404). <https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf>
 
 **Constitution & statutes**
 
@@ -1095,9 +1096,9 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
+- **Maine Department of Treasury (tax administration)**, *Maine Revenue Services, municipal valuation return statistical summaries* (State government). Sources. Link: ok. <https://www.maine.gov/revenue/taxes/property-tax/municipal-services/valuation-return-statistical-summary>
 - **Maine Legislature**, *Real Estate Property Tax Relief Task Force* (State government). Sources. Link: ok. <https://legislature.maine.gov/real-estate-property-tax-relief-task-force>
 - **Maine State Law and Legislative Reference Library**, *LD 1 progress report (2014)* (State government). Sources. Link: ok. <https://lldc.mainelegislature.org/Open/Rpts/kf6784_z99m254_2014.pdf>
-- **State of Maine**, *Maine Revenue Services, municipal valuation return statistical summaries* (State government). Sources. Link: ok. <https://www.maine.gov/revenue/taxes/property-tax/municipal-services/valuation-return-statistical-summary>
 
 ### Maryland (`/state/md/`): 42 sources
 
@@ -1244,12 +1245,12 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **Commonwealth of Massachusetts**, *DLS, analyzing FY2026 new growth* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/analyzing-fy2026-new-growth>
-- **Commonwealth of Massachusetts**, *DLS, FY2026 excess levy capacity and levy limits* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/examining-fy26-excess-levy-capacity-and-levy-limits>
-- **Commonwealth of Massachusetts**, *DLS, FY2026 tax levies, assessed values and tax rates* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/fy2026-tax-levies-assessed-values-and-tax-rates>
-- **Commonwealth of Massachusetts**, *DLS, Proposition 2½ election results and FY2026 analysis* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/reporting-proposition-2-12-election-results-and-related-fy2026-analysis>
-- **Commonwealth of Massachusetts**, *DOR TIR 25-7, senior circuit breaker update (tax year 2025)* (State government). Sources. Link: blocked to scripts (403). <https://mass.gov/technical-information-release/tir-25-7-annual-update-of-real-estate-tax-credit-for-certain-persons-age-65-and-older>
-- **Commonwealth of Massachusetts**, *DOR TIR 26-6, senior circuit breaker update (tax year 2026)* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/technical-information-release/tir-26-6-annual-update-of-real-estate-tax-credit-for-certain-persons-age-65-and-older>
+- **Massachusetts Department of Revenue**, *DOR TIR 25-7, senior circuit breaker update (tax year 2025)* (State government). Sources. Link: blocked to scripts (403). <https://mass.gov/technical-information-release/tir-25-7-annual-update-of-real-estate-tax-credit-for-certain-persons-age-65-and-older>
+- **Massachusetts Department of Revenue**, *DOR TIR 26-6, senior circuit breaker update (tax year 2026)* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/technical-information-release/tir-26-6-annual-update-of-real-estate-tax-credit-for-certain-persons-age-65-and-older>
+- **Massachusetts Division of Local Services, Department of Revenue**, *DLS, analyzing FY2026 new growth* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/analyzing-fy2026-new-growth>
+- **Massachusetts Division of Local Services, Department of Revenue**, *DLS, FY2026 excess levy capacity and levy limits* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/examining-fy26-excess-levy-capacity-and-levy-limits>
+- **Massachusetts Division of Local Services, Department of Revenue**, *DLS, FY2026 tax levies, assessed values and tax rates* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/fy2026-tax-levies-assessed-values-and-tax-rates>
+- **Massachusetts Division of Local Services, Department of Revenue**, *DLS, Proposition 2½ election results and FY2026 analysis* (State government). Sources. Link: blocked to scripts (403). <https://www.mass.gov/info-details/reporting-proposition-2-12-election-results-and-related-fy2026-analysis>
 - **Secretary of the Commonwealth of Massachusetts**, *Secretary of the Commonwealth, 2026 Information for Voters* (State government). Sources. Link: ok. <https://www.sec.state.ma.us/divisions/elections/download/information-for-voters/archive/IFV_2026%20English.pdf>
 - **Secretary of the Commonwealth of Massachusetts**, *Secretary of the Commonwealth, statewide ballot question results* (State government). Sources. Link: ok. <https://www.sec.state.ma.us/divisions/elections/research-and-statistics/balmresults-open.htm>
 
@@ -1322,16 +1323,16 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **State of Michigan**, *Board of State Canvassers certifies 2026 general election* (State government). Sources. Link: ok. <https://www.michigan.gov/sos/resources/news/2026/11/23/michigan-board-of-state-canvassers-certifies-record-breaking-2026-general-election>
-- **State of Michigan**, *Gov. Whitmer Signs Bills to Extend Property Tax Relief, Support the Detroit/Wayne County Port Authority, and More* (State government). Sources. Link: ok. <https://michigan.gov/whitmer/news/press-releases/2026/07/27/whitmer-signs-bills-to-extend-property-tax-relief-support-the-detroit-wayne-county-port-authority>
-- **State of Michigan**, *Local Community Stabilization Share (LCSS) Revenue Available* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/property/ppt/reimburse/lcss-revenue-available>
-- **State of Michigan**, *Michigan Taxpayers Encouraged to Check Eligibility for Homestead Property Tax Credit* (State government). Sources. Link: ok. <https://www.michigan.gov/treasury/news/2026/03/06/michigan-taxpayers-encouraged-to-check-eligibility-for-homestead-property-tax-credit>
-- **State of Michigan**, *Revenue Administrative Bulletin 2021-25* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/rep-legal/rab/rabhtml/2021/revenue-administrative-bulletin-2021-25>
-- **State of Michigan**, *State Tax Commission Bulletin 15 of 2026, 2027 inflation rate multiplier* (State government). Sources. Link: ok. <https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/STC/Bulletins/2026/Bulletin-15-of-2026---IRM.pdf>
-- **State of Michigan**, *State Tax Commission Bulletin 2 of 2026, millage rollback* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/-/media/Project/Websites/treasury/STC/Bulletins/2026/Bulletin-2-of-2026---Millage-Rollback.pdf>
-- **State of Michigan**, *Statewide Petition Status 2025-6* (State government). Sources. Link: ok. <https://www.michigan.gov/sos/-/media/Project/Websites/sos/BSC-Announcements/Statewide-Petition-Status.pdf>
-- **State of Michigan**, *Tax Year 2025 Information* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance>
-- **State of Michigan**, *Treasury, 2025 ad valorem tax levy report* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Tax-Levy-Reports/2025-Ad-Valorem-Tax-Levy-Report.pdf>
+- **Michigan Department of State**, *Board of State Canvassers certifies 2026 general election* (State government). Sources. Link: ok. <https://www.michigan.gov/sos/resources/news/2026/11/23/michigan-board-of-state-canvassers-certifies-record-breaking-2026-general-election>
+- **Michigan Department of State**, *Statewide Petition Status 2025-6* (State government). Sources. Link: ok. <https://www.michigan.gov/sos/-/media/Project/Websites/sos/BSC-Announcements/Statewide-Petition-Status.pdf>
+- **Michigan Department of the Treasury**, *Michigan Taxpayers Encouraged to Check Eligibility for Homestead Property Tax Credit* (State government). Sources. Link: ok. <https://www.michigan.gov/treasury/news/2026/03/06/michigan-taxpayers-encouraged-to-check-eligibility-for-homestead-property-tax-credit>
+- **Michigan Department of the Treasury**, *State Tax Commission Bulletin 15 of 2026, 2027 inflation rate multiplier* (State government). Sources. Link: ok. <https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/STC/Bulletins/2026/Bulletin-15-of-2026---IRM.pdf>
+- **Michigan Department of the Treasury**, *State Tax Commission Bulletin 2 of 2026, millage rollback* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/-/media/Project/Websites/treasury/STC/Bulletins/2026/Bulletin-2-of-2026---Millage-Rollback.pdf>
+- **Michigan Department of Treasury (tax administration)**, *Local Community Stabilization Share (LCSS) Revenue Available* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/property/ppt/reimburse/lcss-revenue-available>
+- **Michigan Department of Treasury (tax administration)**, *Revenue Administrative Bulletin 2021-25* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/rep-legal/rab/rabhtml/2021/revenue-administrative-bulletin-2021-25>
+- **Michigan Department of Treasury (tax administration)**, *Tax Year 2025 Information* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance>
+- **Michigan Department of Treasury (tax administration)**, *Treasury, 2025 ad valorem tax levy report* (State government). Sources. Link: ok. <https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Tax-Levy-Reports/2025-Ad-Valorem-Tax-Levy-Report.pdf>
+- **Michigan Office of the Governor**, *Gov. Whitmer Signs Bills to Extend Property Tax Relief, Support the Detroit/Wayne County Port Authority, and More* (State government). Sources. Link: ok. <https://michigan.gov/whitmer/news/press-releases/2026/07/27/whitmer-signs-bills-to-extend-property-tax-relief-support-the-detroit-wayne-county-port-authority>
 
 ### Minnesota (`/state/mn/`): 40 sources
 
@@ -1751,21 +1752,21 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **State of New Jersey**, *DCA Local Finance Notice 2025-14 (CY2026 caps)* (State government). Sources. Link: ok. <https://nj.gov/dca/dlgs/lfns/2025/2025-14.pdf>
-- **State of New Jersey**, *DCA municipal and county budgets (user-friendly budget data)* (State government). Sources. Link: ok. <https://www.nj.gov/dca/dlgs/programs/mc_budgets.shtml>
-- **State of New Jersey**, *DCA property tax information* (State government). Sources. Link: ok. <https://www.nj.gov/dca/dlgs/resources/Property_Tax_info.shtml>
-- **State of New Jersey**, *FY2009 Budget in Brief* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/omb/publications/09bib/BIB.pdf>
-- **State of New Jersey**, *FY2011 Budget in Brief* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/omb/publications/11bib/BIB.pdf>
-- **State of New Jersey**, *Governor Sherrill Signs FY 2027 Appropriations Act* (State government). Sources. Link: ok. <https://www.nj.gov/governor/news/2026/20260630d.shtml>
-- **State of New Jersey**, *NJ DCA: Division of Local Government Services* (State government). Sources. Link: ok. <https://www.nj.gov/dca/dlgs/>
-- **State of New Jersey**, *NJ Division of Elections: 2026 election information* (State government). Sources. Link: ok. <https://www.nj.gov/state/elections/election-information-2026.shtml>
-- **State of New Jersey**, *NJ Division of Taxation: Stay NJ* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/taxation/staynj/>
-- **State of New Jersey**, *PERS employer contributions by location, FY2027* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/pensions/documents/financial/2027-pers-comparison.pdf>
-- **State of New Jersey**, *PFRS actuarial valuation, July 1, 2025* (State government). Sources. Link: ok. <https://www.nj.gov/pfrs/documents/pdf/financial/2025-PFRSNJ-Valuation.pdf>
-- **State of New Jersey**, *PFRS employer contributions by location, FY2027* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/pensions/documents/financial/2027-pfrs-comparison.pdf>
-- **State of New Jersey**, *SHBP local rate-setting analysis, plan year 2026* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/pensions/documents/hb/rate-renewal/py2026-rate-setting-analysis-local.pdf>
-- **State of New Jersey**, *Treasury: first Stay NJ payments (Feb. 9, 2026)* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/news/2026/02092026.shtml>
-- **State of New Jersey**, *Treasury: FY2027 budget signed (July 1, 2026)* (State government). Sources. Link: ok. <https://nj.gov/treasury/news/2026/07012026.shtml>
+- **New Jersey Department of Community Affairs, Division of Local Government Services**, *DCA Local Finance Notice 2025-14 (CY2026 caps)* (State government). Sources. Link: ok. <https://nj.gov/dca/dlgs/lfns/2025/2025-14.pdf>
+- **New Jersey Department of Community Affairs, Division of Local Government Services**, *DCA municipal and county budgets (user-friendly budget data)* (State government). Sources. Link: ok. <https://www.nj.gov/dca/dlgs/programs/mc_budgets.shtml>
+- **New Jersey Department of Community Affairs, Division of Local Government Services**, *DCA property tax information* (State government). Sources. Link: ok. <https://www.nj.gov/dca/dlgs/resources/Property_Tax_info.shtml>
+- **New Jersey Department of Community Affairs, Division of Local Government Services**, *NJ DCA: Division of Local Government Services* (State government). Sources. Link: ok. <https://www.nj.gov/dca/dlgs/>
+- **New Jersey Department of the Treasury**, *Treasury: first Stay NJ payments (Feb. 9, 2026)* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/news/2026/02092026.shtml>
+- **New Jersey Department of the Treasury**, *Treasury: FY2027 budget signed (July 1, 2026)* (State government). Sources. Link: ok. <https://nj.gov/treasury/news/2026/07012026.shtml>
+- **New Jersey Division of Elections**, *NJ Division of Elections: 2026 election information* (State government). Sources. Link: ok. <https://www.nj.gov/state/elections/election-information-2026.shtml>
+- **New Jersey Division of Pensions and Benefits**, *PERS employer contributions by location, FY2027* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/pensions/documents/financial/2027-pers-comparison.pdf>
+- **New Jersey Division of Pensions and Benefits**, *SHBP local rate-setting analysis, plan year 2026* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/pensions/documents/hb/rate-renewal/py2026-rate-setting-analysis-local.pdf>
+- **New Jersey Division of Pensions and Benefits (Police and Firemen's Retirement System)**, *PFRS actuarial valuation, July 1, 2025* (State government). Sources. Link: ok. <https://www.nj.gov/pfrs/documents/pdf/financial/2025-PFRSNJ-Valuation.pdf>
+- **New Jersey Division of Pensions and Benefits (Police and Firemen's Retirement System)**, *PFRS employer contributions by location, FY2027* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/pensions/documents/financial/2027-pfrs-comparison.pdf>
+- **New Jersey Division of Taxation**, *NJ Division of Taxation: Stay NJ* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/taxation/staynj/>
+- **New Jersey Office of Management and Budget**, *FY2009 Budget in Brief* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/omb/publications/09bib/BIB.pdf>
+- **New Jersey Office of Management and Budget**, *FY2011 Budget in Brief* (State government). Sources. Link: ok. <https://www.nj.gov/treasury/omb/publications/11bib/BIB.pdf>
+- **New Jersey Office of the Governor**, *Governor Sherrill Signs FY 2027 Appropriations Act* (State government). Sources. Link: ok. <https://www.nj.gov/governor/news/2026/20260630d.shtml>
 
 ### New Mexico (`/state/nm/`): 22 sources
 
@@ -2126,9 +2127,9 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
+- **Oklahoma Office of the Governor**, *Governor Stitt signs SB 227 (Apr. 13, 2026)* (State government). Sources. Link: ok. <https://oklahoma.gov/governor/newsroom/newsroom/2026/governor-stitt-signs-2-bills-into-law1.html>
 - **Oklahoma Secretary of State**, *Secretary of State: state question docket* (State government). Sources. Link: ok. <https://www.sos.ok.gov/gov/questions.aspx>
-- **State of Oklahoma**, *Governor Stitt signs SB 227 (Apr. 13, 2026)* (State government). Sources. Link: ok. <https://oklahoma.gov/governor/newsroom/newsroom/2026/governor-stitt-signs-2-bills-into-law1.html>
-- **State of Oklahoma**, *Oklahoma State Election Board: Nov. 3, 2026 general election results* (State government). Sources. Link: ok. <https://oklahoma.gov/elections/elections-results/election-results/2026-election-results/november-general-election.html>
+- **Oklahoma State Election Board**, *Oklahoma State Election Board: Nov. 3, 2026 general election results* (State government). Sources. Link: ok. <https://oklahoma.gov/elections/elections-results/election-results/2026-election-results/november-general-election.html>
 
 ### Oregon (`/state/or/`): 44 sources
 
@@ -2201,10 +2202,10 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **State of Oregon**, *Business Oregon: enterprise zone temporary rule (2026)* (State government). Sources. Link: ok. <https://www.oregon.gov/biz/Publications/StatutesAndRules/TemporaryRules/123_EZ_Temp2026.pdf>
-- **State of Oregon**, *FY 2025-26 Oregon Property Tax Statistics Report* (State government). Sources. Link: ok. <https://www.oregon.gov/dor/programs/gov-research/Documents/FY%202025-26%20Oregon%20Property%20Tax%20Statistics%20Report-UA.pdf>
-- **State of Oregon**, *Oregon DOR: Active Duty Military Service Member's Exemption Claim (150-303-084)* (State government). Sources. Link: ok. <https://www.oregon.gov/dor/forms/FormsPubs/active-military-exemption_303-084.pdf>
-- **State of Oregon**, *Oregon Property Tax Deferral for Disabled and Senior Homeowners Program* (State government). Sources. Link: ok. <https://www.oregon.gov/dor/programs/property/Pages/deferral.aspx>
+- **Oregon Business Oregon**, *Business Oregon: enterprise zone temporary rule (2026)* (State government). Sources. Link: ok. <https://www.oregon.gov/biz/Publications/StatutesAndRules/TemporaryRules/123_EZ_Temp2026.pdf>
+- **Oregon Department of Revenue**, *FY 2025-26 Oregon Property Tax Statistics Report* (State government). Sources. Link: ok. <https://www.oregon.gov/dor/programs/gov-research/Documents/FY%202025-26%20Oregon%20Property%20Tax%20Statistics%20Report-UA.pdf>
+- **Oregon Department of Revenue**, *Oregon DOR: Active Duty Military Service Member's Exemption Claim (150-303-084)* (State government). Sources. Link: ok. <https://www.oregon.gov/dor/forms/FormsPubs/active-military-exemption_303-084.pdf>
+- **Oregon Department of Revenue**, *Oregon Property Tax Deferral for Disabled and Senior Homeowners Program* (State government). Sources. Link: ok. <https://www.oregon.gov/dor/programs/property/Pages/deferral.aspx>
 
 ### Pennsylvania (`/state/pa/`): 51 sources
 
@@ -2267,20 +2268,20 @@ Format: **Publisher**, *title* (type; published date where recorded). Link statu
 
 **State government**
 
-- **Commonwealth of Pennsylvania**, *2026-27 Report on Referendum Exceptions* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/referendumexceptions/2026-27%20report%20on%20referendum%20exceptions.pdf>
-- **Commonwealth of Pennsylvania**, *2027 & 2028 Act 1 Timeline for CY School Districts* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/ssact1%20timeline%202027-28%20calendar.pdf>
-- **Commonwealth of Pennsylvania**, *Act 1 Index* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief/act-1-index>
-- **Commonwealth of Pennsylvania**, *Base Index History (updated for 2027-28)* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/act1index/ssact1%20baseindexhistory%202027-28.pdf>
-- **Commonwealth of Pennsylvania**, *Department of Revenue: Property Tax/Rent Rebate instructions (PA-1000 booklet)* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/dfo-03.pdf>
-- **Commonwealth of Pennsylvania**, *PDE: Act 1 adjusted index by district, 2027-28* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/act1index/ssact1%20adjindex%202027-28.xlsx>
-- **Commonwealth of Pennsylvania**, *PDE: property tax reduction allocations, 2026-27* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/allocations/2026-27sptra.xlsx>
-- **Commonwealth of Pennsylvania**, *Property Tax Reduction Allocations* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief/property-tax-reduction-allocations>
-- **Commonwealth of Pennsylvania**, *Property Tax Relief* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief>
-- **Commonwealth of Pennsylvania**, *Referendum Exceptions* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief/referendum-exceptions>
-- **Commonwealth of Pennsylvania**, *Shapiro Admin Expands Property Tax/Rent Rebates Aid to 376K Pennsylvanians* (State government). Sources. Link: ok. <https://www.pa.gov/governor/newsroom/2026-press-releases/shapiro-admin-expands-property-tax-rent-rebates-aid-to-376k-penn>
-- **Commonwealth of Pennsylvania**, *Shapiro Administration Announces $226 Million Headed to Nearly 376,000 Pennsylvanians through Expanded Property Tax/Rent Rebate Program; Deadline to Apply Extended to December 31* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/revenue/newsroom/shapiro-administration-announces--226-million-headed-to-nearly-376,000-pennsylvanians-through-expanded-property-tax-rent-rebate-program--deadline-to-apply-extended-to-december-31>
-- **Commonwealth of Pennsylvania**, *SSAct1 Timeline 2026-27 Fiscal Nov 2026 Election* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/ssact1%20timeline%202026-27%20fiscal%20nov2026%20election.pdf>
+- **Pennsylvania Department of Education**, *2026-27 Report on Referendum Exceptions* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/referendumexceptions/2026-27%20report%20on%20referendum%20exceptions.pdf>
+- **Pennsylvania Department of Education**, *2027 & 2028 Act 1 Timeline for CY School Districts* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/ssact1%20timeline%202027-28%20calendar.pdf>
+- **Pennsylvania Department of Education**, *Act 1 Index* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief/act-1-index>
+- **Pennsylvania Department of Education**, *Base Index History (updated for 2027-28)* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/act1index/ssact1%20baseindexhistory%202027-28.pdf>
+- **Pennsylvania Department of Education**, *PDE: Act 1 adjusted index by district, 2027-28* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/act1index/ssact1%20adjindex%202027-28.xlsx>
+- **Pennsylvania Department of Education**, *PDE: property tax reduction allocations, 2026-27* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/allocations/2026-27sptra.xlsx>
+- **Pennsylvania Department of Education**, *Property Tax Reduction Allocations* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief/property-tax-reduction-allocations>
+- **Pennsylvania Department of Education**, *Property Tax Relief* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief>
+- **Pennsylvania Department of Education**, *Referendum Exceptions* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/education/programs-and-services/schools/grants-and-funding/property-tax-relief/referendum-exceptions>
+- **Pennsylvania Department of Education**, *SSAct1 Timeline 2026-27 Fiscal Nov 2026 Election* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/education/documents/schools/property-tax-relief/ssact1%20timeline%202026-27%20fiscal%20nov2026%20election.pdf>
+- **Pennsylvania Department of Revenue**, *Department of Revenue: Property Tax/Rent Rebate instructions (PA-1000 booklet)* (State government). Sources. Link: ok. <https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/ptrr/documents/dfo-03.pdf>
+- **Pennsylvania Department of Revenue**, *Shapiro Administration Announces $226 Million Headed to Nearly 376,000 Pennsylvanians through Expanded Property Tax/Rent Rebate Program; Deadline to Apply Extended to December 31* (State government). Sources. Link: ok. <https://www.pa.gov/agencies/revenue/newsroom/shapiro-administration-announces--226-million-headed-to-nearly-376,000-pennsylvanians-through-expanded-property-tax-rent-rebate-program--deadline-to-apply-extended-to-december-31>
 - **Pennsylvania Independent Fiscal Office**, *IFO letter on SB 962/HB 1649 (Feb. 23, 2026)* (State government). Sources. Link: ok. <https://www.ifo.state.pa.us/getfile.cfm?file=Resources%2FDocuments%2FIFO_Response_Letter_February_23_2026.pdf&view=true>
+- **Pennsylvania Office of the Governor**, *Shapiro Admin Expands Property Tax/Rent Rebates Aid to 376K Pennsylvanians* (State government). Sources. Link: ok. <https://www.pa.gov/governor/newsroom/2026-press-releases/shapiro-admin-expands-property-tax-rent-rebates-aid-to-376k-penn>
 - **Pennsylvania Treasury**, *Treasurer Stacy Garrity: $224 Million in Property Tax/Rent Rebate Payments Sent to Pennsylvanians* (State government). Sources. Link: ok. <https://patreasury.gov/newsroom/archive/2026/07-01-PTRR.html>
 
 ### Rhode Island (`/state/ri/`): 30 sources
@@ -3645,12 +3646,82 @@ Organizations, publications and official bodies the state text names, usually as
 
 189 further names mentioned once are in `named_in_text.csv`.
 
+## 6a. Citations in the text without a linked document
+
+Every text field of every state (rule explanations, loopholes, reforms, notes, ballot text) was scanned for court cases (a "v." pattern), bill and resolution numbers, session laws, statute citations and ballot-measure numbers, and for named sources such as Ballotpedia, ALEC, Cato, AARP, NCSL, ITEP, polls and newspapers. Each hit was tested against that state's linked titles and addresses and its recorded authorities (section 5). The full index, matched and unmatched, is `cited_in_text.csv`: 10 court cases (8 unmatched), 328 bill or resolutions (141 unmatched), 64 session laws (20 unmatched), 67 statutes (17 unmatched), 109 ballot measures (69 unmatched), 162 named sources (34 unmatched). "Unmatched" means the number or name appears nowhere in that state's linked sources; the claim may still rest on a linked document that describes it in other words (a bill summary that gives no bill number, a news story about a measure).
+
+**Court cases named in the text**
+
+- *Bolt v. City of Lansing*: /state/mi/ (Loopholes). No linked document names it; the case is cited from the text alone.
+- *Brigham v. State*: /state/vt/ (Reforms). No linked document names it; the case is cited from the text alone.
+- *Cal. Cannabis Coalition v. City of Upland*: /state/ca/ (rule row "Supermajority"). No linked document names it; the case is cited from the text alone.
+- *LeMieux v. Evers*: /state/wi/ (rule row "Spending limit", Loopholes, Reforms). No linked document names it; the case is cited from the text alone.
+- *Legislature v. Weber*: /state/ca/ (Reforms). A linked source names it.
+- *Rand v. State*: /state/nh/ (rule row "Statewide property tax"). A linked source names it.
+- *Robinson v. Cahill*: /state/nj/ (Reforms). No linked document names it; the case is cited from the text alone.
+- *Tyler v. Hennepin County*: /state/ca/ (What taxpayer groups say). No linked document names it; the case is cited from the text alone.
+- *Tyler v. Hennepin County*: /state/il/ (Reforms). No linked document names it; the case is cited from the text alone.
+- *Zhao v. Montoya*: /state/nm/ (rule row "Assessment cap"). No linked document names it; the case is cited from the text alone.
+
+**Unmatched bills, laws, statutes and measures, by state** (the number as the text writes it)
+
+- Alabama: Act 2025-257, §260, SB 271, HB 380, HB 511, SB 5, Act 2025-344
+- Alaska: Proposition 8, HB 381, SB 2001, Prop 8, Measure 2, Measure 3, Measure 1, SB 77
+- Arizona: §15-992, Prop 495, §18-19, HCR 2065, HB 2289, HB 2261, SB 1224, SB 1122, SB 1700, Prop 316, HCR 2021, Prop 141
+- Arkansas: Act 139 of 2023, SB 131, Amendment 32, Act 503 of 2025, SB 263, Act 407, Act 877, Act 139, Act 503, SJR 15, HJR 1015
+- California: AB 8, Prop 8, Prop 26, Prop 98, Proposition 98, Prop 1A, Prop 22, Prop 15, Prop 5, Prop 41, Prop 40, Prop 42, AB 736, AB 418
+- Colorado: Initiative 50, Issue 2B, Amendment 87, Prop 136, Initiative 108
+- Connecticut: PA 26-130, PA 26-76
+- Delaware: HB 242, HB 462, HB 241, HB 461, SB 203, SB 204, HB 240, SCR 122, SB 228, HB 460, HB 73, HB 245, HB 246
+- Florida: HB 1B, Amendment 5, Fla. Stat. §200.081, Fla. Stat. §197.3632, HB 1329, HJR 1-F
+- Georgia: Amendment 1, HR 1022
+- Hawaii: Act 31 of 2026
+- Idaho: HB 521, HB 722, HB 886, HB 885, HJR 4, HJR 6, Proposition 1
+- Illinois: SB 642, HB 910, HB 4537, HB 1323
+- Iowa: SF 634, SF 619, Amendment 1, HB 1176, HF 1, Proposition 13
+- Kansas: SB 270, SB 536, SCR 1611, HB 2396, SCR 1616, SCR 1603
+- Kentucky: HB 44, Amendment 1
+- Louisiana: Amendment 9, Act 274 of 2026, Amendment 1
+- Maine: §507, LR 2740
+- Maryland: Chapter 531 of 2023, HB 154, SB 286, HB 352, Ch. 604, HB 416, HB 842, HB 1224
+- Massachusetts: Chapter 70, Question 2, Question 5, Question 6, Question 7
+- Michigan: PA 150, SB 1084, HB 5874, HB 5879, SB 423
+- Minnesota: HF 4906, HF 2438
+- Mississippi: §27-39-320, HB 1677, HB 1378, HB 812, HB 1850, SB 2992, HB 830, SB 3162
+- Missouri: HB 594, Amendment 2, SB 1066, HJR 169, Amendment 5, HJR 173, Amendment 7, SJR 95, Proposition 13
+- Montana: HB 816, SB 204, SB 205
+- Nebraska: LB 1114, LB 1107, Measure 301, LB 1256, LB 583, LB 818, LB 123, SF 2472, SB 1, SB24, LB 575
+- Nevada: NRS 387.3288, NRS 450.760, §18, NRS 361.4726, Prop 13, SB 543, Question 6, Question 7, AB 362
+- New Hampshire: SB 2, RSA 198:40, Proposition 2, SB 383
+- New Jersey: N.J.S.A. 43:16
+- New Mexico: Amendment 2
+- North Dakota: §40-24-10, §40-05-19, Measure 1, HCR 3003, Measure 2, HB 1168, HB 1575
+- Ohio: H.B. 920
+- Oklahoma: SQ 588, SB 577, SB 688, SQ 843
+- Oregon: Measure 47, ORS 308.159, Measure 56, HB 4084, Measure 1, H.J.R. 201
+- Pennsylvania: Act 72 of 2004, HB 39, Act 93
+- South Dakota: SB 154, HB 1193, HB 1264, HB 1253
+- Tennessee: SB 2002, SB 198, SB 2064, HB 1873
+- Texas: HB 3, HB 9, Proposition 1, Proposition 4
+- Utah: SJR 2, SB 197, HB 425, HB 170, SB 25
+- Vermont: Act 60 of 1997, Act 68 of 2003
+- Washington: Initiative 747, Initiative 645, HB 1488, SB 5313, HB 2242, SB 5570
+- West Virginia: §11-1C-8, SB 424, HJR 3
+- Wisconsin: Question 1
+- Wyoming: HB 279, SF 78
+- ballot: Issue 3, SJR 15, Amendment 3, Amendment 2, Amendment 1, SB 3219, Amendment 6, Amendment 9, HB 1089, Question 847, SJR 39, SQ 844, SJR 2, Initiative 1
+- related: Prop 43, Prop 316, Question 5, Measure 1
+
+**Named sources with no linked document from the same organization**: poll (/state/ar/); poll (/state/fl/); ITEP (/state/la/); Joint Committee (/state/ma/); poll (/state/mt/); poll (/state/ne/); poll (/state/nh/); poll (/state/nc/); Department of Revenue (/state/or/); Auditor (/state/ri/); Wall Street Journal (/state/tn/); poll (/state/tn/); League of Cities (/state/ut/); AARP (/state/ut/); Department of Revenue (/state/wa/); Bloomberg (/state/wa/); Department of Revenue (/state/wy/); fiscal note (/state/ballot/); Tax Foundation (/state/defs/); ALEC (/state/defs/); Cato (/state/defs/). "Census" mentions are left out here because the Census series are listed in section 1. A "poll" entry means the text reports a poll result.
+
+The home page, `/learn/`, `/ballot/` and `/compare/` were scanned the same way. They name Amendments 1 to 3, 6 and 9, Issue 3, Measure 1 and Questions 5 and 847, each a measure on a state page whose sources it matches, and the Arkansas Supreme Court (from the Arkansas page). `/research/` names the data series in section 1 and the groups in section 3.
+
 ## 7. Layout-lab sources
 
 The lab pages (`/lab/…`, on the preview branch only) draw on the same data as the live site plus:
 
 - **Florida Department of Revenue**, *Save Our Homes* (yearly assessment-cap percentages). Fetched 2026-12-28. Used in `/lab/fl-1/` (calculator). https://floridarevenue.com/property/Documents/SaveOurHomes.pdf
-- **Florida Statutes §193.1555** (10% cap on non-homestead residential assessments from 2009), as recorded in the Florida rule text; used in `/lab/fl-1/`.
+- **Florida's 10% yearly cap on non-homestead assessments**, as described in the Florida rule text (the site cites no statute number for it); used in `/lab/fl-1/`.
 - **The guide's own Florida rule text and authorities** (sections 4 and 5), used in `/lab/fl-2/` to `/lab/fl-5/`, and the same for HI, NE, ME, AZ and IL.
 - Home layouts `/lab/home-1/` to `/lab/home-5/` use the series in section 1 (Census finances, CPI-U, ACS medians, ACS five-year effective rates, 2022 Census of Governments counts). Layout H-4's note on Alaska, Hawaii, Maryland and North Carolina schools comes from those states' "Schools covered" rule text.
 
@@ -3658,9 +3729,9 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
 
 | Asset | Author or publisher | Where |
 |---|---|---|
-| Zilla Slab 700 | Typotheque for Mozilla (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Display headings, every page |
-| Spectral 400, 400 italic, 500 | Production Type (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Body text, every page |
-| Libre Franklin | Impallari Type (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Labels, tables and figures, every page |
+| Zilla Slab 700 | The Mozilla Foundation, per the font file's name table (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Display headings, every page |
+| Spectral 400, 400 italic, 500 | The Spectral Project Authors (github.com/productiontype/Spectral), per the font file's name table (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Body text, every page |
+| Libre Franklin | The Libre Franklin Project Authors (github.com/googlefonts/Libre-Franklin), per the font file's name table (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Labels, tables and figures, every page |
 | 50-state tile map (one square per state, positions in the site code) | Drawn by the site; no outside source | Home page map; lab home layouts |
 | State outlines (`geo`, pre-projected SVG paths) | Carried over from the legacy single-page site; the source is not recorded in the repository. Not drawn by the current site | Legacy site only |
 | atr.org styles and type (studied for the ATR edition) | Americans for Tax Reform; fetched 2026-12-24 for reference, nothing copied into the site | Header and colour choices |
@@ -3669,46 +3740,101 @@ The lab pages (`/lab/…`, on the preview branch only) draw on the same data as 
 
 ## 9. Sources off the site: consulted or removed
 
-**Fetched or searched in this session and not cited.**
+**Searched or read in this session and not cited.** Every address below appears in the session transcript and is not on the site. "Search result" means the address was returned by a web search and was not opened; "read" means it was fetched or opened.
 
-- 2026-12-13: web searches "Wyoming Initiative 1 property tax results November 2026 votes against" and "Wyoming 4% property tax cap lawsuit Board of Equalization ruling Hibben". The results led to Cowboy State Daily and WyoFile articles that are cited on `/state/wy/`.
-- 2026-12-13: Wyoming Legislature enrolled acts 2024 HB 45, 2025 SF 69 and 2026 HB 45 (https://wyoleg.gov/2024/Enroll/HB0045.pdf and the like), read to check the Wyoming text.
-- 2026-12-13: Georgia State University Center for State and Local Finance, HB 581 opt-out analysis (https://cslf.gsu.edu/files/2025/07/cslf2501v2.pdf), proposed by the audit and dropped because the address returned 404 at the final link check.
-- 2026-12-13: Talbot County, Maryland, FY27 budget press release (https://www.talbotcountymd.gov/press-releases/council-highlights-fy27-budget-introduction), dropped for the same reason.
-- 2026-12-28: web search "Florida Department of Revenue Save Our Homes cap history percentage by year table"; Sarasota County Property Appraiser, Save Our Homes history chart (https://files.scpafl.org/files/Public/HISTORICALVALUES/SOHHistoryChart.pdf), read as a cross-check of the DOR table and not used.
+- 2026-12-13, read: Wyoming Legislature enrolled acts 2024 HB 45, 2025 SF 69 and 2026 HB 45 (wyoleg.gov/2024/Enroll/HB0045.pdf and the like), checked against the Wyoming text.
+- 2026-12-13, search "Wyoming Initiative 1 property tax results November 2026 votes against": 14 results not cited:
+  - Wyoming Homeowner%27s Primary Residence Property Tax Exemption Initiative (2026): <https://ballotpedia.org/Wyoming_Homeowner%27s_Primary_Residence_Property_Tax_Exemption_Initiative_(2026)>
+  - List of Wyoming ballot measures: <https://ballotpedia.org/Wyoming_ballot_measures>
+  - Prop. 1 Only Survived One County, Lincoln, And Niobrara Rejected It The Hardest: <https://cowboystatedaily.com/2026/11/04/prop-1-only-survived-one-county-lincoln-and-niobrara-rejected-it-the-hardest/>
+  - no new property tax cut wyoming voters defeat proposition 1: <https://newsfromthestates.com/article/no-new-property-tax-cut-wyoming-voters-defeat-proposition-1>
+  - SoS Release 2025 01 03: <https://sos.wyo.gov/Media/2025/SoS_Release_2025-01-03.pdf>
+  - Wyoming Voters Reject Property Tax Relief After $2.1 Million Opposition Campaign: <https://www.cpapracticeadvisor.com/2026/11/04/wyoming-voters-reject-property-tax-relief-after-2-1-million-opposition-campaign/193211/>
+  - Wyoming Voters Reject Property Tax Relief After $2.1 Million Opposition Campaign: <https://www.cpapracticeadvisor.com/?p=193211>
+  - why wyoming voters rejected a major property tax cut: <https://www.governing.com/finance/why-wyoming-voters-rejected-a-major-property-tax-cut>
+  - wyoming voters reject sweeping property tax cut: <https://www.governing.com/urban/wyoming-voters-reject-sweeping-property-tax-cut>
+  - Wyoming Ballot Measures: <https://www.multistate.us/elections/ballot-measures-wyoming>
+  - Ballot measures / Wyoming / 2026: <https://www.multistate.us/elections/ballot-measures/wyoming/2026-initiative-1-254>
+  - <https://www.newsfromthestates.com/node/435253>
+  - <https://www.newsfromthestates.com/node/436658>
+  - 50% property tax exemption will go before voters in 2026; lawmakers may need to consider impacts: <https://www.yahoo.com/news/50-property-tax-exemption-voters-181600631.html>
+- 2026-12-13, search "Wyoming 4% property tax cap lawsuit Board of Equalization ruling Hibben": 14 results not cited:
+  - Gordon Halts Lawsuit Challenging Wyoming’s Cap On Property Tax Growth: <https://cowboystatedaily.com/2026/01/22/gordon-halts-lawsuit-challenging-wyomings-cap-on-property-tax-growth/>
+  - Wyoming Board Of Equalization Asks Judge To End Property Tax Cap: <https://cowboystatedaily.com/2026/07/02/wyoming-board-of-equalization-asks-judge-to-end-property-tax-cap/>
+  - Wyoming Board Of Equalization Agrees To Honor 4% Property Tax Cap For Now: <https://cowboystatedaily.com/2026/07/03/wyoming-board-of-equalization-agrees-to-honor-4-property-tax-cap-for-now/>
+  - svinews.com: <https://svinews.com/?p=120423>
+  - Wyoming local governments’ ability to collect property taxes in limbo due to uncertainty over 4% cap: <https://wtop.com/national/2026/06/wyoming-local-governments-ability-to-collect-property-taxes-in-limbo-due-to-uncertainty-over-4-cap/>
+  - Wyoming governor sues Board of Equalization, asks court to enforce property tax cap: <https://wtop.com/news/2026/06/wyoming-governor-sues-board-of-equalization-asks-court-to-enforce-property-tax-cap/>
+  - Colorado Politics: <https://www.coloradopolitics.com/2026/07/05/wyoming-governor-sues-state-board-asks-court-to-enforce-property-tax-cap-out-west-roundup/>
+  - equalization board agrees apply tax cap while legal battle unfolds: <https://www.newsfromthestates.com/article/equalization-board-agrees-apply-tax-cap-while-legal-battle-unfolds>
+  - <https://www.newsfromthestates.com/node/415283>
+  - <https://www.thecooldown.com/?p=738145>
+  - District judge grants restraining order on 4% cap on property taxes: <https://www.wyomingpublicmedia.org/politics-government/2026-06-19/district-judge-grants-restraining-order-on-4-cap-on-property-taxes>
+  - Equalization Board agrees to apply tax cap while legal battle unfolds: <https://www.wyomingpublicmedia.org/wyoming-economy/2026-07-07/equalization-board-agrees-to-apply-tax-cap-while-legal-battle-unfolds>
+  - equalization board counter sues governor over tax cap after judge orders certification of property tax values: <https://wyofile.com/equalization-board-counter-sues-governor-over-tax-cap-after-judge-orders-certification-of-property-tax-values/>
+  - judge backs gordon on property tax cap question for now: <https://wyofile.com/judge-backs-gordon-on-property-tax-cap-question-for-now/>
+- 2026-12-13, read:
+  - <https://cslf.gsu.edu/files/2025/07/cslf2501v2.pdf>
+  - <https://ptd.wyo.gov/ownerocc/pages/home>
+  - <https://sos.wyo.gov/Elections/Docs/2024/Results/General/2024_General> (address shortened in the transcript; the full address was not recorded)
+  - <https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming> (address shortened in the transcript; the full address was not recorded)
+  - <https://statutes.wyoleg.gov/NXT/gateway.dll/2025%20Wyoming%20Statute> (address shortened in the transcript; the full address was not recorded)
+  - <https://statutes.wyoleg.gov/NXT/gateway.dll/2026%20Wyoming%20Statute> (address shortened in the transcript; the full address was not recorded)
+  - <https://www.talbotcountymd.gov/press-releases/council-highlights-fy27-budget-introduction>
+  - <https://www.talbotcountymd.gov/uploads/File/Council_2022/Resolutions/Res.%20359%20%28Res.%20to%20Amend%20Sec.%20614%20of%20Tal.%20Co.%20Charter%20-%20.01%20%29%20As%20Approved%20by%20Voters.pdf>
+  - <https://www.wyoleg.gov/Legislation/2026/HB0124>
+- 2026-12-28, search "Florida Department of Revenue Save Our Homes cap history percentage by year table": 17 results not cited:
+  - Report Assessment: <https://edr.state.fl.us/Content/special-research-projects/property-tax-study/Report-Assessment.pdf>
+  - files.scpafl.org: <https://files.scpafl.org/files/Public/HISTORICALVALUES/SOHHistoryChart.pdf>
+  - floridarevenue.com: <https://floridarevenue.com/PROPERTY/DOCUMENTS/jat.pdf>
+  - assessment caps: <https://pbcpao.gov/assessment-caps.htm>
+  - SAVE OUR HOMES: <https://scpafl.org/information/exemptions/save-our-homes>
+  - Save Our Homes: <https://srcpa.gov/General/SaveOurHomes>
+  - Protecting and Preserving the Save Our Homes Cap: <https://www.floridabar.org/DIVCOM/JN/JNJournal01.nsf/c0d731e03de9828d852574580042ae7a/f14cfa3a6b3a59cd85256dad0048cbdd!OpenDocument&Highlight=0,*>
+  - 2012 207ft: <https://www.flsenate.gov/PublishedContent/Session/2012/InterimReports/2012-207ft.pdf>
+  - fl january 2022 0: <https://www.lincolninst.edu/app/uploads/legacy-files/fl_january_2022_0.pdf>
+  - fl july 2020 final: <https://www.lincolninst.edu/app/uploads/legacy-files/fl_july_2020_final.pdf>
+  - fl feb 2018: <https://www.lincolninst.edu/sites/default/files/fl_feb_2018.pdf>
+  - FL sourcedocweb ND Tax%20Valuation%20and%20Income%20Limitation%20Rates: <https://www.lincolninst.edu/sites/default/files/gwipp/upload/sources/Florida/FL_sourcedocweb_ND_Tax%20Valuation%20and%20Income%20Limitation%20Rates.pdf>
+  - Save Our Homes: <https://www.miamidadepa.gov/pa/faq_save_our_home.asp>
+  - You are here: <https://www.pcpao.gov/learn-about/save-our-homes>
+  - You are here: <https://www.pcpao.gov/node/517>
+  - Portability of Save Our Homes benefits: <https://www.sarasotapropertyappraiser.gov/exemptions/homestead/save-our-homesportability/>
+  - Portability of Save Our Homes benefits: <https://www.sc-pa.com/exemptions/homestead/save-our-homesportability>
+- 2026-12-28, read:
+  - <https://floridarevenue.com/property/Documents/SaveOurHomes.pdf>
+- The Georgia State University Center for State and Local Finance HB 581 analysis and the Talbot County FY27 budget release (both read on 2026-12-13, listed above) were proposed by the audit and dropped because they returned 404 at the final link check.
 
-**In your original matrix or the audit files, removed from the site.** The audit integration (Dec. 13, 2026) replaced or dropped addresses that no longer worked and one miscited statute (Ohio R.C. 1313.36, a receivership section). The patch file named after each entry records the change; entries marked "original matrix only" were left out when the site data was built from the matrix, and no file records why.
+**In your original matrix or the audit files, removed from the site.** Titles and states come from the workbook's Sources sheet where it lists the address; for addresses that appear only inside a matrix cell, the state is that row and the title is the address. The audit integration (Dec. 13, 2026) replaced or dropped addresses that no longer worked and one miscited statute (Ohio R.C. 1313.36, a receivership section); where a patch file names the address exactly, it is given.
 
-- http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0200/Sections/0200.065.html (Florida; see `deliverables/audit-integration/patches/FL.py`)
-- https://adacounty.id.gov/wp-content/uploads/2023/04/HB292-Synopsis-for-home-page-04-18.pdf (Idaho; see `deliverables/audit-integration/patches/ID.py`)
-- https://atlantarealtors.com/resources/news/detail/georgia-property-owners-receive-tax-break (Georgia; see `deliverables/audit-integration/patches/GA.py`)
-- https://codes.ohio.gov/ohio-revised-code/section-1313.36 (Ohio; see `deliverables/audit-integration/patches/OH.py`)
-- https://dailymontanan.com/2023/11/28/montana-supreme-court-sides-with-state-orders-counties-levy-full-statewide-school-mills/ (Montana; see `deliverables/audit-integration/patches/MT.py`)
-- https://house.mo.gov/PressRelease.aspx?prid=89 (Missouri; see `deliverables/audit-integration/patches/MO.py`)
-- https://jamesmadison.org/2026-florida-amendment-guide/ (Florida; see `deliverables/audit-integration/patches/FL.py`)
-- https://law.justia.com/codes/kentucky/chapter-132/section-132-017/ (Kentucky; see `deliverables/audit-integration/patches/KY.py`)
-- https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CONS&division=&title=&part=&chapter=&article=13A (California; see `deliverables/audit-integration/patches/CA.py`)
-- https://legiscan.com/AL/text/HB310/2026 (Alabama; see `deliverables/audit-integration/patches/AL.py`)
-- https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0074SOP.pdf (Idaho; see `deliverables/audit-integration/patches/ID.py`)
-- https://marylandmatters.org/2020/09/29/montgomery-county-ballot-questions-―-on-property-taxes-council-makeup-explained/ (Maryland; see `deliverables/audit-integration/patches/MD.py`)
-- https://ncleg.gov/Legislation/SummariesPublication/Summary/2024/11/S474-SMBA-141(sl)-v-8/ (North Carolina; see `deliverables/audit-integration/patches/NC.py`)
-- https://policyrisk.com/state-bill/AR-SJR16-2025 (Arkansas; see `deliverables/audit-integration/patches/AR.py`)
-- https://townsquaredelaware.com/tag/new-castle-county-budget/ (Delaware; see `deliverables/audit-integration/patches/DE.py`)
-- https://www.adn.com/article/20160405/anchorage-voters-support-tax-cap-initiative-and-marijuana-taxes (Alaska; see `deliverables/audit-integration/patches/AK.py`)
-- https://www.lincolninst.edu/app/uploads/2024/12/levy_limits_2022.xlsx (Mississippi; see `deliverables/audit-integration/patches/MS.py`)
-- https://www.lincolninst.edu/app/uploads/2024/12/revenue_and_expenditure_limits_2022.xlsx (Colorado; see `deliverables/audit-integration/patches/CO.py`)
-- https://www.lincolninst.edu/publications/policy-downloads/understanding-state-property-tax-limits/ (original matrix only; not carried into the site data)
-- https://www.lincolninst.edu/publications/policy-downloads/understanding-state-property-tax-limits/;%20https:/www.lincolninst.edu/publications/working-papers/state-requirements-under-truth-in-taxation-laws-property-taxes/;%20https:/www.lincolninst.edu/data/significant-features-property-tax/access-database/;%20https:/taxfoundation.org/research/all/state/property-tax-limitation-regimes-primer/ (California; see `deliverables/audit-integration/patches/CA.py`)
-- https://www.lincolninst.edu/publications/policy-downloads/understanding-state-property-tax-limits/;%20https:/www.lincolninst.edu/publications/working-papers/state-requirements-under-truth-in-taxation-laws-property-taxes/;%20https:/www.lincolninst.edu/data/significant-features-property-tax/access-database/;%20https:/taxfoundation.org/research/all/state/property-tax-limitation-regimes-primer/%20;%20https:/www.lincolninst.edu/publications/working-papers/state-requirements-under-truth-in-taxation-laws-property-taxes/ (California; see `deliverables/audit-integration/patches/CA.py`)
-- https://www.lincolninst.edu/publications/working-papers/state-requirements-under-truth-in-taxation-laws-property-taxes/ (original matrix only; not carried into the site data)
-- https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/2019mvrstats.pdf (Maine; see `deliverables/audit-integration/patches/ME.py`)
-- https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/2024%20Municipal%20Valuation%20Return%20Statistical%20Summary%20Report.pdf (Maine; see `deliverables/audit-integration/patches/ME.py`)
-- https://www.mass.gov/info-details/reporting-prop-2-12-election-results-and-related-fy2025-analysis (Massachusetts; see `deliverables/audit-integration/patches/MA.py`)
-- https://www.nebraskalegislature.gov/bills/search_by_number.php?DocumentNumber=LR19CA&Legislature=109 (Nebraska; see `deliverables/audit-integration/patches/NE.py`)
-- https://www.rooseveltcounty.com/wp-content/uploads/2026/08/2026-CA-and-GOB-Questions.pdf (New Mexico; see `deliverables/audit-integration/patches/NM.py`)
+- Florida: *statutes index (App mode Display Statute)* (Constitution & statutes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/FL.py`. <http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0200/Sections/0200.065.html>
+- Idaho: *HB292-Synopsis-for-home-page-04-18.pdf* (Local government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/ID.py`. <https://adacounty.id.gov/wp-content/uploads/2023/04/HB292-Synopsis-for-home-page-04-18.pdf>
+- Georgia: *Georgia Property Owners Receive Tax Break* (Research & associations). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/GA.py`. <https://atlantarealtors.com/resources/news/detail/georgia-property-owners-receive-tax-break>
+- Ohio: *Section 1313.36 - Ohio Revised Code* (Bills & legislative documents). Workbook: 50-state matrix, Sources. No patch file names the address. <https://codes.ohio.gov/ohio-revised-code/section-1313.36>
+- Montana: *montana-supreme-court-sides-with-state-orders-counties-levy-full-statewide-school-mills* (News). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MT.py`. <https://dailymontanan.com/2023/11/28/montana-supreme-court-sides-with-state-orders-counties-levy-full-statewide-school-mills/>
+- Missouri: *Missouri House of Representatives FOR IMMEDIATE RELEASE:* (Bills & legislative documents). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MO.py`. <https://house.mo.gov/PressRelease.aspx?prid=89>
+- Florida: *2026 Florida Amendment Guide* (Free-market groups & GOP caucuses). Workbook: 50-state matrix, Analyses, Sources. Patch: `deliverables/audit-integration/patches/FL.py`. <https://jamesmadison.org/2026-florida-amendment-guide/>
+- Kentucky: *section-132-017* (Courts & legal codes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/KY.py`. <https://law.justia.com/codes/kentucky/chapter-132/section-132-017/>
+- California: *codes displayText.xhtml* (Constitution & statutes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/CA.py`. <https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CONS&division=&title=&part=&chapter=&article=13A>
+- Alabama: *text HB310 2026* (Courts & legal codes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/AL.py`. <https://legiscan.com/AL/text/HB310/2026>
+- Idaho: *STATEMENT OF PURPOSE RS32054C2 / H0074* (Bills & legislative documents). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/ID.py`. <https://legislature.idaho.gov/wp-content/uploads/sessioninfo/2025/legislation/H0074SOP.pdf>
+- Maryland: *montgomery-county-ballot-questions-―-on-property-taxes-council-makeup-explained* (News). Workbook: 50-state matrix, Sources. No patch file names the address. <https://marylandmatters.org/2020/09/29/montgomery-county-ballot-questions-―-on-property-taxes-council-makeup-explained/>
+- North Carolina: *S474-SMBA-141(sl)-v-8* (Bills & legislative documents). Workbook: 50-state matrix, Sources. No patch file names the address. <https://ncleg.gov/Legislation/SummariesPublication/Summary/2024/11/S474-SMBA-141(sl)-v-8/>
+- Arkansas: *Arkansas SJR16 | AN AMENDMENT TO THE ARKANSAS CONSTI…* (Courts & legal codes). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/AR.py`. <https://policyrisk.com/state-bill/AR-SJR16-2025>
+- Delaware: *New Castle County Budget Archives* (News). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/DE.py`. <https://townsquaredelaware.com/tag/new-castle-county-budget/>
+- Alaska: *Anchorage Daily News* (News). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/AK.py`. <https://www.adn.com/article/20160405/anchorage-voters-support-tax-cap-initiative-and-marijuana-taxes>
+- Maine, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nevada, New Mexico, New York, Rhode Island, South Dakota, Washington, West Virginia, Wisconsin: *levy limits 2022.xlsx* (Research & associations). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MS.py`. <https://www.lincolninst.edu/app/uploads/2024/12/levy_limits_2022.xlsx>
+- Wisconsin: *revenue and expenditure limits 2022.xlsx* (Research & associations). Workbook: 50-state matrix, Sources. No patch file names the address. <https://www.lincolninst.edu/app/uploads/2024/12/revenue_and_expenditure_limits_2022.xlsx>
+- Oklahoma, Wisconsin: *Understanding state property tax limits* (title taken from the address). Workbook: 50-state matrix. No patch file names the address. <https://www.lincolninst.edu/publications/policy-downloads/understanding-state-property-tax-limits/>
+- Oklahoma, Wisconsin: *State requirements under truth in taxation laws property taxes* (title taken from the address). Workbook: 50-state matrix. No patch file names the address. <https://www.lincolninst.edu/publications/working-papers/state-requirements-under-truth-in-taxation-laws-property-taxes/>
+- Maine: *2019mvrstats.pdf* (State government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/ME.py`. <https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/2019mvrstats.pdf>
+- Maine: *Dear DEAR:* (State government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/ME.py`. <https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/2024%20Municipal%20Valuation%20Return%20Statistical%20Summary%20Report.pdf>
+- Massachusetts: *Not allowed | Mass Gov (reporting-prop-2-12-election-results-and-related-fy2025-analysis)* (State government). Workbook: 50-state matrix, Sources. Patch: `deliverables/audit-integration/patches/MA.py`. <https://www.mass.gov/info-details/reporting-prop-2-12-election-results-and-related-fy2025-analysis>
+- Nebraska: *Nebraska Legislature (search by number)* (Bills & legislative documents). Workbook: 50-state matrix, Sources. No patch file names the address. <https://www.nebraskalegislature.gov/bills/search_by_number.php?DocumentNumber=LR19CA&Legislature=109>
+- New Mexico: *2026-CA-and-GOB-Questions.pdf* (Local government). Workbook: 50-state matrix, Sources. No patch file names the address. <https://www.rooseveltcounty.com/wp-content/uploads/2026/08/2026-CA-and-GOB-Questions.pdf>
 
 ## 10. Problems found while compiling
 
-- 5 Sources titles are web-address slugs (for example "should-we-make-property-tax-hikes-easier-part-two"). The methods note says titles come from the address when a page blocks automated reading, but the hyphenated form reads as a fault on the page. Fixed in the code review (Part 4): they now display as plain titles.
+- 5 Sources titles are web-address slugs (for example "should-we-make-property-tax-hikes-easier-part-two"). The methods note says titles come from the address when a page blocks automated reading, but the hyphenated form reads as a fault on the page. They are queued for the code review (Part 4), which will give them plain titles; this list will be regenerated afterward.
 - 4 URLs are in the data but on no page: Independent Institute (CA); Steamboat Institute (CO); Maryland Public Policy Institute (MD); Mountain States Policy Center (MT). They sit in the "checked, no report since 2021" and cited-elsewhere lists, which the live state page does not render.
-- 8 URLs returned 404 or 410 on 2026-12-29. They are listed in `sources.csv` (column link_status); the code review (Part 4) replaces those with a known successor.
+- 8 URLs returned 404 or 410 on 2026-12-29. They are listed in `sources.csv` (column link_status); the code review (Part 4) will replace those that have a known successor, and this list will be regenerated afterward.

@@ -33,17 +33,17 @@ A('# ATR Property Tax Guide: citation list')
 A('')
 A(f'Compiled {CD or "2026-12-29"} from the files that build the site. It lists every source the guide cites or draws on: the {n:,} documents linked from the state pages, the data series behind every figure, the legal authorities recorded for each rule, the organizations the text names as sources, the material you supplied, the sources used only in the layout lab, the design assets, and the sources that were consulted or removed and are not on the site.')
 A('')
-A('Each entry gives the author or publisher and where it applies on the site. Paths are site paths on https://propertytaxes.netlify.app (for example `/state/fl/`). The CSV files beside this one hold the same records in sortable form: `sources.csv` (one row per URL), `legal_authorities.csv` (one row per state and rule) and `named_in_text.csv`.')
+A('Each entry gives the author or publisher and where it applies on the site. Paths are site paths on https://propertytaxes.netlify.app (for example `/state/fl/`). The CSV files beside this one hold the same records in sortable form: `sources.csv` (one row per URL), `legal_authorities.csv` (one row per state and rule), `named_in_text.csv` (organizations) and `cited_in_text.csv` (court cases, bills, session laws, statutes and ballot measures the text cites).')
 A('')
 A('## Contents')
-for t in ['How the list was built and checked','1. Data series and methods','2. Material you supplied','3. Site-wide references and attributions','4. Sources by state','5. Legal authorities by state and rule','6. Organizations named in the text','7. Layout-lab sources','8. Design assets and services','9. Sources off the site: consulted or removed','10. Problems found while compiling']: A(f'- {t}')
+for t in ['How the list was built and checked','1. Data series and methods','2. Material you supplied','3. Site-wide references and attributions','4. Sources by state','5. Legal authorities by state and rule','6. Organizations named in the text','6a. Citations in the text without a linked document','7. Layout-lab sources','8. Design assets and services','9. Sources off the site: consulted or removed','10. Problems found while compiling']: A(f'- {t}')
 A('')
 A('## How the list was built and checked')
 A('')
 A(f'- **Extraction.** Every string in `site/src/data/guide.json` (the data the site is built from) was scanned for URLs, keeping the path where each was found. That gives {sum(1 for _ in rows):,} unique URLs cited {nst:,} times across the 50 states. Each URL\'s title, type and publication date come from the record that cites it (`res` for the Sources lists, `tt` for the taxpayer-group statements).')
-A('- **Publisher.** For taxpayer-group statements the publisher is the group the data names. For every other URL it comes from the web domain, mapped by hand to the organization that runs it (498 domains). Where a copy is hosted by a third party (Justia, FindLaw, LegiScan, a law firm), the publisher named is the host and the title names the underlying document.')
+A('- **Publisher.** For taxpayer-group statements the publisher is the group the data names. For every other URL it comes from the web domain, mapped by hand to the organization that runs it ('+f'{sum(1 for l in open("pub.txt") if l.strip()):,}'+' domains; for state portals such as in.gov and nj.gov, the agency is taken from the first part of the path). Where a copy is hosted by a third party (Justia, FindLaw, LegiScan, a law firm), the publisher named is the host and the title names the underlying document.')
 A('- **Where it applies.** Every non-lab page of the built site (55 pages) was searched for each URL. A state\'s sources appear in the Sources chapter at the foot of its page, grouped by type; taxpayer-group statements appear in the chapter "What taxpayer groups say".')
-A('- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: all 1,427 plus fonts, atr.org and the site\'s own address), the legacy `data.json` (1,427, identical), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session\'s transcript (Dec. 13 to Dec. 29, 2026: 3 web searches and 28 fetched addresses). Every URL found in those files appears in section 4 or section 9.')
+A('- **Other corpora checked against it.** The legacy single-page site (`deliverables/index.html`, 1,432 URLs: all 1,427 plus fonts, atr.org and the site\'s own address), the legacy `data.json` (1,427, identical), your original matrix workbook (`50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, 1,228 source URLs), the ChatGPT-audit integration files (`deliverables/audit-integration/`, 421 URLs), the redesign files, every source file of the Astro site (live and lab), and this session\'s full transcript (Dec. 13 to Dec. 29, 2026), scanned line by line for every web address in messages, tool calls and tool results: 3 web searches returning 54 results, plus pages read with the fetch and shell tools. Every source URL found in those files appears in section 4 or section 9. Transcripts of sessions before Dec. 13 are not on this machine, so sources consulted then and never cited cannot be listed.')
 if LC:
     from collections import Counter
     c=Counter(st(e['url']) for e in rows)
@@ -60,15 +60,15 @@ DS=[
 ('Consumer Price Index for All Urban Consumers (CPI-U), annual average','U.S. Bureau of Labor Statistics','Inflation adjustment for every "after inflation" figure and the inflation line on the record charts','2002 to 2024','Every state page; `/research/`; `/compare/`; home map; lab layouts'),
 ('State personal income','U.S. Bureau of Economic Analysis','Property tax as a share of personal income (`rec.ser.pi`)','2002 to 2024','Described on `/research/` (The record); stored in the data; not charted on the current live pages'),
 ('Price index for state and local government consumption expenditures and gross investment','U.S. Bureau of Economic Analysis','Cited for Nebraska\'s levy-limit inflation measure','as cited','`/state/ne/` text'),
-('American Community Survey one-year estimates: median real estate taxes paid, owner-occupied homes (table B25103)','U.S. Census Bureau','The median homeowner bill and its change after inflation','2010 to 2024 (no standard 2020 release; 2005 to 2009 medians not comparable)','Described on `/research/`; cited in the CO, GA and KS text; charted in lab layouts H-3 and H-5 (U.S. median $3,211 in 2024)'),
+('American Community Survey one-year estimates: median real estate taxes paid by owner-occupied homes (the site names the survey; the table number is not recorded in its files)','U.S. Census Bureau','The median homeowner bill and its change after inflation','2010 to 2024 (no standard 2020 release; 2005 to 2009 medians not comparable)','Described on `/research/`; cited in the CO, GA and KS text; charted in lab layouts H-3 and H-5 (U.S. median $3,211 in 2024)'),
 ('American Community Survey five-year estimates: aggregate real estate taxes paid (B25090) and aggregate value (B25082), owner-occupied homes','U.S. Census Bureau, computed by the guide with the Tax Foundation\'s method','Effective property tax rate on homes, each year (`tf.ser`)','five-year periods ending 2010 to 2024','Described on `/research/` (Effective rate, 2010 to 2024); lab layout H-5; not charted on the current live pages'),
 ('Property Taxes by State and County, 2026','Tax Foundation','Each state\'s effective rate on owner-occupied homes and its rank (1 = lowest)','2026 edition (2020 to 2024 ACS)','Every state page, key figures ("Effective rate on homes … Tax Foundation 2026"); the home map\'s state card; `/research/` definitions'),
 ('2026 State Tax Competitiveness Index (property tax component)','Tax Foundation','Ranks quoted in state text','2026','Text of `/state/` pages for CT, IA, IN, MA, MD, ME, MI, MN, MS, NC, ND, NE, NH, NJ, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT'),
 ('State and Local Sales Tax Rates, Midyear 2026','Tax Foundation','Combined sales tax rates quoted in state text','midyear 2026','State text and Sources lists (AL, AR, AZ, CA, GA, IL, KS, LA, NC, NM, WA)'),
 ('2022 Census of Governments: organization tables (counts of local governments by type)','U.S. Census Bureau','Number of counties, municipalities, towns, school districts and special districts','2022','Every state page ("Local governments that tax"); `/research/` definitions; lab layout H-4'),
 ('2022 State and Local Government Finances (Table 1)','U.S. Census Bureau','Revenue mix: property tax share of local taxes, current charges share of local own-source revenue','FY2022','State text ("Loopholes, workarounds & has it worked?"); `/research/` definitions'),
-('Significant Features of the Property Tax: summary tables on levy, rate, assessment, revenue-and-expenditure and truth-in-taxation limits','Lincoln Institute of Land Policy (with the George Washington Institute of Public Policy)','Cross-check of each state\'s limits','2022 tables; 2024 truth-in-taxation tables','Sources lists of most state pages (Research & associations)'),
-('50-State Property Tax Comparison Study, 2024','Lincoln Institute of Land Policy and Minnesota Center for Fiscal Excellence','Large-city effective rates, as quoted by other sources','2024','`/state/mi/` (via the Mackinac Center) and `/state/ca/` (via the Tax Foundation)'),
+('Significant Features of the Property Tax: summary tables on levy, rate, assessment, revenue-and-expenditure and truth-in-taxation limits','Lincoln Institute of Land Policy','Cross-check of each state\'s limits','2022 tables; 2024 truth-in-taxation tables','Sources lists of most state pages (Research & associations)'),
+("The Lincoln Institute's 2024 comparison of large-city effective rates, as the text names it (full title and any co-author not recorded in the site's files)",'Lincoln Institute of Land Policy','Large-city effective rates, as quoted by other sources','2024','`/state/mi/` (via the Mackinac Center) and `/state/ca/` (via the Tax Foundation)'),
 ('Save Our Homes assessment cap, yearly percentages','Florida Department of Revenue','The capped growth of a homestead\'s assessed value each year','1995 to 2026','Lab layout FL-1 (calculator) only'),
 ]
 for r in DS: A('| '+' | '.join(r)+' |')
@@ -79,7 +79,7 @@ A('## 2. Material you supplied')
 A('')
 A('| Material | Author | Where it applies |')
 A('|---|---|---|')
-A('| `50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, the 50-state matrix (rules, definitions, sources, analyses) | You and ATR | The basis of every state page and the definitions on `/research/`; 1,201 of its 1,228 source URLs are on the site, and the 27 that are not are listed in section 9 |')
+A('| `50_State_Property_Tax_Matrix_REVISED_FINAL.xlsx`, the 50-state matrix (rules, definitions, sources, analyses) | Supplied by you (the file\'s author field is blank; created 2026-06-01) | The basis of every state page and the definitions on `/research/`; 1,201 of its 1,228 source URLs are on the site, and the rest are listed in section 9 |')
 A('| ChatGPT 50-state audit | Produced with ChatGPT at your request and supplied to this project | Integrated Dec. 13, 2026 (Property-Tax commit d8d53a3). Each proposal applied or declined is recorded in `deliverables/audit-integration/decisions.md` and the per-state patch files. Its corrections run through the text of all 50 state pages |')
 A('| Wording you wrote or edited (state text from the site editor, the guide title, the home map heading and caption, protected strings for KS, MO, NH, OR and WY) | You | Pages named in `site/scripts/protected.json`; the home page map heading ("Interactive 50-State Map") and caption |')
 A('| Torch hero video and still (`hero-flame.mp4`, `.webm`, `.jpg`) | Supplied with your repository (committed Oct. 19, 2026); the original maker is not recorded in the repository | Home page; every lab home layout |')
@@ -143,12 +143,45 @@ for k,v in sorted(keep.items(),key=lambda x:(-x[1][0],x[0])):
     if v[0]>=2: A(f"- {k} ({v[0]}): "+', '.join(('/state/'+x.lower()+'/') if x in NAME else ('/research/ definitions' if x=='defs' else '/'+x+'/') for x in v[1]))
 A(f'\n{sum(1 for v in keep.values() if v[0]<2)} further names mentioned once are in `named_in_text.csv`.')
 A('')
+A('## 6a. Citations in the text without a linked document')
+A('')
+CI=pickle.load(open('cited.pkl','rb'))
+from collections import Counter
+cc=Counter((r[1],r[4]) for r in CI)
+A('Every text field of every state (rule explanations, loopholes, reforms, notes, ballot text) was scanned for court cases (a "v." pattern), bill and resolution numbers, session laws, statute citations and ballot-measure numbers, and for named sources such as Ballotpedia, ALEC, Cato, AARP, NCSL, ITEP, polls and newspapers. Each hit was tested against that state\'s linked titles and addresses and its recorded authorities (section 5). The full index, matched and unmatched, is `cited_in_text.csv`: '+', '.join(f"{cc[(k,'yes')]+cc[(k,'no')]} {k}s ({cc[(k,'no')]} unmatched)" for k in ['court case','bill or resolution','session law','statute','ballot measure','named source'])+'. "Unmatched" means the number or name appears nowhere in that state\'s linked sources; the claim may still rest on a linked document that describes it in other words (a bill summary that gives no bill number, a news story about a measure).')
+A('')
+A('**Court cases named in the text**')
+A('')
+SECN={'loop':'Loopholes','loopSum':'Loopholes','worked':'Has it worked?','workedSyn':'Has it worked?','reforms':'Reforms','notes':'Notes','tt':'What taxpayer groups say','ttx':'taxpayer-group data','gov':'Local governments','jnote':'Jurisdiction note','vnote':'Verdict note'}
+LABS={'spending':'Spending limit','levy':'Levy limit','assessment':'Assessment cap','rate':'Rate cap','tnt':'Truth in taxation','rollback':'Rollback','supermajority':'Supermajority','november':'November ballot','use_restrictions':'Use restrictions','schools':'Schools covered','homestead':'Homestead exemption','credits':'Credits and circuit breakers','subsidies':'State subsidies','statewide':'Statewide property tax'}
+def hum(fs):
+    out=[]
+    for f in fs.split():
+        p=f.split('.')
+        n=('rule row "'+LABS.get(p[1],p[1])+'"') if p[0]=='f' and len(p)>1 else SECN.get(p[0],p[0])
+        if n not in out: out.append(n)
+    return ', '.join(out)
+for r in sorted([r for r in CI if r[1]=='court case'],key=lambda r:r[2]):
+    A(f"- *{r[2]}*: /state/{r[0].lower()}/ ({hum(r[3])}). "+('A linked source names it.' if r[4]=='yes' else 'No linked document names it; the case is cited from the text alone.'))
+A('')
+A('**Unmatched bills, laws, statutes and measures, by state** (the number as the text writes it)')
+A('')
+by2=collections.defaultdict(list)
+for r in CI:
+    if r[4]=='no' and r[1] in('bill or resolution','session law','statute','ballot measure'): by2[r[0]].append(r[2])
+for ab in sorted(by2,key=lambda a:NAME.get(a,a)): A(f"- {NAME.get(ab,ab)}: "+', '.join(by2[ab]))
+A('')
+un=[r for r in CI if r[1]=='named source' and r[4]=='no' and r[2]!='Census']
+A('**Named sources with no linked document from the same organization**: '+'; '.join(f"{r[2]} (/state/{r[0].lower()}/)" for r in un)+'. "Census" mentions are left out here because the Census series are listed in section 1. A "poll" entry means the text reports a poll result.')
+A('')
+A('The home page, `/learn/`, `/ballot/` and `/compare/` were scanned the same way. They name Amendments 1 to 3, 6 and 9, Issue 3, Measure 1 and Questions 5 and 847, each a measure on a state page whose sources it matches, and the Arkansas Supreme Court (from the Arkansas page). `/research/` names the data series in section 1 and the groups in section 3.')
+A('')
 A('## 7. Layout-lab sources')
 A('')
 A('The lab pages (`/lab/…`, on the preview branch only) draw on the same data as the live site plus:')
 A('')
 A('- **Florida Department of Revenue**, *Save Our Homes* (yearly assessment-cap percentages). Fetched 2026-12-28. Used in `/lab/fl-1/` (calculator). https://floridarevenue.com/property/Documents/SaveOurHomes.pdf')
-A('- **Florida Statutes §193.1555** (10% cap on non-homestead residential assessments from 2009), as recorded in the Florida rule text; used in `/lab/fl-1/`.')
+A('- **Florida\'s 10% yearly cap on non-homestead assessments**, as described in the Florida rule text (the site cites no statute number for it); used in `/lab/fl-1/`.')
 A('- **The guide\'s own Florida rule text and authorities** (sections 4 and 5), used in `/lab/fl-2/` to `/lab/fl-5/`, and the same for HI, NE, ME, AZ and IL.')
 A('- Home layouts `/lab/home-1/` to `/lab/home-5/` use the series in section 1 (Census finances, CPI-U, ACS medians, ACS five-year effective rates, 2022 Census of Governments counts). Layout H-4\'s note on Alaska, Hawaii, Maryland and North Carolina schools comes from those states\' "Schools covered" rule text.')
 A('')
@@ -156,9 +189,9 @@ A('## 8. Design assets and services')
 A('')
 A('| Asset | Author or publisher | Where |')
 A('|---|---|---|')
-A('| Zilla Slab 700 | Typotheque for Mozilla (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Display headings, every page |')
-A('| Spectral 400, 400 italic, 500 | Production Type (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Body text, every page |')
-A('| Libre Franklin | Impallari Type (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Labels, tables and figures, every page |')
+A('| Zilla Slab 700 | The Mozilla Foundation, per the font file\'s name table (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Display headings, every page |')
+A('| Spectral 400, 400 italic, 500 | The Spectral Project Authors (github.com/productiontype/Spectral), per the font file\'s name table (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Body text, every page |')
+A('| Libre Franklin | The Libre Franklin Project Authors (github.com/googlefonts/Libre-Franklin), per the font file\'s name table (SIL Open Font License), from Google Fonts; fetched 2026-12-25 and self-hosted | Labels, tables and figures, every page |')
 A('| 50-state tile map (one square per state, positions in the site code) | Drawn by the site; no outside source | Home page map; lab home layouts |\n| State outlines (`geo`, pre-projected SVG paths) | Carried over from the legacy single-page site; the source is not recorded in the repository. Not drawn by the current site | Legacy site only |')
 A('| atr.org styles and type (studied for the ATR edition) | Americans for Tax Reform; fetched 2026-12-24 for reference, nothing copied into the site | Header and colour choices |')
 A('| Astro, React, Playwright, axe-core | Open-source projects (Astro Technology Company; Meta; Microsoft; Deque) | Build, interaction and testing; not cited on the site |')
@@ -166,28 +199,55 @@ A('| Hosting | Netlify | https://propertytaxes.netlify.app |')
 A('')
 A('## 9. Sources off the site: consulted or removed')
 A('')
-A('**Fetched or searched in this session and not cited.**')
+TN=json.load(open('transcript_new.json'))
+WB=json.load(open('wbmap.json'))
+A('**Searched or read in this session and not cited.** Every address below appears in the session transcript and is not on the site. "Search result" means the address was returned by a web search and was not opened; "read" means it was fetched or opened.')
 A('')
-A('- 2026-12-13: web searches "Wyoming Initiative 1 property tax results November 2026 votes against" and "Wyoming 4% property tax cap lawsuit Board of Equalization ruling Hibben". The results led to Cowboy State Daily and WyoFile articles that are cited on `/state/wy/`.')
-A('- 2026-12-13: Wyoming Legislature enrolled acts 2024 HB 45, 2025 SF 69 and 2026 HB 45 (https://wyoleg.gov/2024/Enroll/HB0045.pdf and the like), read to check the Wyoming text.')
-A('- 2026-12-13: Georgia State University Center for State and Local Finance, HB 581 opt-out analysis (https://cslf.gsu.edu/files/2025/07/cslf2501v2.pdf), proposed by the audit and dropped because the address returned 404 at the final link check.')
-A('- 2026-12-13: Talbot County, Maryland, FY27 budget press release (https://www.talbotcountymd.gov/press-releases/council-highlights-fy27-budget-introduction), dropped for the same reason.')
-A('- 2026-12-28: web search "Florida Department of Revenue Save Our Homes cap history percentage by year table"; Sarasota County Property Appraiser, Save Our Homes history chart (https://files.scpafl.org/files/Public/HISTORICALVALUES/SOHHistoryChart.pdf), read as a cross-check of the DOR table and not used.')
+A('- 2026-12-13, read: Wyoming Legislature enrolled acts 2024 HB 45, 2025 SF 69 and 2026 HB 45 (wyoleg.gov/2024/Enroll/HB0045.pdf and the like), checked against the Wyoming text.')
+qs=collections.OrderedDict()
+for o in TN: qs.setdefault((o['date'],o['how'],o['query']),[]).append(o)
+for (d,how,q),L in qs.items():
+    head=f'- {d}, search "{q}": {len(L)} results not cited' if q else f'- {d}, read'
+    A(head+':')
+    for o in L:
+        t=(o['title']+': ') if o['title'] and not o['title'].startswith('www.') else ''
+        A(f"  - {t}<{o['url']}>"+(f" ({o['note']})" if o.get('note') else ''))
+A('- The Georgia State University Center for State and Local Finance HB 581 analysis and the Talbot County FY27 budget release (both read on 2026-12-13, listed above) were proposed by the audit and dropped because they returned 404 at the final link check.')
 A('')
-A('**In your original matrix or the audit files, removed from the site.** The audit integration (Dec. 13, 2026) replaced or dropped addresses that no longer worked and one miscited statute (Ohio R.C. 1313.36, a receivership section). The patch file named after each entry records the change; entries marked "original matrix only" were left out when the site data was built from the matrix, and no file records why.')
+A('**In your original matrix or the audit files, removed from the site.** Titles and states come from the workbook\'s Sources sheet where it lists the address; for addresses that appear only inside a matrix cell, the state is that row and the title is the address. The audit integration (Dec. 13, 2026) replaced or dropped addresses that no longer worked and one miscited statute (Ohio R.C. 1313.36, a receivership section); where a patch file names the address exactly, it is given.')
 A('')
+def wbinfo(u):
+    for k in (u,u.rstrip('/'),u+'/'):
+        if k in WB: return WB[k]
+    for k,v in WB.items():
+        if k.startswith(u) or u.startswith(k.rstrip('/')+'/') and len(k)>40: return v
+    return []
+gone2=[]
 for u in gone:
-    s=gstate(u); A(f'- {u}' + (f' ({NAME.get(s,s)}; see `deliverables/audit-integration/patches/{s}.py`)' if s else ' (original matrix only; not carried into the site data)'))
+    for part in re.split(r';%20|;\s*',u):
+        part=re.sub(r'^https:/(?!/)','https://',part); part=re.sub(r'(%20)+$','',part)
+        if part.startswith('http') and part not in G and part not in gone2: gone2.append(part)
+for u in gone2:
+    info=wbinfo(u)
+    sts=sorted({i['state'] for i in info if i['state']})
+    ttl=next((i['title'] for i in info if i['title'] and not i['title'].startswith('http')),'')
+    ty=next((i['type'] for i in info if i['sheet']=='Sources' and i['type']),'')
+    ex=[k for k,t in pt.items() if u in t or u.replace('&','&amp;') in t]
+    if not ex: ex=[]
+    where=', '.join(sts) if sts else 'audit files only'
+    sheets=sorted({i['sheet'] for i in info})
+    line=f"- {where}: " + (f"*{ttl}*" if ttl else ('*'+re.sub(r'[-_]+',' ',u.rstrip('/').split('/')[-1]).strip().capitalize()+'* (title taken from the address)')) + (f" ({ty})" if ty else '') + f". Workbook: {', '.join(sheets) if sheets else 'not in the workbook'}." + (f" Patch: `deliverables/audit-integration/patches/{ex[0]}.py`." if ex else ' No patch file names the address.') + f" <{u}>"
+    A(line)
 A('')
 A('## 10. Problems found while compiling')
 A('')
 SL=[e for e in rows if re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)+',e['title'] or '')]
-A(f'- {len(SL)} Sources titles are web-address slugs (for example "should-we-make-property-tax-hikes-easier-part-two"). The methods note says titles come from the address when a page blocks automated reading, but the hyphenated form reads as a fault on the page. Fixed in the code review (Part 4): they now display as plain titles.')
+A(f'- {len(SL)} Sources titles are web-address slugs (for example "should-we-make-property-tax-hikes-easier-part-two"). The methods note says titles come from the address when a page blocks automated reading, but the hyphenated form reads as a fault on the page. They are queued for the code review (Part 4), which will give them plain titles; this list will be regenerated afterward.')
 od=[e for e in rows if 'in data only' in e['where']]
 A(f'- {len(od)} URLs are in the data but on no page: '+'; '.join(f"{e['pub']} ({'/'.join(sorted(e['states']))})" for e in od)+'. They sit in the "checked, no report since 2021" and cited-elsewhere lists, which the live state page does not render.')
 if LC:
     bad=[e for e in rows if LC.get(e['url']) in ('404','410')]
-    A(f'- {len(bad)} URLs returned 404 or 410 on {CD}. They are listed in `sources.csv` (column link_status); the code review (Part 4) replaces those with a known successor.')
+    A(f'- {len(bad)} URLs returned 404 or 410 on {CD}. They are listed in `sources.csv` (column link_status); the code review (Part 4) will replace those that have a known successor, and this list will be regenerated afterward.')
 open(R+'deliverables/citations/CITATIONS.md','w').write('\n'.join(md)+'\n')
 # add link status to sources.csv
 rs=list(csv.reader(open(R+'deliverables/citations/sources.csv')))
