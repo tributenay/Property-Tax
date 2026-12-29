@@ -52,3 +52,17 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 ## H-3 Fifty bills
 - Different structure: a sticky left rail (torch, one sentence, sort control, key, source) beside a wall of 50 small charts. Measure switched to the median homeowner bill (ACS one-year, 2010-2024), each line the change since 2010 after inflation on one shared scale, dashed U.S. line in every tile, 2024 bill and change in text. Sort: A to Z (find your state), fastest rise, largest bill; sorting moves the DOM so tab order follows.
 - Words desk 161 (rail + first tiles), phone 98.
+
+## Deferred to the code review (Part 4)
+- State lab 4: focus lands on disabled Next at step 5 (moved to Back; verify); verdict visible without scripts (now always visible; verify).
+- State lab 5: gates on another path are dashed but still links (fine?); check contrast of muted text in dashed gates.
+- axe never run on any lab page. Run on all lab routes.
+- Control changes (chips, sort, period) not announced to screen readers; add a polite live region where text changes.
+- Charts hidden behind controls are unreachable without scripts (home 1, home 2 periods, state 4 steps). Show all without JS or provide table.
+- Palette validator never run on new charts (accent, ink, ink-2 dashed on paper).
+- Home 3: line drawn straight across missing 2020; break it. Add sampling-error clause.
+- Home 1: show HOW[k] under the selected chip.
+- Each lab home drops search, four-limit cards, verdict lists and ballot table: list in write-up (they stay on the live home unless chosen otherwise).
+## H-4 Who sends the bill
+- Almanac structure: a short explanation (a bill is several taxes; 90,835 local governments in the 2022 Census; a limit works only if it reaches each levying one) above a sortable table of all 50 (all local governments, counties, cities and towns, school districts, special districts, median bill 2024). Sort buttons in headers set aria-sort and announce the order.
+- Words desk 177, phone 105 (lede plus table head).
