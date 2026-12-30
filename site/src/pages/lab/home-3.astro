@@ -65,12 +65,17 @@ const ORD = { a: order('a'), g: order('g'), b: order('b') };
 <script>
   const wall = document.querySelector<HTMLElement>('.h3-wall')!;
   const ORD = JSON.parse(wall.dataset.ord!);
-  document.querySelectorAll<HTMLInputElement>('input[name=h3o]').forEach((r) => r.addEventListener('change', () => {
-    const o = ORD[r.value], items = [...wall.children] as HTMLElement[];
+  const sortBy = (v: string) => {
+    const o = ORD[v], items = [...wall.children] as HTMLElement[];
     // Reorder the DOM itself, so tab order and screen readers follow the visible order.
     items.sort((a, b) => o[a.dataset.ab!] - o[b.dataset.ab!]).forEach((li) => { li.style.order = ''; wall.appendChild(li); });
+  };
+  document.querySelectorAll<HTMLInputElement>('input[name=h3o]').forEach((r) => r.addEventListener('change', () => {
+    sortBy(r.value);
     document.getElementById('h3-said')!.textContent = 'States ordered ' + (r.value === 'a' ? 'A to Z' : r.value === 'g' ? 'by fastest rise' : 'by largest bill') + '.';
   }));
+  // The browser restores a choice after Back or reload once scripts have run, so sync again on pageshow.
+  addEventListener('pageshow', () => sortBy(document.querySelector<HTMLInputElement>('input[name=h3o]:checked')?.value || 'a'));
 </script>
 <style>
   .h3-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); column-gap: 40px; align-items: start; padding-top: 16px; }

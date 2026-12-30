@@ -114,15 +114,16 @@ const on = (k: string) => SC.filter((x) => x.path.includes(k)).map((x) => x.id).
     root.querySelectorAll<HTMLElement>('.p5-glist > li').forEach((g) => { g.hidden = !g.classList.contains('on'); });
   };
   root.querySelectorAll<HTMLInputElement>('input[name=p5]').forEach((r) => r.addEventListener('change', () => set(r.value)));
-  root.classList.add('js'); set('value');
+  // The browser restores a choice after Back or reload once scripts have run, so sync again on pageshow.
+  const sync = () => set(root.querySelector<HTMLInputElement>('input[name=p5]:checked')?.value || 'value');
+  root.classList.add('js'); sync(); addEventListener('pageshow', sync);
   // A gate link opens its rule.
   root.querySelectorAll<HTMLAnchorElement>('.p5-gate a').forEach((a) => a.addEventListener('click', () => { const d = document.querySelector<HTMLDetailsElement>(a.getAttribute('href')!); if (d) d.open = true; }));
 </script>
 <style>
   .p5-h h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
   .p5-ask { font: 600 0.9375rem var(--font-agate); color: var(--muted); margin: 12px 0 4px; }
-  .p5-lead { font-size: 1.2rem; max-width: 38em; margin-bottom: 20px; }
-  .p5-lead { margin-bottom: 8px; }
+  .p5-lead { font-size: 1.2rem; max-width: 38em; margin-bottom: 8px; }
   .p5-rec { font: 400 0.9375rem var(--font-agate); color: var(--ink-2); margin-bottom: 20px; }
   .p5-rec .verdict { margin-left: 6px; }
   .p5-box { border-top: 3px solid var(--ink); padding-top: 20px; margin-bottom: 16px; }
@@ -159,7 +160,8 @@ const on = (k: string) => SC.filter((x) => x.path.includes(k)).map((x) => x.id).
   .p5-gate.yes i, .p5-gate.neutral i, .p5-gate.harm i, .p5-key i.yes { background: var(--ink); }
   .p5-gate.part i, .p5-key i.part { background: linear-gradient(135deg, var(--ink) 50%, transparent 50%); }
   .p5-gate.none i, .p5-key i.none { border-color: var(--ink-2); }
-  .p5.js .p5-gate:not(.on) a { color: var(--muted); border-style: dashed; }
+  /* Off-path gates: dashed in the muted ink (6.6:1 on paper) so the box stays visible; on-path gates are solid, thicker and on the sheet colour. */
+  .p5.js .p5-gate:not(.on) a { color: var(--muted); border-style: dashed; border-color: var(--muted); }
   .p5.js .p5-gate.on a { border: 2px solid var(--ink); padding: 7px 9px; background: var(--sheet); }
   .p5-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font: 400 0.8125rem var(--font-agate); color: var(--muted); }
   .p5-key i { margin-right: 6px; vertical-align: -1px; }

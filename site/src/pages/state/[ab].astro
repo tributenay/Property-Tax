@@ -45,7 +45,7 @@ const recNotes = [m.rec?.note, m.rec?.cv && !m.rec?.note ? `The Census FY2024 fi
         <p class="worked-syn dropcap">{s.workedSyn}</p>
         {m.xs.length > 0 && (
           <figure class="chart">
-            <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation.</figcaption>
+            <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.</figcaption>
             <LineChart id={`pc-${s.ab}`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY${yEnd}`} />
             {recNotes.map((n: string) => <p class="chart-note">{n}</p>)}
           </figure>

@@ -32,11 +32,11 @@ const cvs = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.cv);
           <label><input type="radio" name="h2p" value="2002" checked /><span>Since FY2002</span></label>
           <label><input type="radio" name="h2p" value="2019" /><span>Since FY2019</span></label>
         </div>
-        {periods.map((p) => <p class="h2-say" data-p={p.from} hidden={p.from !== 2002}>{p.say}</p>)}
+        <div aria-live="polite">{periods.map((p) => <p class="h2-say" data-p={p.from} hidden={p.from !== 2002}>{p.say}</p>)}</div>
         <p class="h2-how">Each row is all property tax collected per resident in FY2024, homes and businesses alike, minus the chosen year's level grown with consumer prices. Rows open the state's page.</p>
       </Torch>
       {periods.map((p) => (
-        <ol class="h2-list" data-p={p.from} hidden={p.from !== 2002} style={`--z:${p.zero}%`}>
+        <><h3 class="h2-lh" data-p={p.from} hidden={p.from !== 2002}>Since FY{p.from}</h3><ol class="h2-list" data-p={p.from} hidden={p.from !== 2002} style={`--z:${p.zero}%`}>
           {p.rows.map((r: any, i: number) => (
             <li>
               <span class="h2-rk num">{i + 1}</span>
@@ -45,18 +45,21 @@ const cvs = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.cv);
               <span class="h2-v num">{money(r.v)}{r.y1 !== 2024 && <small> to FY{r.y1}</small>}{r.cv && !r.note && <small> estimate</small>}</span>
             </li>
           ))}
-        </ol>
+        </ol></>
       ))}
       <p class="h2-src">{ASOF_NOTE} Maine ends in FY2023, the last year its Census figure is reliable. Rows marked estimate rest on FY2024 Census sample figures with coefficients of variation of {Math.min(...cvs)}% to {Math.max(...cvs)}%.</p>
     </section>
     <MapTail />
   </div>
+  <noscript><style>.h2x [data-p][hidden] { display: block; } .h2x .h2-pick { display: none; } .h2x .h2-lh { display: block; font-size: 1.2rem; margin-top: 32px; }</style></noscript>
 </Layout>
 <script>
   const root = document.querySelector('.h2x')!;
-  root.querySelectorAll<HTMLInputElement>('input[name=h2p]').forEach((r) => r.addEventListener('change', () => {
-    root.querySelectorAll<HTMLElement>('[data-p]').forEach((el) => { el.hidden = el.dataset.p !== r.value; });
-  }));
+  const show = (v: string) => root.querySelectorAll<HTMLElement>('[data-p]').forEach((el) => { el.hidden = el.dataset.p !== v; });
+  root.querySelectorAll<HTMLInputElement>('input[name=h2p]').forEach((r) => r.addEventListener('change', () => show(r.value)));
+  // The browser restores a choice after Back or reload once scripts have run, so sync again on pageshow.
+  const sync = () => show(root.querySelector<HTMLInputElement>('input[name=h2p]:checked')!.value);
+  sync(); addEventListener('pageshow', sync);
 </script>
 <style>
   .h2-pick { display: inline-flex; border: 1px solid var(--ink); margin: 4px 0 16px; }
@@ -65,6 +68,7 @@ const cvs = ROWS.filter((r: any) => r.cv && !r.note).map((r: any) => r.cv);
   .h2-pick span { display: block; padding: 8px 18px; font: 600 0.9375rem var(--font-agate); color: var(--ink); transition: background-color 160ms var(--ease), color 160ms var(--ease); }
   .h2-pick input:checked + span { background: var(--ink); color: var(--paper); }
   .h2-pick input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .h2-lh { display: none; }
   .h2-say { font: 400 1.35rem/1.4 var(--font-body); max-width: 32em; margin-bottom: 10px; }
   .h2-how { font: 400 0.875rem/1.45 var(--font-agate); color: var(--muted); max-width: 40em; }
   .h2-list { list-style: none; padding: 0; margin: 24px 0 0; max-width: 900px; border-top: 2px solid var(--ink); }

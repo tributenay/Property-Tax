@@ -6,7 +6,7 @@ import MapTail from '../../components/labhome/MapTail.astro';
 import { STATES } from '../../lib/labhome';
 const P = import.meta.env.BASE_URL.replace(/\/$/, '');
 const n = (v: number | null | undefined) => v ?? 0;
-const rows = STATES.map((s: any) => ({ ab: s.ab, name: s.name, href: `/state/${s.ab.toLowerCase()}/`, total: n(s.gov.total), county: n(s.gov.county), city: n(s.gov.muni) + n(s.gov.town), school: n(s.gov.school), special: n(s.gov.special), bill: s.rec.mtax2024 }));
+const rows = STATES.map((s: any) => ({ ab: s.ab, name: s.name, href: `/state/${s.ab.toLowerCase()}/`, total: n(s.gov.total), county: n(s.gov.county), city: n(s.gov.muni) + n(s.gov.town), school: n(s.gov.school), special: n(s.gov.special) }));
 const sum = (k: string) => rows.reduce((a: number, r: any) => a + r[k], 0);
 const T = { total: sum('total'), school: sum('school'), special: sum('special') };
 const top = [...rows].sort((a: any, b: any) => b.total - a.total);
@@ -22,7 +22,7 @@ const f = (v: number) => (v ? v.toLocaleString('en-US') : '–');
       <div>
         <h2 class="sr-only">Who sends the bill</h2>
         <p class="h4-lede">A property tax bill is several taxes on one page, each set by a different government. The 2022 Census counted {T.total.toLocaleString('en-US')} local governments in the 50 states, from counties and cities to {T.school.toLocaleString('en-US')} school districts and {T.special.toLocaleString('en-US')} special districts. A limit holds a bill down only if it reaches each one that levies.</p>
-        <p class="h4-how">Select a column heading to sort. Counts track a state's size and history more than its tax burden. {top[0].name} has the most governments, {top[0].total.toLocaleString('en-US')}. {noSchool.slice(0, -1).join(', ')} and {noSchool[noSchool.length - 1]} have no independent school districts; schools there are funded by the state, boroughs, counties or cities.</p>
+        <p class="h4-how">Select a column heading to sort. Counts track a state's size and history more than its tax burden. {top[0].name} has the most governments, {top[0].total.toLocaleString('en-US')}. {noSchool.length > 1 ? `${noSchool.slice(0, -1).join(', ')} and ${noSchool[noSchool.length - 1]} have` : `${noSchool[0]} has`} no independent school districts; schools there are funded by the state, boroughs, counties or cities.</p>
       </div>
       <TorchFig h={260} />
     </div>

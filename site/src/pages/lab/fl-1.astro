@@ -45,13 +45,13 @@ const steps = [
           <label class="l1-chk"><input id="i-a3" type="checkbox" /> Preview Amendment 3’s $250,000 homestead exemption</label>
         </div>
       </div>
-      <div class="l1-out" aria-live="polite">
+      <div class="l1-out">
         <div class="l1-key"><span><i class="ns"></i>Taxed value for city, county and district taxes</span><span><i class="sc"></i>Taxed value for school taxes</span></div>
         <div class="l1-row" data-o="home"><h3>Homeowner since <span class="yr">2010</span></h3><p class="l1-why">Save Our Homes cap, both exemptions</p><div class="l1-bars"><div class="bar ns"><b></b></div><div class="bar sc"><b></b></div></div></div>
-        <div class="l1-row" data-o="new"><h3>Neighbor who bought in 2026</h3><p class="l1-why">Taxed at the sale price, both exemptions</p><div class="l1-bars"><div class="bar ns"><b></b></div><div class="bar sc"><b></b></div></div></div>
+        <div class="l1-row" data-o="new"><h3>Neighbor who bought in 2025</h3><p class="l1-why">Reassessed at market value, both exemptions</p><div class="l1-bars"><div class="bar ns"><b></b></div><div class="bar sc"><b></b></div></div></div>
         <div class="l1-row" data-o="rent"><h3>Landlord since <span class="yr">2010</span></h3><p class="l1-why">10% cap on city and county taxes only, no exemption</p><div class="l1-bars"><div class="bar ns"><b></b></div><div class="bar sc"><b></b></div></div></div>
-        <p class="l1-sum" id="l1-sum"></p>
-        <p class="l1-fine">Simplified. Market value grows evenly between your two prices. Homestead caps are the Department of Revenue’s published rates for each year; the rental cap is 10% a year since 2009. The Amendment 3 preview applies the 2028 exemption to these 2026 values and leaves out its lower 5% cap on rentals and businesses. The calculator stops at taxed value because rates differ by county, city and district.</p>
+        <p class="l1-sum" id="l1-sum" aria-live="polite"></p>
+        <p class="l1-fine">Simplified. Market value grows evenly between your two prices, and a sale resets the assessment to market value the following January. Homestead caps are the Department of Revenue’s published rates for each year; the rental cap is 10% a year since 2009. The Amendment 3 preview applies the 2028 exemption to these 2026 values and leaves out its lower 5% cap on rentals and businesses. The calculator stops at taxed value because rates differ by county, city and district.</p>
       </div>
     </section>
 
@@ -66,11 +66,11 @@ const steps = [
     </section>
 
     <section aria-labelledby="worked">
-      <h2 class="part-h" id="worked">Has it worked? <span class="verdict part">{m.verdict}</span></h2>
+      <h2 class="part-h" id="worked">Has it worked? <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span></h2>
       <p class="l1-wk">{s.workedSyn}</p>
 
       <figure class="chart">
-        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows Florida’s FY2002 level with inflation.</figcaption>
+        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows Florida’s FY2002 level with inflation. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.</figcaption>
         <LineChart id="pc-FL-l1" xs={m.xs} series={m.series} fmt="usd" zero label="Property tax per person in Florida and the United States, FY2002 to FY2024" />
       </figure>
       <details class="more"><summary>Why it leaks</summary>{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</details>
@@ -98,7 +98,8 @@ const steps = [
       $('o-y').textContent = y0; $('o-p').textContent = usd(p); $('o-v').textContent = usd(v);
       document.querySelectorAll('.l1 .yr').forEach((e) => (e.textContent = y0));
       const g = Math.pow(v / p, 1 / (Y - y0)), mk = (y) => p * Math.pow(g, y - y0);
-      const capped = (cap) => { let a = p; for (let y = y0 + 1; y <= Y; y++) a = Math.min(mk(y), a * (1 + cap(y))); return a; };
+      // A sale resets the assessment to market value on January 1 of the next year (Fla. Stat. 193.155(3)); the cap applies from the year after that.
+      const capped = (cap) => { let a = mk(y0 + 1); for (let y = y0 + 2; y <= Y; y++) a = Math.min(mk(y), a * (1 + cap(y))); return a; };
       const soh = capped((y) => SOH[y] / 100);
       const nh = capped(() => 0.10);
       const home = (a) => ({ sc: Math.max(0, a - ex1), ns: a3 ? Math.max(0, a - 250000) : Math.max(0, a - ex1 - Math.min(ex2, Math.max(0, a - 50000))) });
@@ -109,7 +110,7 @@ const steps = [
         for (const t of ['ns', 'sc']) { const b = row.querySelector('.bar.' + t); b.style.setProperty('--w', (o[t] / max * 78).toFixed(1) + '%'); b.querySelector('b').textContent = usd(o[t]); }
       }
       const r = out.home.ns > 0 ? out.new.ns / out.home.ns : null;
-      $('l1-sum').textContent = r ? `For city, county and district taxes, the 2026 buyer is taxed on ${r.toFixed(1)} times the value of the owner who bought in ${y0}, for the same house.` : `Under these settings the long-time owner owes no city, county or district tax on this house; the 2026 buyer is taxed on ${usd(out.new.ns)}.`;
+      $('l1-sum').textContent = r ? `For city, county and district taxes, the 2025 buyer is taxed on ${r.toFixed(1)} times the value of the owner who bought in ${y0}, for the same house.` : `Under these settings the long-time owner owes no city, county or district tax on this house; the 2025 buyer is taxed on ${usd(out.new.ns)}.`;
     }
     document.querySelectorAll('.l1-ctl input').forEach((i) => i.addEventListener('input', run));
     run();
@@ -144,7 +145,7 @@ const steps = [
   .l1-row h3 { font-size: 1.05rem; }
   .l1-why { font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-bottom: 8px; }
   .bar { position: relative; height: 22px; margin-bottom: 4px; display: flex; align-items: center; }
-  .bar::before { content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: var(--w, 0%); transition: width 0ms; }
+  .bar::before { content: ''; position: absolute; left: 0; top: 3px; bottom: 3px; width: var(--w, 0%); }
   .bar b { position: relative; margin-left: calc(var(--w, 0%) + 8px); font: 600 0.875rem var(--font-agate); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .l1-sum { font: 600 1.05rem var(--font-body); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule-2); }
   .l1-fine { font: 400 0.8125rem var(--font-agate); color: var(--muted); margin-top: 8px; }

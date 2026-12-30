@@ -53,16 +53,18 @@ Assumptions: "zero inspiration from the first" read both ways: no mechanic from 
 - Different structure: a sticky left rail (torch, one sentence, sort control, key, source) beside a wall of 50 small charts. Measure switched to the median homeowner bill (ACS one-year, 2010-2024), each line the change since 2010 after inflation on one shared scale, dashed U.S. line in every tile, 2024 bill and change in text. Sort: A to Z (find your state), fastest rise, largest bill; sorting moves the DOM so tab order follows.
 - Words desk 161 (rail + first tiles), phone 98.
 
-## Deferred to the code review (Part 4)
-- State lab 4: focus lands on disabled Next at step 5 (moved to Back; verify); verdict visible without scripts (now always visible; verify).
-- State lab 5: gates on another path are dashed but still links (fine?); check contrast of muted text in dashed gates.
-- axe never run on any lab page. Run on all lab routes.
-- Control changes (chips, sort, period) not announced to screen readers; add a polite live region where text changes.
-- Charts hidden behind controls are unreachable without scripts (home 1, home 2 periods, state 4 steps). Show all without JS or provide table.
-- Palette validator never run on new charts (accent, ink, ink-2 dashed on paper).
-- Home 3: line drawn straight across missing 2020; break it. Add sampling-error clause. DONE in Part 4.
-- Home 1: show HOW[k] under the selected chip.
-- Each lab home drops search, four-limit cards, verdict lists and ballot table: list in write-up (they stay on the live home unless chosen otherwise).
+## Deferred to the code review (Part 4): outcome
+- State lab 4: focus moves to Back at the last step and back to the guess slider when Back leaves step 1 (tested). Verdict shows without scripts. The hover readout stays off through step 2 so it cannot show the U.S. value early. "Grew slower than" no longer describes states that fell; they read "fell after inflation while the country rose". A restored slider shows its own value.
+- State lab 5: off-path gates stay links; their dashed border now uses the muted ink (6.6:1 on paper, was 1.51:1); text 6.6:1. The restored scenario is honoured after Back or reload.
+- axe (all details open) on all 18 lab routes, 50 states and the deep pages at 1280 and 390: no violations, no overflow.
+- Announcements: home 1 limit text, home 2 period text, home 3 order and the fl-1 result sentence are polite live regions (fl-1 no longer re-reads all nine figures on every slider step).
+- Without scripts: home 1 shows all four charts, each captioned with its limit; home 2 shows both periods under their own headings; state 4 lists every step. Scripted pages resync on pageshow, since the browser restores form controls after scripts run.
+- Palette validator on the chart colours (accent #c21725, U.S. ink-2 #26394f dashed, inflation muted #4c5969 dotted, surface #fffdfa): contrast passes for all three; it flags the two greys as low-chroma and 12.1 apart (normal vision). They are context lines, told apart by dash pattern and end labels, so the live colours stay as they are.
+- Home 3 line breaks at 2020; sampling-error clause added. The shared LineChart now breaks at any missing year too (FY2003 on every per-person chart, 2020 on the layout 3 bill chart), live and lab.
+- Home 1 shows each limit's definition under the chips.
+- Florida calculator (layout 1): a sale now resets the assessment to market value the following January (Fla. Stat. 193.155(3)), so the cap starts a year later than before; the comparison neighbour bought in 2025.
+- Questions and TwoReaders: per-person labels follow the series end year (Maine FY2023) and show the state's chart note. Short verdict leads ("Only in part.") take the summary's first sentence.
+- Each lab home drops search, four-limit cards, verdict lists and ballot table: listed in the write-up (they stay on the live home unless chosen otherwise).
 ## H-4 Who sends the bill
 - Almanac structure: a short explanation (a bill is several taxes; 90,835 local governments in the 2022 Census; a limit works only if it reaches each levying one) above a sortable table of all 50 (all local governments, counties, cities and towns, school districts, special districts, median bill 2024). Sort buttons in headers set aria-sort and announce the order.
 - Words desk 177, phone 105 (lede plus table head).

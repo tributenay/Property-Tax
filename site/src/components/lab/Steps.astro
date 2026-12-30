@@ -21,7 +21,11 @@ const real = pct(stR), usReal = pct(usR);
 const i19 = m.xs.indexOf(2019), real19 = i19 >= 0 ? pct(stR, i19) : null, us19 = i19 >= 0 ? pct(usR, i19) : null;
 const endV = stR[stR.length - 1];
 const chg = (v: number) => `${v >= 0 ? 'rose' : 'fell'} ${Math.abs(v).toFixed(1)}%`;
-const pace = Math.abs(real - usReal) < 2 ? 'about as fast as' : real > usReal ? 'faster than' : 'slower than';
+const pace = Math.abs(real - usReal) < 2 ? 'about as fast as' : Math.abs(real) > Math.abs(usReal) ? 'faster than' : 'slower than';
+// A state that fell while the country rose (or the reverse) is said so, never as "grew slower".
+const paceLine = (real < 0) !== (usReal < 0)
+  ? `${s.name} ${real < 0 ? 'fell' : 'rose'} after inflation while the country ${usReal < 0 ? 'fell' : 'rose'}.`
+  : `${s.name} ${real < 0 ? 'fell' : 'grew'} ${pace} the country after inflation.`;
 const leak = leakHead(s, m), meas = measured(s);
 const series = [
   { name: s.name, short: s.ab, ys: stR, tone: 'state' as const },
@@ -53,7 +57,7 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
         <ol class="l4-steps">
           <li data-s="1"><h2>FY{y0}: {usd(stR[0])} a resident.</h2><p>That is in FY{y1} dollars. The flat dotted line is what keeping even with inflation would look like.</p></li>
           <li data-s="2"><h2>FY{y1}: {usd(endV)}, {signed(real)} after inflation.</h2><p class="l4-you" hidden data-real={real}>You guessed <b id="l4-yg"></b>, <span id="l4-off"></span>.</p></li>
-          <li data-s="3"><h2>The U.S. {chg(usReal)}.</h2><p>{s.name} grew {pace} the country after inflation.</p></li>
+          <li data-s="3"><h2>The U.S. {chg(usReal)}.</h2><p>{paceLine}</p></li>
           {real19 != null && <li data-s="4"><h2>Since FY2019: {signed(real19)} in {s.name}, after inflation.</h2><p>The country changed {signed(us19!)} over the same years.</p></li>}
           <li data-s="5">
             <h2>{why}</h2>
@@ -70,7 +74,7 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
         </div>
       </div>
       <figure class="chart l4-chart" data-show="cpi state us band">
-        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in FY{y1} dollars.{caveat && ` ${caveat}`}</figcaption>
+        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in FY{y1} dollars. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.{caveat && ` ${caveat}`}</figcaption>
         <LineChart id={`pc-${s.ab}-l4`} xs={m.xs} series={series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY${y0} to FY${y1}, in FY${y1} dollars`} />
       </figure>
     </div>
@@ -120,8 +124,12 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
       (document.getElementById('l4-next') as HTMLButtonElement).disabled = i === steps.length;
       v.hidden = i !== steps.length;
       if (i === steps.length && hadNext) document.getElementById('l4-back')!.focus();
+      // Back from the first step hides the buttons, so focus returns to the guess.
+      if (i === 0 && nav.contains(document.activeElement)) g.focus();
     };
     g.addEventListener('input', () => { o.textContent = fmt(+g.value); });
+    // A restored slider (Back, reload) shows its own value; the browser restores it after scripts run, hence pageshow.
+    o.textContent = fmt(+g.value); addEventListener('pageshow', () => { o.textContent = fmt(+g.value); });
     document.getElementById('l4-go')!.addEventListener('click', () => {
       document.getElementById('l4-yg')!.textContent = fmt(+g.value);
       const you = document.querySelector<HTMLElement>('.l4-you')!, d = +g.value - +you.dataset.real!;
@@ -164,10 +172,11 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
   .l4-lims li { padding: 4px 0; } .l4-lims b { font: 700 1.1rem var(--font-display); display: inline-block; width: 1.4em; }
   .l4-lims li.none { color: var(--muted); }
   .l4-chart { margin: 0; }
-  .l4-chart :global(.lc .ln), .l4-chart :global(.lc .end), .l4-chart :global(.lc .dl), .l4-chart :global(.lc .band) { transition: opacity 300ms var(--ease); }
+  .l4-chart :global(.lc .ln), .l4-chart :global(.lc .pt), .l4-chart :global(.lc .end), .l4-chart :global(.lc .dl), .l4-chart :global(.lc .band) { transition: opacity 300ms var(--ease); }
   .l4-chart:not([data-show~="state"]) :global(.state), .l4-chart:not([data-show~="cpi"]) :global(.cpi), .l4-chart:not([data-show~="us"]) :global(.us) { opacity: 0; }
   .l4-chart :global(.lc .band) { fill: var(--paper-3); opacity: 0; }
-  .l4-box.js[data-step="0"] .l4-chart :global(.hov), .l4-box.js[data-step="1"] .l4-chart :global(.hov) { pointer-events: none; }
+  /* The hover readout would show values the steps have not revealed yet. */
+  .l4-box.js[data-step="0"] .l4-chart :global(.hov), .l4-box.js[data-step="1"] .l4-chart :global(.hov), .l4-box.js[data-step="2"] .l4-chart :global(.hov) { pointer-events: none; }
   .l4-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   .l4-skip { background: none; border: 0; padding: 8px 0; font: 600 0.9375rem var(--font-agate); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .l4-skip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

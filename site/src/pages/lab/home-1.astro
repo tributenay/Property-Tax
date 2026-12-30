@@ -58,7 +58,7 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
       {charts.map((c) => (
         <div class="h1-chart" data-k={c.k} hidden={c.k !== 'levy'}>
           <figure class="h1-fig">
-            <figcaption>Each dot is a state. Select one to open its page.</figcaption>
+            <figcaption><b>{FIELDS[c.k].short}.</b> Each dot is a state. Select one to open its page.</figcaption>
             <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`States grouped by ${FIELDS[c.k].short.toLowerCase()} status`}>
               {ticks.map((v) => (<>
                 <line class={`gl${v === 0 ? ' z' : ''}`} x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} />
@@ -92,12 +92,15 @@ const word = (s: string) => (s === 'Yes' ? 'In force' : s === 'Partial' ? 'Parti
     </section>
     <MapTail />
   </div>
+  <noscript><style>.h1x .h1-chart[hidden], .h1x .h1-say[hidden] { display: block; } .h1x .h1-pick { display: none; } .h1x .h1-chart + .h1-chart { margin-top: 32px; }</style></noscript>
 </Layout>
 <script>
   const root = document.querySelector('.h1x')!;
-  root.querySelectorAll<HTMLInputElement>('input[name=h1k]').forEach((r) => r.addEventListener('change', () => {
-    root.querySelectorAll<HTMLElement>('.h1-chart, .h1-say').forEach((c) => { c.hidden = c.dataset.k !== r.value; });
-  }));
+  const show = (k: string) => root.querySelectorAll<HTMLElement>('.h1-chart, .h1-say').forEach((c) => { c.hidden = c.dataset.k !== k; });
+  root.querySelectorAll<HTMLInputElement>('input[name=h1k]').forEach((r) => r.addEventListener('change', () => show(r.value)));
+  // The browser restores a choice after Back or reload once scripts have run, so sync again on pageshow.
+  const sync = () => show(root.querySelector<HTMLInputElement>('input[name=h1k]:checked')!.value);
+  sync(); addEventListener('pageshow', sync);
 </script>
 <style>
   .h1-how { font: 0.875rem var(--font-agate); color: var(--ink-2); margin: 0 0 4px; }

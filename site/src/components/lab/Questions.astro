@@ -9,6 +9,7 @@ import { first, lead as leadOf, leakHead, measured } from '../../lib/lab';
 interface Props { s: any; n: string }
 const { s, n } = Astro.props;
 const m = stateModel(s);
+const yEnd = m.xs[m.xs.length - 1] || 2024;
 const ballot = BALLOT.filter((b: any) => b.ab === s.ab);
 const lead = leadOf(s, m.loop);
 const leak = leakHead(s, m), meas = measured(s);
@@ -67,15 +68,16 @@ const qs = [
           {s.workedSyn && <p class="q2-p">{s.workedSyn}</p>}
           {m.rec && (
             <dl class="q2-facts">
-              <div><dt>Property tax per person, FY2024</dt><dd>{usd(m.rec.pc2024)}<small>{ordinal(m.rec.pcRank)} highest of 50</small></dd></div>
-              <div><dt>After inflation, FY2002–24</dt><dd>{signed(m.rec.real_pc_2002_2024)}<small>U.S. {signed(m.us.real_pc_2002_2024)}</small></dd></div>
+              <div><dt>Property tax per person, FY{yEnd}</dt><dd>{usd(m.rec.pc2024)}<small>{ordinal(m.rec.pcRank)} highest of 50</small></dd></div>
+              <div><dt>After inflation, FY2002–{String(yEnd).slice(2)}</dt><dd>{signed(m.rec.real_pc_2002_2024)}<small>U.S. {signed(m.us.real_pc_2002_2024)}</small></dd></div>
               {s.tf && <div><dt>Effective rate on homes</dt><dd>{s.tf.rate.toFixed(2)}%<small>{ordinal(s.tf.property)} lowest, Tax Foundation 2026</small></dd></div>}
             </dl>
           )}
           {m.xs.length > 0 && (
             <figure class="chart">
-              <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation.</figcaption>
-              <LineChart id={`pc-${s.ab}-q2`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY2024`} />
+              <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.</figcaption>
+              <LineChart id={`pc-${s.ab}-q2`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY${yEnd}`} />
+              {m.rec?.note && <p class="chart-note">{m.rec.note}</p>}
             </figure>
           )}
           {m.workedRest.length > 0 && <details class="q2-d"><summary>Why it leaks</summary>{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</details>}

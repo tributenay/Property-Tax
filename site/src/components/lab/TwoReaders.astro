@@ -9,6 +9,7 @@ import { first, lead as leadOf, leakHead, measured } from '../../lib/lab';
 interface Props { s: any; n: string }
 const { s, n } = Astro.props;
 const m = stateModel(s);
+const yEnd = m.xs[m.xs.length - 1] || 2024;
 const lead = leadOf(s, m.loop), leak = leakHead(s, m), meas = measured(s);
 const ballot = BALLOT.filter((b: any) => b.ab === s.ab);
 const RES: Record<string, string> = { Passed: 'Voters approved', Failed: 'Voters rejected', Mixed: 'Mixed result for', Pending: 'Pending:' };
@@ -32,7 +33,7 @@ const lastRef = m.reforms[m.reforms.length - 1];
     <p class="r3-ask">Do {s.name}’s limits hold property taxes down?</p>
     <p class="r3-lead">{lead}</p>
     {m.verdict && <p class="lab-rec">The record since FY2002 <span class={`verdict ${m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'part' : 'bad'}`}>{m.verdict}</span></p>}
-    <div class="r3-switch" role="radiogroup" aria-label="Read this page as">
+    <div class="r3-switch" role="radiogroup" aria-labelledby="r3-sl">
       <span class="r3-sl" id="r3-sl">Read as</span>
       <label><input type="radio" name="r3" value="home" checked /> <span>A homeowner</span></label>
       <label><input type="radio" name="r3" value="law" /> <span>A lawmaker</span></label>
@@ -60,7 +61,7 @@ const lastRef = m.reforms[m.reforms.length - 1];
     </div>
     {billSeries.length > 0 && (
       <figure class="chart">
-        <figcaption><b>The median homeowner’s bill</b>Median real estate taxes paid by owner-occupants, Census Bureau American Community Survey one-year estimates, in dollars of each year. No 2020 survey was published. The dotted line grows the 2010 bill with inflation.</figcaption>
+        <figcaption><b>The median homeowner’s bill</b>Median real estate taxes paid by owner-occupants, Census Bureau American Community Survey one-year estimates, in dollars of each year. No 2020 survey was published, so the lines skip that year. The dotted line grows the 2010 bill with inflation.</figcaption>
         <LineChart id={`bill-${s.ab}-r3`} xs={bill.y} series={billSeries} fmt="usd" zero label={`Median homeowner property tax bill in ${s.name} and the United States, 2010 to 2024`} />
       </figure>
     )}
@@ -73,7 +74,7 @@ const lastRef = m.reforms[m.reforms.length - 1];
       <div class="r3-big">
         {m.rec && <>
           <p class="r3-n">{signed(m.rec.real_pc_2019_2024)}</p>
-          <p class="r3-nl">Change in property tax per person after inflation, FY2019–24. U.S. {signed(m.us.real_pc_2019_2024)}. {usd(m.rec.pc2024)} per person in FY2024, {ordinal(m.rec.pcRank)} highest of 50.</p>
+          <p class="r3-nl">Change in property tax per person after inflation, FY2019–{String(yEnd).slice(2)}. U.S. {signed(m.us.real_pc_2019_2024)}. {usd(m.rec.pc2024)} per person in FY{yEnd}, {ordinal(m.rec.pcRank)} highest of 50.</p>
         </>}
       </div>
       <div class="r3-col r3-wide">
@@ -89,8 +90,9 @@ const lastRef = m.reforms[m.reforms.length - 1];
       {ballot.length > 0 ? <div><h2>Latest action: {RES[ballot[0].result]} {ballot[0].title.split(':')[0]}</h2><p>{ballot[0].what}</p><p class="r3-note">{ballot[0].note}</p></div> : lastRef && <div><h2>Latest action{lastRef.h ? `, ${lastRef.h}` : ''}</h2><p>{lastRef.t}</p></div>}
     </div>
     <figure class="chart">
-      <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation.</figcaption>
-      <LineChart id={`pc-${s.ab}-r3`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY2024`} />
+      <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.</figcaption>
+      <LineChart id={`pc-${s.ab}-r3`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY${yEnd}`} />
+      {m.rec?.note && <p class="chart-note">{m.rec.note}</p>}
     </figure>
     <h2 class="part-h">The four limits, in full</h2>
     {LIMITS.map((k) => <RuleRow k={k} rule={s.f[k]} />)}
@@ -117,6 +119,8 @@ const lastRef = m.reforms[m.reforms.length - 1];
   };
   radios.forEach((r) => r.addEventListener('change', () => set(r.value)));
   set(new URLSearchParams(location.search).get('view') === 'law' ? 'law' : 'home');
+  // A link to a rule opens it.
+  box.querySelectorAll<HTMLAnchorElement>('a[href^="#rule-"]').forEach((a) => a.addEventListener('click', () => { const d = document.querySelector<HTMLDetailsElement>(a.getAttribute('href')!); if (d) d.open = true; }));
 </script>
 <style>
   .r3-h h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }

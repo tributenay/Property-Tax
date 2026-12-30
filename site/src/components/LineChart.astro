@@ -22,9 +22,21 @@ const X = (x: number) => L + ((x - x0) / (x1 - x0 || 1)) * (W - L - R);
 const Y = (v: number) => T + (1 - (v - y0) / (y1 - y0 || 1)) * (H - T - B);
 const f = (v: number) => (fmt === 'usd' ? (v >= 1000 ? '$' + +(v / 1000).toFixed(2) + 'k' : '$' + Math.round(v)) : v.toFixed(2) + '%');
 const xt = xs.filter((x) => (x - x0) % 4 === 0 || x === x1).filter((x) => !(x !== x1 && x1 - x < 2));
+// A missing value, or a year with no data between two that have it (no state figures for FY2003, no 2020 survey), breaks the line instead of bridging it.
+// A point with no neighbour on either side is drawn as a dot, so it stays visible.
 const paths = series.map((s) => {
-  const pts = xs.map((x, j) => (s.ys[j] == null ? null : [X(x), Y(s.ys[j]!)])).filter(Boolean) as number[][];
-  return { s, d: 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'), end: pts[pts.length - 1] };
+  const runs: number[][][] = []; let prev: number | null = null;
+  xs.forEach((x, j) => {
+    const v = s.ys[j];
+    if (v == null) { prev = null; return; }
+    if (prev == null || x - prev > 1) runs.push([]);
+    runs[runs.length - 1].push([X(x), Y(v)]); prev = x;
+  });
+  const p = (q: number[]) => q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+  const d = runs.filter((r) => r.length > 1).map((r) => 'M' + r.map(p).join(' L')).join(' ');
+  const dots = runs.filter((r) => r.length === 1).map((r) => r[0]);
+  const last = runs[runs.length - 1];
+  return { s, d, dots, end: last && last[last.length - 1] };
 }).filter((p) => p.end);
 const labs = paths.map((p) => ({ y: p.end[1], x: p.end[0], t: p.s.short, tone: p.s.tone })).sort((a, b) => a.y - b.y);
 for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 16) labs[i].y = labs[i - 1].y + 16;
@@ -36,7 +48,8 @@ const payload = JSON.stringify({ xs, fmt, series: series.map((s) => ({ name: s.n
     <text class="ax" x={L - 10} y={Y(v) + 4} text-anchor="end">{f(v)}</text>
   </>))}
   {xt.map((x) => <text class="ax" x={X(x)} y={H - 8} text-anchor="middle">{x}</text>)}
-  {paths.map((p) => <path class={`ln ${p.s.tone}`} d={p.d} />)}
+  {paths.map((p) => p.d && <path class={`ln ${p.s.tone}`} d={p.d} />)}
+  {paths.map((p) => p.dots.map((q) => <circle class={`pt ${p.s.tone}`} cx={q[0]} cy={q[1]} r="3" />))}
   {paths.map((p) => <circle class={`end ${p.s.tone}`} cx={p.end[0]} cy={p.end[1]} r="4" />)}
   {labs.map((l) => <text class={`dl ${l.tone}`} x={l.x + 10} y={l.y + 4}>{l.t}</text>)}
   <line class="xh" y1={T} y2={H - B} x1="-10" x2="-10" />
