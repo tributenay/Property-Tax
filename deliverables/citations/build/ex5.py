@@ -2,7 +2,8 @@
 leaving out addresses the site cites and the site's own and local addresses."""
 import json,re,pickle,sys
 F='/root/.claude/projects/-home-user/d7305425-8ebd-53c8-839d-54107ac58500.jsonl'
-TN=json.load(open('transcript_new.json')); have={(o['url'],o['query']) for o in TN}; dates={o['date'] for o in TN}
+# Base list: the pre-Part 4 file, so reruns pick up every later date
+TN=json.load(open('transcript_new.bak.json')); have={(o['url'],o['query']) for o in TN}; dates={o['date'] for o in TN}
 rows,_=pickle.load(open('rows.pkl','rb')); site={e['url'] for e in rows}
 skip=lambda u: u in site or re.search(r'localhost|propertytaxes\.netlify|claude\.ai|anthropic|\$|\{',u)
 uses={}; out=[]
@@ -21,7 +22,13 @@ for l in open(F):
                 q=inp.get('query','')
                 for mm in re.finditer(r'\\"title\\":\\"(.*?)\\",\\"url\\":\\"(https?://.*?)\\"',txt):
                     t,u=mm.group(1),mm.group(2)
+                    try: t=json.loads('"'+t.replace('\\\\','\\')+'"')
+                    except Exception: pass
                     if not skip(u) and (u,q) not in have: have.add((u,q)); out.append({'url':u,'date':d,'how':'search result','query':q,'title':t})
+            elif name=='Agent':
+                for u in re.findall(r'https?://[^\s"\'<>)]+',json.dumps(inp)):
+                    u=u.rstrip('\\').rstrip('.,')
+                    if not skip(u) and (u,'') not in have: have.add((u,'')); out.append({'url':u,'date':d,'how':'read in session','query':'','title':''})
             elif name=='Bash' and re.search(r'\b(curl|node (heads|req|dl|lk|inter)\.js)\b',inp.get('command','')):
                 for u in re.findall(r'https?://[^\s"\'<>)]+',inp.get('command','')):
                     u=u.rstrip('\\')

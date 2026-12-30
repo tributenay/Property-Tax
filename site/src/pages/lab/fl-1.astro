@@ -70,7 +70,7 @@ const steps = [
       <p class="l1-wk">{s.workedSyn}</p>
 
       <figure class="chart">
-        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows Florida’s FY2002 level with inflation. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.</figcaption>
+        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows Florida’s FY2002 level with inflation. The Census Bureau did not estimate local government totals by state for FY2003, so the lines skip that year.</figcaption>
         <LineChart id="pc-FL-l1" xs={m.xs} series={m.series} fmt="usd" zero label="Property tax per person in Florida and the United States, FY2002 to FY2024" />
       </figure>
       <details class="more"><summary>Why it leaks</summary>{m.workedRest.map((p: any) => <p>{p.h && <b>{p.h}. </b>}{p.t}</p>)}</details>

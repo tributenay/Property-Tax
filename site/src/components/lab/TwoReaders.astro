@@ -90,7 +90,7 @@ const lastRef = m.reforms[m.reforms.length - 1];
       {ballot.length > 0 ? <div><h2>Latest action: {RES[ballot[0].result]} {ballot[0].title.split(':')[0]}</h2><p>{ballot[0].what}</p><p class="r3-note">{ballot[0].note}</p></div> : lastRef && <div><h2>Latest action{lastRef.h ? `, ${lastRef.h}` : ''}</h2><p>{lastRef.t}</p></div>}
     </div>
     <figure class="chart">
-      <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.</figcaption>
+      <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in dollars of each year. The dotted line grows {s.name}'s FY2002 level with inflation. The Census Bureau did not estimate local government totals by state for FY2003, so the lines skip that year.</figcaption>
       <LineChart id={`pc-${s.ab}-r3`} xs={m.xs} series={m.series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY2002 to FY${yEnd}`} />
       {m.rec?.note && <p class="chart-note">{m.rec.note}</p>}
     </figure>

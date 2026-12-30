@@ -49,7 +49,7 @@ const payload = JSON.stringify({ xs, fmt, series: series.map((s) => ({ name: s.n
   </>))}
   {xt.map((x) => <text class="ax" x={X(x)} y={H - 8} text-anchor="middle">{x}</text>)}
   {paths.map((p) => p.d && <path class={`ln ${p.s.tone}`} d={p.d} />)}
-  {paths.map((p) => p.dots.map((q) => <circle class={`pt ${p.s.tone}`} cx={q[0]} cy={q[1]} r="3" />))}
+  {paths.map((p) => p.dots.map((q) => <circle class={`pt ${p.s.tone}`} cx={q[0]} cy={q[1]} r="4" />))}
   {paths.map((p) => <circle class={`end ${p.s.tone}`} cx={p.end[0]} cy={p.end[1]} r="4" />)}
   {labs.map((l) => <text class={`dl ${l.tone}`} x={l.x + 10} y={l.y + 4}>{l.t}</text>)}
   <line class="xh" y1={T} y2={H - B} x1="-10" x2="-10" />

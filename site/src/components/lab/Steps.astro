@@ -74,7 +74,7 @@ const verdictCls = m.verdict === 'Worked' ? 'ok' : m.verdict === 'Partly' ? 'par
         </div>
       </div>
       <figure class="chart l4-chart" data-show="cpi state us band">
-        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in FY{y1} dollars. The Census Bureau published no state-by-state figures for FY2003, so the lines skip that year.{caveat && ` ${caveat}`}</figcaption>
+        <figcaption><b>Property tax per person</b>All state and local property tax divided by residents, in FY{y1} dollars. The Census Bureau did not estimate local government totals by state for FY2003, so the lines skip that year.{caveat && ` ${caveat}`}</figcaption>
         <LineChart id={`pc-${s.ab}-l4`} xs={m.xs} series={series} fmt="usd" zero label={`Property tax per person in ${s.name} and the United States, FY${y0} to FY${y1}, in FY${y1} dollars`} />
       </figure>
     </div>

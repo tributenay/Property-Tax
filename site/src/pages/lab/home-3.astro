@@ -3,7 +3,7 @@
 import Layout from '../../v/a/Layout.astro';
 import TorchFig from '../../components/labhome/TorchFig.astro';
 import MapTail from '../../components/labhome/MapTail.astro';
-import { ROWS, US, usd, signed, DATA, STATES } from '../../lib/labhome';
+import { US, usd, signed, DATA, STATES } from '../../lib/labhome';
 const P = import.meta.env.BASE_URL.replace(/\/$/, '');
 const cpi: Record<string, number> = DATA.cpi;
 // Each series as the change since 2010 after inflation, so growth is comparable across states on one scale.

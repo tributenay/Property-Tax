@@ -214,7 +214,7 @@ for l in open('/root/.claude/projects/-home-user/d7305425-8ebd-53c8-839d-54107ac
     for bl in (m.get('content') if isinstance(m.get('content'),list) else []):
         if isinstance(bl,dict) and bl.get('type')=='tool_use':
             inp=bl.get('input') or {}; cmd=inp.get('command','') if bl.get('name')=='Bash' else ''
-            if bl.get('name') in ('WebFetch',) : FET.update(re.findall(r'https?://[^\s"\'<>]+',json.dumps(inp)))
+            if bl.get('name') in ('WebFetch','Agent') : FET.update(re.findall(r'https?://[^\s"\'<>]+',json.dumps(inp)))
             elif re.search(r'\b(curl|node (heads|req|dl|lk)\.js)\b',cmd): FET.update(re.findall(r'https?://[^\s"\'<>)]+',cmd))
 FET={u.rstrip('\\').rstrip('"') for u in FET}
 qs=collections.OrderedDict()
@@ -269,6 +269,7 @@ for old,new in [('https://archive.commonsenseinstituteus.org/iowa/research/taxes
  ('https://floridataxwatch.org/Research/Full-Library/truth-in-property-taxation-can-be-hard-to-come-by-3','https://floridataxwatch.org/truth-in-property-taxation-can-be-hard-to-come-by/'),
  ('https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/PL2005Chapter2_LD1.pdf','https://lldc.mainelegislature.org/Open/Laws/2005/2005_PL_c002.pdf')]:
     A(f'  - <{old}> became <{new}>')
+A('- The per-person charts drew a straight line from FY2002 to FY2004 across a year with no data. Every state and the U.S. series lack FY2003 because, in the Census Bureau\'s words, the sample "was redesigned to provide only national by level/type of government estimates" for 2001 and 2003 (State and Local Government Finances, 2003 and 2005 Technical Documentation; Historical Aggregates user notes: "local government aggregates are not available at the state level"). The lines now break there, and the caption on every state page says why. Those documents are listed in section 9 as read; the site does not link them.')
 A('- Two earlier "404" results were faults in the first link check, which cut addresses at commas and parentheses: the Pennsylvania $226 million release returns 200, and the Ballotpedia Arizona measure page blocks scripts (403). The second check fed full addresses.')
 A('- The code review found data the rebuilt site had never shown: author names on 159 taxpayer-group statements, 23 items cited elsewhere in the research, 55 groups checked with nothing since 2021, truth-in-taxation outcomes for 10 states, and four Census source notes. All now appear on the state pages, and the build check covers them.')
 od=[e for e in rows if 'in data only' in e['where']]
